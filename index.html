@@ -304,7 +304,13 @@ const P = [
    text:{en:["A large open-world MMORPG in Unreal Engine 5 with 21 km of terrain.","I worked on zone blockout, camps and landmarks, rivers and swamps, ground and foliage dressing, the PCG vegetation system and editor tools for environment work (I design what they do)."],
          ru:["Большая MMORPG с открытым миром на Unreal Engine 5, 21 км ландшафта.","Делала блокаут зон, лагеря и ориентиры, реки и болота, землю и растительность, PCG-систему растительности и редакторные тулзы для работы с окружением (придумываю их функционал)."]},
    facts:{en:[["Role","Environment / level art, PCG, environment tools"],["Engine","Unreal Engine 5"],["World","21 km of terrain"],["Status","In development"]],ru:[["Роль","Окружение и уровни, PCG, тулзы для окружения"],["Движок","Unreal Engine 5"],["Мир","21 км ландшафта"],["Статус","В разработке"]]},
-   blocks:[]},
+   blocks:[
+     {"h":{"en":"Personal PCG demo in UE5","ru":"Личная PCG-демонстрация в UE5"},"p":{"en":"I started learning PCG while working on the MMORPG. I built this separate test scene for my portfolio to show how I use PCG to populate terrain with vegetation and settlements.","ru":"С PCG я начала работать во время разработки MMORPG. Для портфолио я собрала отдельную тестовую сцену, чтобы показать, как использую PCG для размещения растительности и поселений."}},
+     {"h":{"en":"Settlement generation","ru":"Генерация поселения"},"p":{"en":"The village PCG graph takes a Watabou map as input and exposes a field scale range in the editor.","ru":"Граф PCG_Village принимает карту Watabou на входе. В редакторе можно задать диапазон масштаба полей."}},
+     {"pair":["pcg-village","pcg-village-controls"],"alts":{"en":["Test settlement with houses and fields","Village PCG settings in Unreal Engine"],"ru":["Тестовое поселение с домами и полями","Настройки PCG для поселения в Unreal Engine"]}},
+     {"h":{"en":"Vegetation placement","ru":"Расстановка растительности"},"p":{"en":"The editor controls expose the scale range, intensity, clumping, spacing and jitter for vegetation placement.","ru":"В редакторе можно настроить диапазон масштаба, интенсивность, группировку, расстояние между объектами и случайное смещение."}},
+     {"pair":["pcg-foliage","pcg-foliage-controls"],"alts":{"en":["Selected vegetation placement area in the editor","Vegetation placement settings in Unreal Engine"],"ru":["Выделенная зона расстановки растительности в редакторе","Настройки расстановки растительности в Unreal Engine"]}}
+   ]},
   {id:"encapsulation",short:"Encapsulation",title:"Encapsulation",sub:{en:"Инкапсуляция",ru:"Инкапсуляция"},
    kind:{en:"Psychological horror · game jam, then post-jam",ru:"Психологический хоррор · геймджем и доработка"},engine:"UE5",
    cover:"img/enc_14.jpg",tag:{en:"Level art · lighting · set dressing",ru:"Уровни · свет · наполнение"},
@@ -450,7 +456,7 @@ function project(p){
         : `<div class="wrap"><a class="video-link" href="${b.page}" target="_blank" rel="noopener">${lang==="ru"?"▶ Смотреть видео на Behance ↗":"▶ Watch the video on Behance ↗"}</a></div>`;
     }
     if(b.mp4) return `<div class="video"><video src="${b.mp4}" poster="${b.poster||""}" controls playsinline preload="none" title="${esc(title)} cutscene"></video></div>`;
-    if(b.pair){ const a=shots.length; shots.push(...b.pair); return `<div class="pair">${b.pair.map((n,k)=>shot(n,a+k,title)).join("")}</div>`; }
+    if(b.pair){ const a=shots.length; shots.push(...b.pair); return `<div class="pair">${b.pair.map((n,k)=>shot(n,a+k,b.alts?L(b.alts)[k]:title)).join("")}</div>`; }
     return "";
   }).join("");
   window.__shots=shots;
@@ -472,7 +478,8 @@ function project(p){
       <div class="ps-head" aria-hidden="true"><span class="label">${t("colP")}</span><span class="label">${t("colS")}</span></div>
       <ul class="ps">${ISSUES[lang].map(([k,a,s])=>`<li><div><strong>${k}</strong><p>${a}</p></div><p class="sol">${s}</p></li>`).join("")}</ul>
       <p class="note">${t("note")}</p>
-    </div>`:`<div class="shots">${body}</div>`}
+    </div>`:""}
+  ${body?`<div class="shots">${body}</div>`:""}
   <div class="wrap pager">
     <a href="#${prev.id}"><span class="label">${t("prev")}</span><strong>${esc(prev.short)}</strong></a>
     <a href="#${next.id}"><span class="label">${t("next")}</span><strong>${esc(next.short)}</strong></a>
