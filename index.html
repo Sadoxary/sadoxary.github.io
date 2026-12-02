@@ -68,9 +68,16 @@ img{display:block;max-width:100%;height:auto}
 
 body[data-p="pcg"]{--bg:#101915;--surface:#17231c;--line:#314438;--accent:#a8d8b5;--accent-ink:#101915;--shot-gap:12px}
 body[data-p="pcg"] .shots{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
-body[data-p="pcg"] .shot img[src$="pcg-village-controls.jpg"]{max-width:560px;margin-inline:auto}
+body[data-p="pcg"] .shot img[src$="pcg-village-controls.jpg"],
+body[data-p="pcg"] .shot img[src$="pcg-village-hide-controls.jpg"],
+body[data-p="pcg"] .shot img[src$="pcg-data-assets-controls.jpg"]{max-width:560px;margin-inline:auto}
 .hero .pcg-link{justify-self:start;text-decoration:none;border-bottom:1px solid var(--accent);font-family:var(--mono);font-size:13px;color:var(--fg)}
 .card .idx{z-index:1}
+
+.pcg-motion{width:min(100%,800px);margin:0 auto 16px;border:1px solid var(--line);background:var(--surface)}
+.pcg-motion summary{cursor:pointer;padding:12px 16px;color:var(--accent)}
+.pcg-motion img{width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){.pcg-motion:not([open]) img{display:none}}
 
 /* hero */
 .hero{position:relative;border-bottom:1px solid var(--line)}
@@ -303,15 +310,6 @@ const ISSUES = {
 const L = (o)=> (o && typeof o==="object" && !Array.isArray(o) && ("en" in o)) ? o[lang] : o;
 
 const P = [
-  {id:"mmorpg",nda:true,short:"MMORPG · NDA",title:{en:"Open-world MMORPG",ru:"MMORPG с открытым миром"},sub:{en:"Huge open world · under NDA",ru:"Огромный открытый мир · под NDA"},
-   kind:{en:"The latest project I worked on",ru:"Последний проект, над которым я работала"},engine:"UE5",
-   tag:{en:"Zone blockout · camps · rivers · PCG vegetation · environment tools",ru:"Блокаут зон · лагеря · реки · PCG-растительность · тулзы"},
-   cf:"Unbounded,sans-serif",cw:700,cs:"0",c:"#e6a34f",
-   text:{en:["A large open-world MMORPG in Unreal Engine 5 with 21 km of terrain.","I worked on zone blockout, camps and landmarks, rivers and swamps, ground and foliage dressing, the PCG vegetation system and editor tools for environment work (I design what they do)."],
-         ru:["Большая MMORPG с открытым миром на Unreal Engine 5, 21 км ландшафта.","Делала блокаут зон, лагеря и ориентиры, реки и болота, землю и растительность, PCG-систему растительности и редакторные тулзы для работы с окружением (придумываю их функционал)."]},
-   facts:{en:[["Role","Environment / level art, PCG, environment tools"],["Engine","Unreal Engine 5"],["World","21 km of terrain"],["Status","In development"]],ru:[["Роль","Окружение и уровни, PCG, тулзы для окружения"],["Движок","Unreal Engine 5"],["Мир","21 км ландшафта"],["Статус","В разработке"]]},
-   related:{href:"#pcg",label:{en:"See the separate UE5 PCG demo →",ru:"Смотреть отдельную PCG-демонстрацию →"}},
-   blocks:[]},
   {id:"pcg",short:"PCG · UE5",title:{en:"Procedural village and foliage",ru:"Процедурная деревня и растительность"},
    sub:{en:"Environment generation and tuning in Unreal Engine 5",ru:"Генерация и настройка окружения в Unreal Engine 5"},
    kind:{en:"Technical level art · personal demo",ru:"Технический левел-арт · личная демосцена"},engine:"UE5",
@@ -322,10 +320,26 @@ const P = [
    facts:{en:[["Role","PCG setup and level art"],["Tools","Unreal Engine 5 · PCG · Watabou"],["Format","Personal blockout demo"]],ru:[["Роль","Настройка PCG и левел-арт"],["Инструменты","Unreal Engine 5 · PCG · Watabou"],["Формат","Личная демосцена в блокинге"]]},
    blocks:[
      {img:"pcg-village",alt:{en:"UE5 blockout with a village, fields and forest edge",ru:"Блокинг деревни, полей и опушки в UE5"}},
+     {h:{en:"Asset sets and per-system controls",ru:"Наборы ассетов и параметры PCG"},p:{en:"I separated mesh sets from the generation rules. I can swap a set through a Data Asset without editing the graph. Each PCG system has its own controls in the editor: the village has field scale and visibility switches, while foliage has controls for scale, spacing and clumping.",ru:"Я разделила наборы мешей и правила генерации. Набор можно заменить через Data Asset без правки графа. У каждой системы PCG свои параметры в редакторе: у деревни — масштаб полей и переключатели элементов, у растительности — масштаб, расстояние между экземплярами и группировка."}},
+     {img:"pcg-data-assets-controls",alt:{en:"Unreal Engine Details panel showing foliage Data Assets and placement parameters",ru:"Панель Details в Unreal Engine: Data Assets растительности и параметры расстановки"},cap:{en:"Data Assets and editor parameters for separate foliage groups.",ru:"Data Assets и настройки отдельных групп растительности в редакторе."}},
      {"h":{"en":"Settlement generation","ru":"Генерация поселения"},"p":{"en":"The village PCG graph takes a Watabou map as input and exposes a field scale range in the editor.","ru":"Граф PCG_Village принимает карту Watabou на входе. В редакторе можно задать диапазон масштаба полей."}},
+     {gif:"pcg-village-generation.gif",label:{en:"Field generation in PCG Village",ru:"Генерация полей в PCG Village"},alt:{en:"UE5 capture showing fields appear among village houses",ru:"Запись UE5: между домами деревни появляются поля"}},
+     {gif:"pcg-village-layout.gif",label:{en:"Layout variants",ru:"Варианты планировки"},alt:{en:"House placement changes in a small settlement",ru:"Расположение домов меняется в небольшом поселении"}},
+     {gif:"pcg-village-regenerate.gif",label:{en:"Cleanup and regeneration",ru:"Очистка и повторная генерация"},alt:{en:"Generated houses are cleared and then appear again",ru:"Сгенерированные дома исчезают и появляются снова"}},
+     {h:{en:"Control individual elements",ru:"Настройка отдельных элементов"},p:{en:"The clip shows the Field control being switched off and back on. The fields disappear and return while the houses stay in place.",ru:"На записи я выключаю и снова включаю Field. Поля исчезают и возвращаются, а дома остаются на своих местах."}},
+     {img:"pcg-village-hide-controls",alt:{en:"Hide panel with separate switches for buildings, trees, fields, roads and squares",ru:"Панель Hide с отдельными переключателями зданий, деревьев, полей, дорог и площадей"},cap:{en:"The Hide panel controls groups of generated elements independently.",ru:"Группы сгенерированных элементов можно скрывать по отдельности в панели Hide."}},
+     {gif:"pcg-village-field-toggle.gif",label:{en:"Field toggle",ru:"Переключение Field"},alt:{en:"Toggling Field hides and restores the village fields",ru:"Переключение Field убирает и возвращает поля деревни"}},
      {"img":"pcg-village-controls","alt":{"en":"Village PCG settings: Watabou input, mesh Data Asset and field scale","ru":"Параметры PCG: карта Watabou, Data Asset с мешами и масштаб полей"}},
-     {"h":{"en":"Vegetation placement","ru":"Расстановка растительности"},"p":{"en":"The editor controls expose the scale range, intensity, clumping, spacing and jitter for vegetation placement.","ru":"В редакторе можно настроить диапазон масштаба, интенсивность, группировку, расстояние между объектами и случайное смещение."}},
-     {"pair":["pcg-foliage","pcg-foliage-controls"],"alts":{"en":["Selected vegetation placement area in the editor","Vegetation placement settings in Unreal Engine"],"ru":["Выделенная зона расстановки растительности в редакторе","Настройки расстановки растительности в Unreal Engine"]}}
+     {h:{en:"Global foliage generation",ru:"Глобальная генерация растительности"},p:{en:"I set up the global PCG pass to use terrain elevation and take the output of other PCG graphs into account when placing vegetation. The test scene shows the result around a low-lying basin.",ru:"Я настроила глобальный проход PCG так, чтобы при расстановке растительности он учитывал высоту ландшафта и результаты других PCG-графов. На тестовой сцене это показано вокруг низины."}},
+     {img:"pcg-global-foliage",alt:{en:"Blockout landscape with vegetation around a low-lying basin",ru:"Блокинг ландшафта с растительностью вокруг низины"}},
+     {gif:"pcg-global-foliage.gif",height:382,label:{en:"Global foliage generation around the basin",ru:"Глобальная генерация вокруг низины"},alt:{en:"UE5 capture showing foliage regenerate around the basin",ru:"Запись из UE5: растительность перегенерируется вокруг низины"}},
+     {h:{en:"Spline-based foliage placement",ru:"Расстановка растительности по сплайну"},p:{en:"I use a spline to define a forest area. In the Details panel, I can adjust the instance scale range, intensity, clumping, spacing and jitter, and assign a foliage Data Asset to each of three zones. The placement rules can exclude villages, restrict generation to grass and gradually reduce vegetation density and scale over a specified elevation range.",ru:"Сплайном я задаю границы лесного участка. В панели Details можно настроить диапазон масштаба экземпляров, интенсивность, группировку, расстояние между объектами и случайное смещение, а также назначить каждой из трёх зон свой Data Asset с растительностью. Из генерации можно исключить деревни, ограничить её травяным слоем и постепенно уменьшать плотность и размер растительности в заданном диапазоне высот."}},
+     {"pair":["pcg-foliage","pcg-foliage-controls"],"alts":{"en":["Selected vegetation placement area in the editor","Vegetation placement settings in Unreal Engine"],"ru":["Выделенная зона расстановки растительности в редакторе","Настройки расстановки растительности в Unreal Engine"]}},
+     {gif:"pcg-spline-scale.gif",height:349,label:{en:"Instance scale",ru:"Масштаб растительности"},alt:{en:"Adjusting Scale Max changes the size of the blockout trees",ru:"Изменение Scale Max меняет размер деревьев в блокинге"}},
+     {gif:"pcg-spline-spacing.gif",height:349,label:{en:"Spacing and jitter",ru:"Расстояние и случайное смещение"},alt:{en:"Adjusting Spacing and Jitter changes the tree distribution in the spline area",ru:"Изменение Spacing и Jitter меняет расстановку деревьев внутри сплайна"}},
+     {gif:"pcg-spline-altitude.gif",height:349,label:{en:"Altitude falloff",ru:"Высотный спад"},alt:{en:"Adjusting the start and end elevations for foliage falloff",ru:"Настройка начальной и конечной высоты спада растительности"}},
+     {h:{en:"Placement on rock surfaces",ru:"Генерация на поверхности камней"},p:{en:"The scatter uses the surface of the rock meshes as its placement target. The highlighted blockout instances show how the points are distributed across the rocks.",ru:"Точки расстановки генерируются на поверхности мешей камней. Выделенные блокинг-экземпляры показывают их распределение по камням."}},
+     {img:"pcg-rock-surfaces",alt:{en:"Selected PCG instances scattered across rock surfaces in UE5",ru:"Выделенные инстансы PCG на поверхности камней в UE5"},cap:{en:"PCG scatter on static mesh surfaces",ru:"Расстановка PCG по поверхности статических мешей"}}
    ]},
   {id:"encapsulation",short:"Encapsulation",title:"Encapsulation",sub:{en:"Инкапсуляция",ru:"Инкапсуляция"},
    kind:{en:"Psychological horror · game jam, then post-jam",ru:"Психологический хоррор · геймджем и доработка"},engine:"UE5",
@@ -405,7 +419,6 @@ const P = [
    blocks:[{img:"sketch_01"},{pair:["sketch_02","sketch_03"]},{img:"sketch_04"}]}
 ];
 
-P.push(P.shift()); // NDA project goes last
 let lang="en";
 try{ const s=localStorage.getItem("lang"); if(s==="ru"||s==="en") lang=s; else if((navigator.language||"").startsWith("ru")) lang="ru"; }catch(_){ if((navigator.language||"").startsWith("ru")) lang="ru"; }
 
@@ -466,6 +479,7 @@ function project(p){
   const body=p.blocks.map(b=>{
     if(b.h!==undefined) return `<div class="chapter wrap">${b.n?`<span class="num">${b.n}</span>`:""}<h2>${esc(L(b.h))}</h2>${b.p?`<p>${esc(L(b.p))}</p>`:""}</div>`;
     if(b.img){ shots.push(b.img); return shot(b.img,shots.length-1,b.alt?L(b.alt):title)+(b.cap?`<p class="cap">${esc(L(b.cap))}</p>`:""); }
+    if(b.gif) return `<details class="pcg-motion"><summary>${esc(L(b.label))}</summary><img src="img/${esc(b.gif)}" alt="${esc(L(b.alt))}" loading="lazy" decoding="async" width="640" height="${b.height||344}"></details>`;
     if(b.video){
       const embed=!/claude|anthropic/.test(location.hostname);
       return embed
@@ -512,7 +526,8 @@ function fitPairs(){
 
 function render(keepScroll){
   const id=location.hash.slice(1);
-  const p=P.find(x=>x.id===id);
+  if(id==="mmorpg"){history.replaceState(null,"","#pcg");}
+  const p=P.find(x=>x.id===(id==="mmorpg"?"pcg":id));
   document.body.dataset.p=p?p.id:"";
   nav();
   $("#app").innerHTML=p?project(p):home();
