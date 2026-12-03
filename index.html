@@ -262,7 +262,7 @@ body[data-p="sketches"] .top{background:color-mix(in srgb,var(--bg) 92%,transpar
 const UI = {
   en:{work:"Work",scale:"0.27 scale",about:"About",contact:"Contact",
     role:"Environment and level artist in Unreal Engine 5. I build playable spaces from blockout to final light.",
-    open:"Open to work",city:"Moscow",shipped:"Shipped: Fragroom VR",
+    open:"Open to opportunities",
     selected:"Selected work",projects:n=>`${n} projects`,
     curT:"Latest project: an open-world MMORPG",curTag:"Under NDA · not released yet",
     lead:"A large open-world MMORPG in Unreal Engine 5 with 21 km of terrain. I worked on zone blockout, camps and landmarks, rivers and swamps, ground and foliage dressing, the PCG vegetation system and editor tools for environment work (I design what they do).",
@@ -278,7 +278,7 @@ const UI = {
     all:"← All work",prev:"← Previous",next:"Next →"},
   ru:{work:"Работы",scale:"Масштаб 0.27",about:"Обо мне",contact:"Контакты",
     role:"Environment и level artist в Unreal Engine 5. Собираю играбельные пространства от блокаута до финального света.",
-    open:"Открыта к предложениям",city:"Москва",shipped:"Вышла игра: Fragroom VR",
+    open:"Открыта к предложениям",
     selected:"Избранные работы",projects:n=>`${n} проектов`,
     curT:"Последний проект: MMORPG с открытым миром",curTag:"Под NDA · игра ещё не вышла",
     lead:"Большая MMORPG с открытым миром на Unreal Engine 5, 21 км ландшафта. Делала блокаут зон, лагеря и ориентиры, реки и болота, землю и растительность, PCG-систему растительности и редакторные тулзы для работы с окружением (придумываю их функционал).",
@@ -448,7 +448,7 @@ function home(){
       <h1>Liza Lomakina</h1>
       <p class="role">${t("role")}</p>
       <a class="pcg-link" href="#pcg">${lang==="ru"?"Смотреть кейс PCG в UE5 →":"View the UE5 PCG case study →"}</a>
-      <div class="chips"><span class="chip on">${t("open")}</span><span class="chip">${t("city")}</span><span class="chip">${t("shipped")}</span></div>
+      <div class="chips"><span class="chip on">${t("open")}</span></div>
     </div></div>
   </div>
   <section id="work"><div class="wrap">
