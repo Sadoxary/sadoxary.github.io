@@ -310,21 +310,27 @@ const ISSUES = {
 const L = (o)=> (o && typeof o==="object" && !Array.isArray(o) && ("en" in o)) ? o[lang] : o;
 
 const P = [
-  {id:"pcg",short:"PCG · UE5",title:{en:"Procedural village and foliage",ru:"Процедурная деревня и растительность"},
-   sub:{en:"Environment generation and tuning in Unreal Engine 5",ru:"Генерация и настройка окружения в Unreal Engine 5"},
-   kind:{en:"Technical level art · personal demo",ru:"Технический левел-арт · личная демосцена"},engine:"UE5",
-   cover:"img/pcg-village.jpg",tag:{en:"PCG graphs · Watabou layout · foliage controls",ru:"PCG-графы · планировка Watabou · настройки растительности"},
+  {id:"pcg",short:"MMORPG · UE5",title:{en:"Landscape and PCG for an MMORPG",ru:"Ландшафт и PCG для MMORPG"},
+   sub:{en:"MMORPG environment work in Unreal Engine 5",ru:"Работа над окружением MMORPG в Unreal Engine 5"},
+   kind:{en:"Game project · MMORPG",ru:"Игровой проект · MMORPG"},engine:"UE5",
+   cover:"img/pcg-ew-village-bridge.jpg",tag:{en:"Landscape · procedural settlements · vegetation",ru:"Ландшафт · процедурные поселения · растительность"},
    cf:"Unbounded,sans-serif",cw:700,cs:"0",c:"#8dbd9e",
-   text:{en:["I built this separate blockout scene to show how I use PCG for level art. It brings together a village, fields and a forest edge.","I set up the PCG graphs and exposed controls to tune the settlement and vegetation directly in the editor."],
-         ru:["Я собрала отдельную блокинг-сцену, чтобы показать, как использую PCG в левел-арте. В сцене есть деревня, поля и опушка.","Я настроила PCG-графы и вывела параметры, чтобы управлять поселением и растительностью прямо из редактора."]},
-   facts:{en:[["Role","PCG setup and level art"],["Tools","Unreal Engine 5 · PCG · Watabou"],["Format","Personal blockout demo"]],ru:[["Роль","Настройка PCG и левел-арт"],["Инструменты","Unreal Engine 5 · PCG · Watabou"],["Формат","Личная демосцена в блокинге"]]},
+   text:{en:["I developed the terrain in Gaea from concept art and sculpted and dressed the landscape in Unreal Engine 5. I shaped roads and rivers, built mountains from rock meshes, and formed caves and canyons. I also set up PCG for villages, fields and distinct vegetation placements."],
+         ru:["Я собирала рельеф в Gaea по концептам, а в Unreal Engine 5 скульптила и наполняла ландшафт. Я прокладывала дороги и реки, собирала горы из скальных мешей, формировала пещеры и каньоны. Также настраивала PCG для деревень, полей и размещения уникальной растительности."]},
+   facts:{en:[["Role","Landscape and PCG"],["Tools","Gaea · Unreal Engine 5 · PCG · Watabou"]],ru:[["Роль","Ландшафт и PCG"],["Инструменты","Gaea · Unreal Engine 5 · PCG · Watabou"]]},
    blocks:[
+     {img:"pcg-ew-village-bridge",alt:{en:"Village on a riverbank next to an arched bridge",ru:"Деревня на берегу реки рядом с арочным мостом"}},
+     {h:{en:"World and landscape",ru:"Мир и ландшафт"}},
+     {img:"pcg-ew-world-map",alt:{en:"Top-down overview of the game world, with roads and terrain zones",ru:"Карта мира сверху с дорогами и зонами ландшафта"}},
+     {pair:["pcg-ew-waterfalls","pcg-ew-hillside-sunset"],alts:{en:["Waterfall terraces","Hillside path and mountain silhouettes at sunset"],ru:["Каскад водопадов","Тропа на холме и силуэты гор на закате"]}},
+     {img:"pcg-ew-canyon",alt:{en:"Rock arch and waterfalls in a canyon",ru:"Каменная арка и водопады в ущелье"}},
+     {h:{en:"Terrain development in Gaea",ru:"Работа над рельефом в Gaea"},p:{en:"I used the concepts to establish the terrain shapes. These heightmap exports show iterations on the coastline and mountain terrain.",ru:"Формы рельефа я собирала по концептам. Эти карты высот показывают рабочие итерации береговой линии и горного рельефа."}},
+     {pair:["gaea-island","gaea-mountains"],alts:{en:["Coastline heightmap exported from Gaea","Mountain terrain heightmap exported from Gaea"],ru:["Карта высот береговой линии из Gaea","Карта высот горного рельефа из Gaea"]}},
+     {h:{en:"Settlements and vegetation",ru:"Поселения и растительность"}},
+     {img:"pcg-ew-aerial",alt:{en:"Aerial view of villages, woodland and river",ru:"Деревни, лес и река с высоты"}},
+     {img:"pcg-ew-layout",alt:{en:"Settlement layout and fields",ru:"Планировка поселения и поля"}},
+     {h:{en:"PCG blockout demo",ru:"Демосцена PCG в блокинге"},p:{en:"I assembled a separate test scene with a village, fields and a forest edge to demonstrate how the PCG controls work in the editor.",ru:"Для демонстрации настроек PCG в редакторе я собрала отдельную тестовую сцену с деревней, полями и опушкой."}},
      {img:"pcg-village",alt:{en:"UE5 blockout with a village, fields and forest edge",ru:"Блокинг деревни, полей и опушки в UE5"}},
-     {h:{en:"Environments from EW",ru:"Окружение в EW"},p:{en:"Project views show settlements, fields and vegetation in the context of the larger level.",ru:"Кадры из проекта показывают поселения, поля и растительность в контексте большого уровня."}},
-     {img:"pcg-ew-aerial",alt:{en:"Aerial view of villages, woodland and river in EW",ru:"Деревни, лес и река в EW с высоты"}},
-     {pair:["pcg-ew-layout","pcg-ew-fields"],alts:{en:["Settlement layout and fields","Village houses and fenced fields"],ru:["Планировка поселения и поля","Дома деревни и огороженные поля"]}},
-     {pair:["pcg-ew-river","pcg-ew-overlook"],alts:{en:["Riverside village and bridge","Hillside path overlooking the valley"],ru:["Деревня у реки и мост","Тропа на холме с видом на долину"]}},
-     {img:"pcg-ew-canyon",alt:{en:"Rock arch and waterfalls in an EW canyon",ru:"Каменная арка и водопады в ущелье EW"}},
      {h:{en:"Asset sets and per-system controls",ru:"Наборы ассетов и параметры PCG"},p:{en:"I separated mesh sets from the generation rules. I can swap a set through a Data Asset without editing the graph. Each PCG system has its own controls in the editor: the village has field scale and visibility switches, while foliage has controls for scale, spacing and clumping.",ru:"Я разделила наборы мешей и правила генерации. Набор можно заменить через Data Asset без правки графа. У каждой системы PCG свои параметры в редакторе: у деревни — масштаб полей и переключатели элементов, у растительности — масштаб, расстояние между экземплярами и группировка."}},
      {img:"pcg-data-assets-controls",alt:{en:"Unreal Engine Details panel showing foliage Data Assets and placement parameters",ru:"Панель Details в Unreal Engine: Data Assets растительности и параметры расстановки"},cap:{en:"Data Assets and editor parameters for separate foliage groups.",ru:"Data Assets и настройки отдельных групп растительности в редакторе."}},
      {"h":{"en":"Settlement generation","ru":"Генерация поселения"},"p":{"en":"The village PCG graph takes a Watabou map as input and exposes a field scale range in the editor.","ru":"Граф PCG_Village принимает карту Watabou на входе. В редакторе можно задать диапазон масштаба полей."}},
@@ -343,8 +349,10 @@ const P = [
      {gif:"pcg-spline-scale.gif",height:349,label:{en:"Instance scale",ru:"Масштаб растительности"},alt:{en:"Adjusting Scale Max changes the size of the blockout trees",ru:"Изменение Scale Max меняет размер деревьев в блокинге"}},
      {gif:"pcg-spline-spacing.gif",height:349,label:{en:"Spacing and jitter",ru:"Расстояние и случайное смещение"},alt:{en:"Adjusting Spacing and Jitter changes the tree distribution in the spline area",ru:"Изменение Spacing и Jitter меняет расстановку деревьев внутри сплайна"}},
      {gif:"pcg-spline-altitude.gif",height:349,label:{en:"Altitude falloff",ru:"Высотный спад"},alt:{en:"Adjusting the start and end elevations for foliage falloff",ru:"Настройка начальной и конечной высоты спада растительности"}},
-     {h:{en:"Placement on rock surfaces",ru:"Генерация на поверхности камней"},p:{en:"The scatter uses the surface of the rock meshes as its placement target. The highlighted blockout instances show how the points are distributed across the rocks.",ru:"Точки расстановки генерируются на поверхности мешей камней. Выделенные блокинг-экземпляры показывают их распределение по камням."}},
-     {img:"pcg-rock-surfaces",alt:{en:"Selected PCG instances scattered across rock surfaces in UE5",ru:"Выделенные инстансы PCG на поверхности камней в UE5"},cap:{en:"PCG scatter on static mesh surfaces",ru:"Расстановка PCG по поверхности статических мешей"}}
+     {h:{en:"Placement on mesh surfaces",ru:"Генерация на поверхности мешей"},p:{en:"PCG samples the surface of a static mesh to place instances. The highlighted points show the distribution on a rock mesh in the blockout.",ru:"PCG рассчитывает точки расстановки на поверхности статического меша. На примере камня в блокинге видно, как распределяются выделенные точки."}},
+     {img:"pcg-rock-surfaces",alt:{en:"Selected PCG instances scattered across rock surfaces in UE5",ru:"Выделенные инстансы PCG на поверхности камней в UE5"},cap:{en:"PCG point distribution on a mesh in the blockout",ru:"Распределение точек PCG на меше в блокинге"}},
+     {h:{en:"Foliage on rock meshes in the game",ru:"Растительность на камнях в игре"},p:{en:"I used PCG for distinct vegetation placements. Processing points on mesh surfaces was resource-intensive and slow to iterate on across many rocks. For grass coverage, I switched to Grass Scatter. It was easier and faster to use and placed the grass as hierarchical instanced static meshes (HISM).",ru:"PCG я использовала для расстановки уникальной растительности. Обработка точек на поверхностях мешей сильно нагружала компьютер, и на большом количестве камней приходилось долго ждать результата. Для травяного покрытия я перешла на Grass Scatter: с ним было проще и быстрее работать, а трава размещалась как HISM-инстансы."}},
+     {img:"pcg-ew-rock-foliage",alt:{en:"Grass coverage on rock ledges above the water",ru:"Трава на каменных уступах над водой"},cap:{en:"Grass Scatter coverage on rock ledges in the game environment.",ru:"Покрытие травой на каменных уступах в игровом окружении."}}
    ]},
   {id:"encapsulation",short:"Encapsulation",title:"Encapsulation",sub:{en:"Инкапсуляция",ru:"Инкапсуляция"},
    kind:{en:"Psychological horror · game jam, then post-jam",ru:"Психологический хоррор · геймджем и доработка"},engine:"UE5",
@@ -447,7 +455,7 @@ function home(){
     <div class="hero-copy"><div class="wrap">
       <h1>Liza Lomakina</h1>
       <p class="role">${t("role")}</p>
-      <a class="pcg-link" href="#pcg">${lang==="ru"?"Смотреть кейс PCG в UE5 →":"View the UE5 PCG case study →"}</a>
+      <a class="pcg-link" href="#pcg">${lang==="ru"?"Ландшафт и PCG для MMORPG →":"View the MMORPG landscape and PCG case study →"}</a>
       <div class="chips"><span class="chip on">${t("open")}</span></div>
     </div></div>
   </div>
