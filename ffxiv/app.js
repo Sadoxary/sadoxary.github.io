@@ -13,7 +13,7 @@ const startingClasses = ['Marauder, Arcanist','Gladiator, Pugilist, Thaumaturge'
 const external = 'target="_blank" rel="noopener noreferrer"';
 const discordIcon = `<svg viewBox="0 0 32 26" width="25" height="22" aria-hidden="true" fill="currentColor">
   <path d="M7 3Q10 1 13 1L14 3H18L19 1Q22 1 25 3Q30 10 30 20Q27 23 22 24L20 21L23 19Q16 22 9 19L12 21L10 24Q5 23 2 20Q2 10 7 3ZM12 10a2.6 3.1 0 1 0 0 6.2A2.6 3.1 0 1 0 12 10M20 10a2.6 3.1 0 1 0 0 6.2A2.6 3.1 0 1 0 20 10" fill-rule="evenodd"/></svg>`;
-const join = () => `<a class="gold join" href="${invite}" ${external}>${discordIcon}${t('Войти в Discord','Join Discord')}</a>`;
+const join = () => `<a class="gold join" href="${invite}" ${external}>${discordIcon}Discord</a>`;
 const partyLink = () => `<a class="play" href="#party"><b><svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
 <circle cx="11" cy="9" r="4"/><path d="M3 22a8 7 0 0 1 16 0M18 5a4 4 0 0 1 0 8M20 15a7 7 0 0 1 5 7"/></svg></b>${t('Собрать пати','Form a party')}</a>`;
 const filigree = `<svg viewBox="0 0 300 48" class="filigree" fill="none" stroke="currentColor" aria-hidden="true">
@@ -28,7 +28,7 @@ function home(){
   return `<section class="screen home ${scene?'alt':''}">${back(scene)}
     <div class="hero">${filigree}
       <h1 aria-label="FFXIV ✦ Unite"><span>FFXIV</span><small>Unite</small></h1>
-      <p class="motto">${t('Русскоязычное сообщество','Russian-speaking community')}<br>Final Fantasy XIV</p>
+      <p class="motto">${t('СНГ сообщество','CIS community')}<br>Final Fantasy XIV</p>
       <div class="actions">${join()}${partyLink()}</div>
     </div>
     <div class="bar">
@@ -172,7 +172,10 @@ function menu(open){
 }
 function render(){
   const labels = t(['Главная','Сообщество','Сбор пати','Игрокам','Эорзея'],['Home','Community','Party','Resources','Eorzea']);
-  const page = Math.max(0,routes.indexOf(location.hash.slice(1)));
+  const hash=location.hash.slice(1);
+  const page = Math.max(0,routes.indexOf(hash));
+  if(art.includes(hash))scene=art.indexOf(hash);
+  $('.brand small').textContent=t('СНГ сообщество','CIS community');
   menu(false);
   document.documentElement.lang=en?'en':'ru';
   document.title=labels[page]+' · FFXIV ✦ Unite';
@@ -239,6 +242,7 @@ function pick(key,i){
     $('.home').classList.toggle('alt',!!i);
     $('#region').textContent=regions()[i]+' · '+names()[i];
     $('#region').dataset.i=i;
+    history.replaceState(null,'','#'+art[i]);
     document.querySelectorAll('.dots button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
   }else{
     render();

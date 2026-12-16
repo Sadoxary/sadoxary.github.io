@@ -189,8 +189,10 @@ dialog.viewer{width:min(94vw,1500px);background:#030915}
 
 
 .join,.chat{display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.brand small{letter-spacing:.41em;padding-left:.06em}
-.brand span{letter-spacing:.12em}
+.brand small{font:600 .94rem/1.1 var(--title);letter-spacing:.077em;margin-top:5px;text-transform:none}
+.brand span{letter-spacing:.04em}
+.brand img{width:53px}
+.join{min-width:190px}
 .motto{font-size:clamp(1.38rem,2.06vw,2.52rem);text-shadow:0 2px 6px #000,0 0 22px #041226}
 h1 span{letter-spacing:.045em;padding-left:.045em}
 .home .actions,.inner .actions{flex-wrap:wrap}
@@ -226,7 +228,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--gold)}
 #feedback{margin-top:12px;color:var(--gold)}
 body:has(.collection) header{background:linear-gradient(#071226 60%,#071226eb)}
 @media(max-width:980px){
-  .join{padding:10px 20px}
+  .join{padding:10px 20px;min-width:156px}
   .actions{gap:20px}
   .columns{grid-template-columns:1fr 1fr;gap:28px}
   .brand img{width:36px}
@@ -257,12 +259,20 @@ body:has(.collection) header{background:linear-gradient(#071226 60%,#071226eb)}
   .actions .join,.play{white-space:nowrap}
 }
 @media(max-width:540px){
+  .brand small{font-size:.82rem;letter-spacing:.025em}
+  .brand{font-size:1rem}
+  .brand img{width:36px}
+  .join{min-width:138px}
   form{grid-template-columns:1fr;gap:14px}
   .inner .actions{justify-content:center}
   .home .bar{margin-top:14px;gap:8px}
   .tease img{width:86px}
 }
 @media(max-width:390px){
+  .brand span{letter-spacing:.01em}
+  .brand small{font-size:.76rem}
+  .utils{gap:2px}
+  .join{min-width:122px}
   .actions{gap:14px}
   .join{font-size:1.06rem;padding:10px 14px}
   .play{font-size:1.04rem}
