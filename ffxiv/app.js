@@ -32,28 +32,22 @@ function home(){
 const trialUrl = 'https://freetrial.finalfantasyxiv.com/na/';
 function chapters(){
   return [
-    [4,t('Мир','World'),t('Твой путь в Эорзее','Your road through Eorzea'),
-      t('Final Fantasy XIV — сюжетная онлайн-ролевая игра. Создай персонажа и выбери первый класс. По пути тебе встретятся попутчики, с которыми можно пройти всю историю.',
-        'Final Fantasy XIV is a story-driven online RPG. Create a character and pick a class. That choice sets your starting city — the port of Limsa Lominsa, the desert city of Ul’dah or the forest haven of Gridania.'),
-      t('Между сюжетными заданиями можно отправиться на рыбалку, смастерить наряд или поучаствовать в гонках на чокобо в «Золотом блюдце».',
-        'Between quests, try fishing, craft an outfit or head to the Gold Saucer for a chocobo race.'),
-      '#gallery',t('Галерея','Starting cities')],
-    [1,t('Профессии','Jobs'),t('Один герой, много ролей','One hero, many roles'),
-      t('Сегодня ты прикрываешь группу в роли паладина, а завтра лечишь друзей белой магией. На одном персонаже можно открыть разные профессии и развивать каждую отдельно.',
-        'Protect the party as a paladin today and heal your friends as a white mage tomorrow. You can unlock and level different jobs on a single character.'),
-      t('Попробуй три роли в бою. Танк удерживает внимание противников, целитель поддерживает группу, а DPS наносит основной урон.',
-        'Try three combat roles. Tanks keep enemies focused on them, healers sustain the party and DPS deal most of the damage.'),
-      'https://eu.finalfantasyxiv.com/jobguide/battle/',t('Справочник профессий','Job guide')],
-    [3,t('Группа','Party'),t('Вместе или в своём темпе','Together or at your pace'),
-      t('Для первого похода в подземелье можно найти игроков через Duty Finder. А если хочется спокойно изучить маршрут, выбери сюжетное подземелье с поддержкой Duty Support и возьми в команду игровых персонажей.',
-        'Use Duty Finder to match with players for your first dungeon. Prefer exploring at your own pace? Choose a supported story dungeon in Duty Support and take NPC allies along.'),
-      'В Discord можно найти компанию для первого прохождения. Если хочешь посмотреть все сюжетные сцены, предупреди об этом заранее.', invite,'Discord'],
-    [2,'Free Trial',t('До 80-го уровня бесплатно','Free through level 80'),
-      t('В пробную версию входят A Realm Reborn и три дополнения — Heavensward, Stormblood и Shadowbringers. Ограничения по времени нет. При переходе на полную версию персонаж и прогресс сохраняются.',
-        'The Free Trial includes A Realm Reborn, Heavensward, Stormblood and Shadowbringers. There is no playtime limit, and your progress carries over to the full game.'),
-      t('Можно пользоваться Duty Finder и принимать приглашения в группу. Набор через Party Finder, вступление в Free Company, торговля и PvP недоступны.',
-        'You can use Duty Finder and accept party invitations. Recruiting through Party Finder, joining Free Companies, trading and PvP are unavailable.'),
-      invite,'Discord']
+    [4,'Мир','Мир Final Fantasy XIV',
+      'Final Fantasy XIV — сюжетная онлайн-ролевая игра, которая познакомила нас друг с другом. У каждого в UNITE своя история знакомства с Эорзеей.',
+      'В конце года мы собираем вместе то, что запомнилось участникам. Иногда это победа над боссом, а иногда — вечер у костра после похода.',
+      '#gallery','Галерея'],
+    [1,'Профессии','Один герой, много ролей',
+      'В FFXIV один персонаж может освоить несколько профессий. Сегодня паладин прикрывает друзей щитом, а завтра тот же герой лечит группу белой магией.',
+      'В бою у каждой роли своя задача. Танк удерживает внимание противников, целитель поддерживает группу, а бойцы наносят основной урон.',
+      'https://eu.finalfantasyxiv.com/jobguide/battle/','Справочник профессий'],
+    [3,'Группа','Время вместе',
+      'В подземелье можно отправиться с друзьями или найти попутчиков через Duty Finder. Во многих сюжетных подземельях компанию составляют персонажи игры.',
+      'В нашем альбоме рядом с кадрами сражений есть и встречи у фонтана, и привалы, и совместные полёты. За каждым таким снимком — история участников UNITE.',
+      '#gallery','Галерея'],
+    [2,'Free Trial','Пробная версия',
+      'В пробную версию входят A Realm Reborn и три дополнения — Heavensward, Stormblood и Shadowbringers. Максимальный уровень — 80. Ограничения по времени нет.',
+      'Можно пользоваться Duty Finder и принимать приглашения в группу. Набор через Party Finder, вступление в Free Company, торговля и PvP недоступны.',
+      '#faq','Частые вопросы']
   ];
 }
 function about(){
@@ -65,8 +59,8 @@ function about(){
       <div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${entry[1]}</button>`).join('')}</div>
       <div aria-live="polite"><h2>${title}</h2><p>${first}</p><p>${second}</p></div>
       <div class="actions">
-        <a class="gold" href="${trialUrl}" ${external}>${t('Играть бесплатно','Play for free')}</a>
-        <a class="more" href="${href}" ${href.startsWith('#')?'':external}>${chapter===3?discordIcon:''}${label}</a>
+        <a class="gold" href="#chronicles">Хроники UNITE</a>
+        <a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>
       </div>
     </div>
   </section>`;
