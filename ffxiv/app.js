@@ -19,53 +19,29 @@ const filigree = `<svg viewBox="0 0 300 48" class="filigree" fill="none" stroke=
 const dust = '<div class="dust" aria-hidden="true">' + Array.from({length:42},(_,i)=>
   `<i style="left:${i*71%100}%;width:${i%3+1}px;height:${i%3+1}px;animation-duration:${9+i%13}s;animation-delay:-${i*2.7}s"></i>`).join('') + '</div>';
 
-const back = i => `<img class="backdrop " alt="" src="${src(i)}"><div class="shade"></div>${dust}`;
+const back = (i,image) => `<img class="backdrop " alt="" src="${validPhoto({title:true,image})?escapeText(image):src(i)}"><div class="shade"></div>${dust}`;
 function home(){
-  return `<section class="screen home">${back(0)}
+  return `<section class="screen home">${back(0,settings.image)}
     <div class="hero">${filigree}
       <h1 aria-label="FFXIV ✦ Unite"><span>FFXIV</span><small>Unite</small></h1>
-      <p class="motto">${t('СНГ сообщество','CIS community')}<br>Final Fantasy XIV</p>
-      <div class="actions">${join()}<a class="social" href="https://vk.ru/ffxivunite" ${external}>ВКонтакте</a><a class="social" href="https://www.youtube.com/@FFXIVUnite_RU" ${external}>YouTube</a></div>
+      <p class="motto">${escapeText(settings.subtitle)}<br>${escapeText(settings.game)}</p>
+      <div class="actions">${join()}<a class="social" href="https://vk.ru/ffxivunite" ${external}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4c.5 4 2.7 7.4 4.5 7.8V5h3.8v4.6C16.2 9.2 18 7 19 5h4c-.7 2.6-2.7 5.3-5.3 7 2.6 1.5 4.6 4.2 5.8 7h-4.4c-1.1-2.4-3-4.7-4.8-5.2V19C6.5 19 3 12.6 2 5Z"/></svg>ВКонтакте</a><a class="social" href="https://www.youtube.com/@FFXIVUnite_RU" ${external}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 12Q1 5 4 5Q12 4 20 5Q23 5 23 12Q23 19 20 19Q12 20 4 19Q1 19 1 12M10 8.5v7l6-3.5Z"/></svg>YouTube</a></div>
     </div>
   </section>`;
 }
-const trialUrl = 'https://freetrial.finalfantasyxiv.com/na/';
-const primaUrl='https://angelicaproject.github.io/ProjectPrimaSite/';
-function chapters(){
-  return [
-    [4,'Мир','Мир Final Fantasy XIV',
-      'Final Fantasy XIV — сюжетная онлайн-ролевая игра, которая познакомила нас друг с другом. У каждого в UNITE своя история знакомства с Эорзеей.',
-      'В конце года мы собираем вместе то, что запомнилось участникам. Иногда это победа над боссом, а иногда — вечер у костра после похода.',
-      '#gallery','Галерея'],
-    [5,'Evercold','Evercold',
-      'В новом дополнении Воин Света отправится в Четвёртое отражение — мир, где мороз сковывает целые земли.',
-      'Выход Evercold запланирован на 23 февраля 2027 года. В полном трейлере есть спойлеры к предыдущим главам истории.',
-      'https://eu.finalfantasyxiv.com/evercold/','О дополнении',
-      'https://www.youtube.com/watch?v=8mN8N5O5ru0','▶ Смотреть трейлер'],
-    [9,'Русификатор','Project Prima',
-      'Участники FFXIV UNITE помогают переводить Final Fantasy XIV на русский язык в рамках Project Prima. Это неофициальная локализация, которую создают игроки.',
-      'Подробнее о русификаторе можно узнать на сайте проекта.',null,null,primaUrl,'Сайт Project Prima'],
-    [1,'Профессии','Один герой, много ролей',
-      'В FFXIV один персонаж может освоить несколько профессий. Сегодня паладин прикрывает друзей щитом, а завтра тот же герой лечит группу белой магией.',
-      'В бою у каждой роли своя задача. Танк удерживает внимание противников, целитель поддерживает группу, а бойцы наносят основной урон.',
-      'https://eu.finalfantasyxiv.com/jobguide/battle/','Справочник профессий'],
-    [3,'Группа','Время вместе',
-      'В подземелье можно отправиться с друзьями или найти попутчиков через Duty Finder. Во многих сюжетных подземельях компанию составляют персонажи игры.',
-      'В нашем альбоме рядом с кадрами сражений есть и встречи у фонтана, и привалы, и совместные полёты. За каждым таким снимком — история участников UNITE.',
-      '#gallery','Галерея'],
-    [2,'Free Trial','Пробная версия',
-      'В пробную версию входят A Realm Reborn и три дополнения — Heavensward, Stormblood и Shadowbringers. Максимальный уровень — 80. Ограничения по времени нет.',
-      'Можно пользоваться Duty Finder и принимать приглашения в группу. Набор через Party Finder, вступление в Free Company, торговля и PvP недоступны.',
-      '#faq','Частые вопросы']
-  ];
+let settings={},sections=[],questions=[];
+function safeLink(value){
+ return typeof value==='string' && /^(https:\/\/|#)/i.test(value)?escapeText(value):'';
 }
 function about(){
-  const sections=chapters();
-  const [i,,title,first,second,href,label,primary,action]=sections[chapter];
-  return `<section class="screen inner about">${back(i)}
+  if(!sections.length)return '<section class="screen inner"><h2>Об игре</h2></section>';
+  const row=sections[chapter];
+  const [title,first,second,label,action]=[row.title,row.first,row.second,row.label,row.action].map(escapeText);
+  const primary=action&&safeLink(row.primary),href=label&&safeLink(row.href);
+  return `<section class="screen inner about">${back(4,row.image)}
     <div class="copy">
       <span class="label">Final Fantasy XIV Online</span>
-      <div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${entry[1]}</button>`).join('')}</div>
+      <div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${escapeText(entry.tab)}</button>`).join('')}</div>
       <div aria-live="polite"><h2>${title}</h2><p>${first}</p><p>${second}</p></div>
       <div class="actions">
         ${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
@@ -75,15 +51,16 @@ function about(){
   </section>`;
 }
 function faq(){
- const items=[
- ['Когда хаотик?','За датой и временем сбора загляни в <a href="'+invite+'" '+external+'>Discord UNITE</a>, в канал «🎉・события-сервера».'],
- ['Можно ли играть бесплатно?','Да. В <a href="'+trialUrl+'" '+external+'>Free Trial</a> можно играть до 80-го уровня без ограничения по времени. В неё входят A Realm Reborn, Heavensward, Stormblood и Shadowbringers. Для полной версии нужно купить игру и оплачивать подписку после окончания включённого периода.'],
- ['Есть ли русский язык?','Официального перевода на русский нет. Участники UNITE помогают делать фанатский русификатор <a href="'+primaUrl+'" '+external+'>Project Prima</a>.'],
- ['Можно ли играть в одиночку?','Большую часть сюжета можно пройти самостоятельно. В подземельях с Duty Support тебе помогут игровые персонажи. Для некоторых испытаний понадобятся другие игроки, их подберёт Duty Finder.'],
- ['Можно ли играть с друзьями на Free Trial?','Да. Попроси друга с полной версией пригласить тебя в группу. Самостоятельно создавать группы на пробной версии нельзя.'],
- ['Нужно ли создавать нового персонажа для другой профессии?','Нет. После задания гильдии первого класса на 10-м уровне можно осваивать другие классы. Чтобы сменить класс, экипируй соответствующее оружие или инструмент.'],
- ['Где найти компанию для первого похода?','Загляни в <a href="'+invite+'" '+external+'>Discord UNITE</a>. Напиши, где играешь, какое подземелье хочешь пройти и когда тебе удобно.']
- ];
+ const items=questions.map(row=>{
+   const url=safeLink(row.link),label=String(row.label||''),answer=String(row.answer||'');
+   const parts=answer.split(label);
+   let body=escapeText(answer);
+   if(url&&label){
+     const link='<a href="'+url+'" '+external+'>'+escapeText(label)+'</a>';
+     body=parts.length>1?escapeText(parts.shift())+link+escapeText(parts.join(label)):body+' '+link;
+   }
+   return [escapeText(row.question),body];
+ });
  return '<section class="screen inner questions">'+back(5)+'<div><span class="label">FFXIV ✦ UNITE</span><h2>Частые вопросы</h2>'+items.map(([q,r])=>'<details name="faq"><summary>'+q+'</summary><p>'+r+'</p></details>').join('')+'</div></section>';
 }
 const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -158,6 +135,17 @@ function show(type,html){
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;
 }
+let swipeStart;
+dialog.addEventListener('touchstart',event=>{
+ swipeStart=event.touches.length===1 && event.target.closest('.full') ? event.touches[0] : null;
+},{passive:true});
+dialog.addEventListener('touchend',event=>{
+ const from=swipeStart, to=event.changedTouches[0];
+ swipeStart=null;
+ if(!from || !to || !dialog.open)return;
+ const dx=to.clientX-from.clientX;
+ if(Math.abs(dx)>48 && Math.abs(dx)>1.6*Math.abs(to.clientY-from.clientY)) viewer(photo+(dx<0?1:-1));
+});
 function viewer(i){
   photo=(i+pictures.length)%pictures.length;
   show('viewer',`<div class="frame"><img class="full" src="${escapeText(pictures[photo].image)}" alt="${escapeText(pictures[photo].title)}">
@@ -208,7 +196,18 @@ document.addEventListener('keydown',e=>{
   if(dialog.open){
     if(dialog.classList.contains('viewer'))viewer(photo+dir);
   }
-  else if($('.about'))pick('chapter',(chapter+dir+chapters().length)%chapters().length);
+  else if($('.about')&&sections.length)pick('chapter',(chapter+dir+sections.length)%sections.length);
 });
-render();
-
+async function start(){
+ try{
+   [settings,sections,questions]=await Promise.all(['home','about','faq'].map(async name=>{
+     const response=await fetch(name+'.json',{cache:'no-cache'});
+     if(!response.ok)throw Error();
+     return response.json();
+   }));
+ }catch{
+   settings={subtitle:'СНГ сообщество',game:'Final Fantasy XIV'};
+ }
+ render();
+}
+start();

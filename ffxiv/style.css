@@ -380,3 +380,67 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 @media(min-width:741px){.summary+.shots{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}}
 @media(max-width:740px){.summary+.shots{grid-template-columns:1fr}}
 .summary+.shots img{object-fit:contain;background:#030915}
+/* Navigation and cover */
+@media(min-width:801px){
+ header .utils{display:none}
+ header nav{margin-left:auto}
+ .home .shade{background:linear-gradient(90deg,#030d20fa,#081632df 32%,#0a142950 50%,transparent 68%),linear-gradient(#050f24b0,transparent 28%,#02091b52)}
+ .home .hero{width:42vw}
+ .home .actions{gap:clamp(14px,1.5vw,28px)}
+}
+.home .social{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:0;gap:7px;font:600 1rem "Segoe UI",sans-serif}
+.social svg{width:22px;fill:currentColor}
+.album{background:radial-gradient(ellipse 85vw 60vh at 20% 0,#173253,transparent),#060e1e}
+.album h2,.questions h2{font-size:clamp(2.4rem,4vw,4.6rem);margin:7px 0 26px}
+.album>div>.label,.questions .label{display:flex;align-items:center;gap:14px}
+.album>div>.label:after,.questions .label:after{content:"";width:110px;height:1px;background:linear-gradient(90deg,var(--edge),transparent)}
+.shots.folders{gap:22px}
+.folder{min-height:clamp(230px,31svh,380px);padding:clamp(18px,2vw,32px);border-color:#e0c29454}
+.folder:before{background:linear-gradient(0deg,#020819f5,rgba(4,13,31,.6) 35%,transparent 78%),linear-gradient(90deg,#030b1f66,transparent)}
+.folder img{transition:transform .65s ease}
+.folder:hover img,.folder:focus-visible img{transform:scale(1.045)}
+.folder .label{position:absolute;top:17px;left:18px;background:#041126dc;font-size:.69rem;padding:5px 12px;border-left:2px solid var(--gold)}
+.folder h3{margin:0 0 4px;text-shadow:0 2px 6px #000}
+.folder .description{font-size:.94rem;color:#d4deed}
+.folder>div{padding-right:44px;padding-top:45px}
+.folder:after{content:"→";position:absolute;right:5%;bottom:12%;border:1px solid var(--edge);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--gold);font:24px Georgia;background:#05132a88}
+.folder:hover:after{color:#071124;background:var(--gold)}
+.shots button{border-color:#d6be8d55}
+.shots button:hover{border-color:var(--gold)}
+.shots span{font-size:clamp(1.25rem,1.65vw,1.7rem)}
+.frame{touch-action:pan-y pinch-zoom}
+.viewer .full{animation:photoIn .32s ease-out}
+@keyframes photoIn{from{opacity:.35}to{opacity:1}}
+@media(max-width:800px){
+ header{background:#071226ed}
+ header nav.open{gap:0;font-size:1.45rem}
+ .home .actions{gap:14px}
+ .home .social{font-size:.94rem}
+ .about .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:18px;background:#061329bd;padding:5px}
+ .about .tabs button{font:500 clamp(.74rem,3.35vw,.96rem) "Segoe UI",sans-serif;min-height:42px}
+ .about .tabs button[aria-pressed=true]{background:#e8c48617}
+ .about .copy p{font-size:1rem}
+ .album,.questions{padding-top:calc(var(--head) + 22px)}
+ .shots.folders{gap:16px}
+ .folder{min-height:215px}
+ .questions summary{font-size:1.25rem}
+ .questions details{padding:0 13px}
+}
+@media(max-width:540px){
+ .home .hero{margin:0 auto}
+ .home .actions{display:grid;grid-template-columns:1fr 1fr;width:min(290px,100%);margin:auto;gap:4px 10px}
+ .home .join{grid-column:span 2;width:100%;min-height:48px}
+ .home .motto{margin:12px auto 16px}
+ .home{padding:42svh 18px 14px;justify-content:center}
+ .about h2{font-size:2.1rem}
+ .about .copy{margin-left:0}
+ .viewer .pager{gap:10px;justify-content:space-between}
+ .viewer .caption{flex:1}
+ .viewer .pager a{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){.viewer .full{animation:none}.folder img,.shots img{transition:none}}
+@media(min-width:801px) and (max-width:950px){header nav{gap:12px;font-size:.95rem}header .brand img{width:40px}header .brand span{font-size:1.04rem}header .brand small{font-size:.77rem}}
+.about .copy,.questions details,.motto{overflow-wrap:anywhere}
+.about .copy p,.questions p{white-space:pre-line}
+.about .tabs button{overflow-wrap:anywhere;min-width:0}
+.about .gold{white-space:normal}
