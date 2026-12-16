@@ -30,8 +30,7 @@ function home(){
   </section>`;
 }
 const trialUrl = 'https://freetrial.finalfantasyxiv.com/na/';
-const primaRelease='https://github.com/AngelicaProject/ProjectPrima/releases/tag/harmonia/2026.12.05.0001';
-const primaChanges='https://github.com/AngelicaProject/ProjectPrima/compare/harmonia/2026.12.01.0001...harmonia/2026.12.05.0001';
+const primaUrl='https://angelicaproject.github.io/ProjectPrimaSite/';
 function chapters(){
   return [
     [4,'Мир','Мир Final Fantasy XIV',
@@ -45,8 +44,7 @@ function chapters(){
       'https://www.youtube.com/watch?v=8mN8N5O5ru0','▶ Смотреть трейлер'],
     [9,'Русификатор','Project Prima',
       'Участники FFXIV UNITE помогают переводить Final Fantasy XIV на русский язык в рамках Project Prima. Это неофициальная локализация, которую создают игроки.',
-      'На GitHub опубликован выпуск от 5 декабря 2026 года. В сравнении с версией от 1 декабря можно посмотреть, что изменилось в переводе.',
-      primaChanges,'Сравнить версии',primaRelease,'Выпуск на GitHub'],
+      'Подробнее о русификаторе можно узнать на сайте проекта.',null,null,primaUrl,'Сайт Project Prima'],
     [1,'Профессии','Один герой, много ролей',
       'В FFXIV один персонаж может освоить несколько профессий. Сегодня паладин прикрывает друзей щитом, а завтра тот же герой лечит группу белой магией.',
       'В бою у каждой роли своя задача. Танк удерживает внимание противников, целитель поддерживает группу, а бойцы наносят основной урон.',
@@ -63,15 +61,15 @@ function chapters(){
 }
 function about(){
   const sections=chapters();
-  const [i,,title,first,second,href,label,primary='#chronicles',action='Хроники UNITE']=sections[chapter];
+  const [i,,title,first,second,href,label,primary,action]=sections[chapter];
   return `<section class="screen inner about">${back(i)}
     <div class="copy">
       <span class="label">Final Fantasy XIV Online</span>
       <div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${entry[1]}</button>`).join('')}</div>
       <div aria-live="polite"><h2>${title}</h2><p>${first}</p><p>${second}</p></div>
       <div class="actions">
-        <a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>
-        <a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>
+        ${primary?`<a class="gold" href="${primary}" ${primary.startsWith("#")?"":external}>${action}</a>`:""}
+        ${href?`<a class="more" href="${href}" ${href.startsWith('#')?'':external}>${label}</a>`:""}
       </div>
     </div>
   </section>`;
@@ -79,7 +77,7 @@ function about(){
 function faq(){
  const items=[
  ['Можно ли играть бесплатно?','Да. В <a href="'+trialUrl+'" '+external+'>Free Trial</a> можно играть до 80-го уровня без ограничения по времени. В неё входят A Realm Reborn, Heavensward, Stormblood и Shadowbringers. Для полной версии нужно купить игру и оплачивать подписку после окончания включённого периода.'],
- ['Есть ли русский язык?','Официального перевода на русский нет. Участники UNITE помогают делать фанатский русификатор <a href="'+primaRelease+'" '+external+'>Project Prima</a>.'],
+ ['Есть ли русский язык?','Официального перевода на русский нет. Участники UNITE помогают делать фанатский русификатор <a href="'+primaUrl+'" '+external+'>Project Prima</a>.'],
  ['Можно ли играть в одиночку?','Большую часть сюжета можно пройти самостоятельно. В подземельях с Duty Support тебе помогут игровые персонажи. Для некоторых испытаний понадобятся другие игроки, их подберёт Duty Finder.'],
  ['Можно ли играть с друзьями на Free Trial?','Да. Попроси друга с полной версией пригласить тебя в группу. Самостоятельно создавать группы на пробной версии нельзя.'],
  ['Нужно ли создавать нового персонажа для другой профессии?','Нет. После задания гильдии первого класса на 10-м уровне можно осваивать другие классы. Чтобы сменить класс, экипируй соответствующее оружие или инструмент.'],
