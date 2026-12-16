@@ -362,3 +362,8 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .arrow:hover,.arrow:focus-visible{background:var(--gold);color:var(--ink)}
 .viewer .caption{text-align:center}
 @media(max-width:600px),(max-height:440px){.viewer #close{top:3px;right:3px;margin:0;width:36px;height:36px}.viewer .pager{padding:9px;gap:12px}.viewer .pager h2{font-size:1.15rem}}
+.shots article,.caption,.shots span{min-width:0;overflow-wrap:anywhere}
+.credit{display:block;color:var(--gold);font-size:1rem;margin-top:8px}
+.description{white-space:pre-line;overflow-wrap:anywhere}
+.caption .description{max-width:60ch;margin:6px auto}
+.pager a{flex-shrink:0}

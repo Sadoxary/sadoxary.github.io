@@ -3,7 +3,7 @@ const stage = $('#stage'), dialog = $('#modal'), content = $('#content');
 const nav = $('#nav'), toggle = $('#toggle');
 const invite = 'https://discord.gg/QdpbY6YZv';
 const routes=['home','about','chronicles','gallery','faq'];
-const pictures='Под звёздами|В разгар боя|Крылатая компания|У ночного костра|На крыле дракона|Зал с часами|Закат над морем|Привал в подземелье|Полевой ужин|Встреча у фонтана|Дождь над площадью|Музыка у воды|На ступенях|Дорога к замку|Розовый склон|Над лугом|Погоня за птицей|Выше облаков'.split('|');
+let pictures=[];
 const src=i=>'assets/unite-'+i+'.webp';
 let photo=0,chapter=0;
 const t=ru=>ru;
@@ -85,10 +85,29 @@ function faq(){
  ];
  return '<section class="screen inner questions">'+back(5)+'<div><span class="label">FFXIV ✦ UNITE</span><h2>Частые вопросы</h2>'+items.map(([q,r])=>'<details name="faq"><summary>'+q+'</summary><p>'+r+'</p></details>').join('')+'</div></section>';
 }
+const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function credit(row){
+ return (row.author?'<strong class="credit">'+escapeText(row.author)+'</strong>':'')+
+   (row.description?'<p class="description">'+escapeText(row.description)+'</p>':'');
+}
+let request=0;
 function album(history){
- const stories=[[3,'После похода','Щиты можно отложить. У костра уже расстелили пледы, и кто-то достал гитару.'],[10,'Переждём дождь','Четверо у фонтана, один рассказчик и шляпа, под которой можно спрятаться от дождя.'],[4,'Держись крепче','Когда друг обещал показать мир с высоты, но забыл уточнить, за что держаться.']];
- const rows=history?stories:pictures.map((title,i)=>[i,title]);
- return '<section class="screen album"><div><span class="label">FFXIV ✦ UNITE</span><h2>'+(history?'Хроники UNITE':'Галерея')+'</h2><div class="shots">'+rows.map(([i,title,note])=>'<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="assets/thumb-'+i+'.webp" alt=""><span>'+title+'</span></button>'+(note?'<p>'+note+'</p>':'')+'</article>').join('')+'</div></div></section>';
+ const key=history?'chronicles':'gallery';
+ const token=++request;
+ pictures=[];
+ fetch(key+'.json',{cache:'no-cache'}).then(response=>{
+   if(!response.ok)throw Error();
+   return response.json();
+ }).then(rows=>{
+   const box=$('.shots');
+   if(token!==request||!box)return;
+   pictures=rows.filter(row=>row?.title && /^\/ffxiv\/media\/[^?#]+\.(png|jpe?g|avif|webp)$/i.test(row.image)&&!row.image.includes('..'));
+   box.innerHTML=pictures.map((row,i)=>{
+     const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
+     return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
+   }).join('')||'<p>Публикаций пока нет.</p>';
+ }).catch(()=>{if(token===request&&$('.shots'))$('.shots').textContent='Не удалось загрузить публикации. Обновите страницу.'});
+ return '<section class="screen album"><div><span class="label">FFXIV ✦ UNITE</span><h2>'+(history?'Хроники UNITE':'Галерея')+'</h2><div class="shots">Загрузка…</div></div></section>';
 }
 function menu(open){
   toggle.setAttribute('aria-expanded',open);
@@ -116,13 +135,13 @@ function show(type,html){
 }
 function viewer(i){
   photo=(i+pictures.length)%pictures.length;
-  show('viewer',`<div class="frame"><img class="full" src="${src(photo)}" alt="${pictures[photo]}">
+  show('viewer',`<div class="frame"><img class="full" src="${escapeText(pictures[photo].image)}" alt="${escapeText(pictures[photo].title)}">
     <button class="arrow" data-do="prev" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
     <button class="arrow" data-do="next" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
     </div><div class="pager">
-    <div class="caption"><h2 id="modal-heading">${pictures[photo]}</h2>
-<span>${photo+1} / ${pictures.length}</span></div>
-    <a download="unite-${photo}.webp" href="${src(photo)}">${t('Скачать','Download')}</a></div>`);
+    <div class="caption"><h2 id="modal-heading">${escapeText(pictures[photo].title)}</h2>
+${credit(pictures[photo])}<span>${photo+1} / ${pictures.length}</span></div>
+    <a download href="${escapeText(pictures[photo].image)}">${t('Скачать','Download')}</a></div>`);
 }
 function pick(key,i){
  chapter=i;

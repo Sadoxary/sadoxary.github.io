@@ -1,0 +1,46 @@
+media:
+  input: ffxiv/media
+  output: /ffxiv/media
+  extensions: [jpg, jpeg, webp, png, avif]
+  rename: safe
+content:
+  - name: gallery
+    label: Галерея
+    type: file
+    path: ffxiv/gallery.json
+    list: true
+    fields:
+      - name: title
+        label: Название
+        type: string
+        required: true
+      - name: image
+        label: Изображение
+        type: image
+        required: true
+      - name: author
+        label: Автор или соавторы через запятую
+        type: string
+      - name: description
+        label: Описание
+        type: text
+  - name: chronicles
+    label: Хроники UNITE
+    type: file
+    path: ffxiv/chronicles.json
+    list: true
+    fields:
+      - name: title
+        label: Название
+        type: string
+        required: true
+      - name: image
+        label: Изображение
+        type: image
+        required: true
+      - name: author
+        label: Автор или соавторы через запятую
+        type: string
+      - name: description
+        label: Описание
+        type: text
