@@ -2,10 +2,10 @@ const $ = s => document.querySelector(s);
 const stage = $('#stage'), dialog = $('#modal'), content = $('#content');
 const nav = $('#nav'), toggle = $('#toggle'), lang = $('#lang'), sound = $('#audio');
 const invite = 'https://discord.gg/QdpbY6YZv';
-const routes = ['home','community','party','guide','gallery'];
+const routes = ['home','about','community','party','guide','gallery'];
 const art = ['harbor','thanalan','shroud','camp','road'];
 const src = i => 'assets/' + art[i] + '.webp';
-let en=false, scene=0, photo=0, topic=0;
+let en=false, scene=0, photo=0, topic=0, chapter=0;
 const t = (ru, english) => en ? english : ru;
 const names = () => t(['Лимса Ломинса','Уль’да','Гридания','Привал у Ишгарда','Дорога к побережью'],['Limsa Lominsa','Ul’dah','Gridania','By the gates of Ishgard','The coastal road']);
 const regions = () => t(['Ла Носка','Таналан','Чёрный лес','Куртас','Ла Носка'],['La Noscea','Thanalan','Black Shroud','Coerthas','La Noscea']);
@@ -36,6 +36,50 @@ function home(){
         <span><small>FFXIV ✦ Unite</small>${t('Впервые у нас?','New to the community?')}</span>
       </a>
       <div class="scenes"><button id="region" data-do="photo" data-i="${scene}">${regions()[scene]} · ${names()[scene]}</button><div class="dots">${names().map((name,i)=>`<button aria-label="${regions()[i]} · ${name}" aria-pressed="${scene===i}" data-do="scene" data-i="${i}"></button>`).join('')}</div></div>
+    </div>
+  </section>`;
+}
+const trialUrl = 'https://freetrial.finalfantasyxiv.com/na/';
+function chapters(){
+  return [
+    [4,t('Мир','World'),t('Твой путь в Эорзее','Your road through Eorzea'),
+      t('Final Fantasy XIV — сюжетная онлайн-ролевая игра. Создай персонажа и выбери первый класс. От него зависит, где начнётся твоя история — в портовой Лимсе Ломинсе, пустынной Уль’де или лесной Гридании.',
+        'Final Fantasy XIV is a story-driven online RPG. Create a character and pick a class. That choice sets your starting city — the port of Limsa Lominsa, the desert city of Ul’dah or the forest haven of Gridania.'),
+      t('Между сюжетными заданиями можно отправиться на рыбалку, смастерить наряд или поучаствовать в гонках на чокобо в «Золотом блюдце».',
+        'Between quests, try fishing, craft an outfit or head to the Gold Saucer for a chocobo race.'),
+      '#gallery',t('Стартовые города','Starting cities')],
+    [0,t('Профессии','Jobs'),t('Один герой, много ролей','One hero, many roles'),
+      t('Сегодня ты прикрываешь группу в роли паладина, а завтра лечишь друзей белой магией. На одном персонаже можно открыть разные профессии и развивать каждую отдельно.',
+        'Protect the party as a paladin today and heal your friends as a white mage tomorrow. You can unlock and level different jobs on a single character.'),
+      t('Попробуй три роли в бою. Танк удерживает внимание противников, целитель поддерживает группу, а DPS наносит основной урон.',
+        'Try three combat roles. Tanks keep enemies focused on them, healers sustain the party and DPS deal most of the damage.'),
+      links[2],t('Справочник профессий','Job guide')],
+    [3,t('Группа','Party'),t('Вместе или в своём темпе','Together or at your pace'),
+      t('Для первого похода в подземелье можно найти игроков через Duty Finder. А если хочется спокойно изучить маршрут, выбери сюжетное подземелье с поддержкой Duty Support и возьми в команду игровых персонажей.',
+        'Use Duty Finder to match with players for your first dungeon. Prefer exploring at your own pace? Choose a supported story dungeon in Duty Support and take NPC allies along.'),
+      t('Хочешь пройти с русскоязычной группой? Подготовь объявление для Discord. Если играешь на Free Trial, попроси кого-нибудь пригласить тебя в группу.',
+        'Want a Russian-speaking party? Prepare a post for Discord. On the Free Trial, ask another player to send you a party invite.'),
+      '#party',t('Собрать пати','Form a party')],
+    [2,'Free Trial',t('До 80-го уровня бесплатно','Free through level 80'),
+      t('В пробную версию входят A Realm Reborn и три дополнения — Heavensward, Stormblood и Shadowbringers. Ограничения по времени нет. При переходе на полную версию персонаж и прогресс сохраняются.',
+        'The Free Trial includes A Realm Reborn, Heavensward, Stormblood and Shadowbringers. There is no playtime limit, and your progress carries over to the full game.'),
+      t('Можно пользоваться Duty Finder и принимать приглашения в группу. Набор через Party Finder, вступление в Free Company, торговля и PvP недоступны.',
+        'You can use Duty Finder and accept party invitations. Recruiting through Party Finder, joining Free Companies, trading and PvP are unavailable.'),
+      invite,'Discord']
+  ];
+}
+function about(){
+  const sections=chapters();
+  const [i,,title,first,second,href,label]=sections[chapter];
+  return `<section class="screen inner about">${back(i)}
+    <div class="copy">
+      <span class="label">Final Fantasy XIV Online</span>
+      <div class="tabs">${sections.map((entry,k)=>`<button data-do="chapter" data-i="${k}" aria-pressed="${chapter===k}">${entry[1]}</button>`).join('')}</div>
+      <div aria-live="polite"><h2>${title}</h2><p>${first}</p><p>${second}</p></div>
+      <div class="actions">
+        <a class="gold" href="${trialUrl}" ${external}>${t('Играть бесплатно','Play for free')}</a>
+        <a class="more" href="${href}" ${href.startsWith('#')?'':external}>${chapter===3?discordIcon:''}${label}</a>
+      </div>
     </div>
   </section>`;
 }
@@ -171,7 +215,7 @@ function menu(open){
   nav.classList.toggle('open',open);
 }
 function render(){
-  const labels = t(['Главная','Сообщество','Сбор пати','Игрокам','Эорзея'],['Home','Community','Party','Resources','Eorzea']);
+  const labels = t(['Главная','Об игре','Сообщество','Сбор пати','Игрокам','Эорзея'],['Home','About','Community','Party','Resources','Eorzea']);
   const hash=location.hash.slice(1);
   const page = Math.max(0,routes.indexOf(hash));
   if(art.includes(hash))scene=art.indexOf(hash);
@@ -187,8 +231,8 @@ function render(){
   sound.setAttribute('aria-label',sound.title);
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
-  stage.innerHTML=[home,community,party,guide,gallery][page]();
-  if(page===2)bindForm();
+  stage.innerHTML=[home,about,community,party,guide,gallery][page]();
+  if(routes[page]==='party')bindForm();
 }
 function show(type,html){
   dialog.className=type;
@@ -235,6 +279,7 @@ async function music(){
 function pick(key,i){
   if(key==='scene')scene=i;
   if(key==='topic')topic=i;
+  if(key==='chapter')chapter=i;
   if(key==='scene'){
     const img=$('.backdrop');
     img.src=src(i);
@@ -257,7 +302,7 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('[data-do]');
   if(button){
     const key=button.dataset.do, i=Number(button.dataset.i);
-    if(['scene','topic'].includes(key))pick(key,i);
+    if(['scene','topic','chapter'].includes(key))pick(key,i);
     else actions[key](i);
   }
   if(event.target.closest('a[href^="#"]')){
@@ -286,6 +331,7 @@ document.addEventListener('keydown',e=>{
   if(dialog.open){
     if(dialog.classList.contains('viewer'))viewer(photo+dir);
   }else if($('.home'))pick('scene',(scene+dir+art.length)%art.length);
+  else if($('.about'))pick('chapter',(chapter+dir+chapters().length)%chapters().length);
   else if($('.inner'))pick('topic',(topic+dir+3)%3);
 });
 render();
