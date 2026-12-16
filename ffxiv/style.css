@@ -9,7 +9,7 @@ button:hover,a:hover{color:var(--gold)}
 :focus-visible{outline:2px solid #fff;outline-offset:5px}
 button{line-height:1.3}
 img,svg{display:block}
-header,.brand,nav,.utils,#lang,#audio,.actions,.play,.bar,.tease,.dots,.row,.tabs,.pager{display:flex;align-items:center}
+header,.brand,nav,.utils,#lang,.actions,.play,.bar,.tease,.dots,.row,.tabs,.pager{display:flex;align-items:center}
 header{height:var(--head);position:fixed;inset:0 0 auto;z-index:5;justify-content:space-between;padding:0 var(--gutter);background:linear-gradient(#050c1ce0,#07132773 70%,#07132700);text-shadow:0 2px 6px #000b}
 header:after{content:"";position:absolute;height:1px;bottom:0;left:var(--gutter);right:var(--gutter);background:linear-gradient(90deg,transparent,#fbe3af66 15% 85%,transparent);pointer-events:none}
 .brand{font:1.36rem/.95 Cinzel,Georgia;letter-spacing:.04em;text-transform:uppercase;gap:8px}
@@ -21,15 +21,8 @@ nav a[aria-current]{color:var(--gold);text-shadow:0 0 16px #ffc478a8,0 1px 5px #
 nav a[aria-current]:before{content:"";position:absolute;bottom:0;left:-20%;right:-20%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 nav a[aria-current]:after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 10px #ffd893;position:absolute;left:calc(50% - 3px);bottom:-3px}
 .utils{gap:20px}
-#lang,#audio,#toggle{height:44px;justify-content:center;filter:drop-shadow(0 1px 4px #07112488)}
+#lang,#toggle{height:44px;justify-content:center;filter:drop-shadow(0 1px 4px #07112488)}
 #lang{gap:8px;font-size:.9rem;letter-spacing:.09em}
-#audio{width:44px;gap:3px}
-#audio i{width:2px;height:7px;background:currentColor}
-#audio i:nth-child(2){height:15px;animation-delay:-.4s}
-#audio i:nth-child(3){height:23px;animation-delay:-.15s}
-#audio i:nth-child(4){height:12px;animation-delay:-.68s}
-#audio[aria-pressed=true] i{animation-name:pulse;animation-duration:.78s;animation-iteration-count:infinite;animation-direction:alternate;color:var(--gold)}
-#audio[aria-pressed=false]:after{content:"";position:absolute;width:30px;height:1px;background:currentColor;transform:rotate(-46deg);box-shadow:0 2px 0 #182039}
 #toggle{display:none}
 main:focus{outline:none}
 .screen{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden;padding:calc(var(--head) + 32px) var(--gutter) 50px;display:flex;flex-direction:column;justify-content:center}
@@ -104,7 +97,6 @@ dialog.viewer{width:min(94vw,1500px);background:#030915}
 @keyframes rise{from{transform:translateY(12px);opacity:0}}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @keyframes drift{0%{opacity:0}30%{opacity:.9}75%{opacity:.5}100%{opacity:0;transform:translate(12vw,-90vh)}}
-@keyframes pulse{to{transform:scaleY(.28)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media(max-width:980px){
