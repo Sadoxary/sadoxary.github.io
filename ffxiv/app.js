@@ -1,79 +1,181 @@
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), dialog = $('#modal'), content = $('#content');
 const nav = $('#nav'), toggle = $('#toggle'), lang = $('#lang'), sound = $('#audio');
-let en = false, scene = 0, person = 0, place = 0, photo = 0;
-const t = (ru, english) => en ? english : ru;
-const routes = ['home','people','world','news','gallery'];
-const art = ['vesper','tower','garden','emil','rose'];
+const invite = 'https://discord.gg/QdpbY6YZv';
+const routes = ['home','community','party','guide','gallery'];
+const art = ['harbor','thanalan','shroud','camp','road'];
 const src = i => 'assets/' + art[i] + '.webp';
-const names = () => [
-  t('Элиза Вейн','Eliza Vane'), t('Башня приливов','The Tide Tower'),
-  t('Синий сад','The Blue Garden'), t('Эмиль Кроу','Emil Crow'), t('Роза Вельт','Rose Velt')
-];
-const people = () => [
-  [0,t('Сыщица городского архива','Archive detective'),t('Элиза слышит последние звуки, которые запомнило стекло. Сегодня утром из осколка с башенной площади она услышала свой голос. В полночь она просила кого-то бежать.','Eliza can hear the last sounds remembered by glass. This morning a shard from the tower square spoke in her own voice. At midnight, she was telling someone to run.')],
-  [3,t('Часовщик','Clockmaker'),t('Эмиль заводит башенные часы со дня исчезновения отца. Каждую ночь он сверяет их ход со своими карманными. Вчера стрелки впервые разошлись ровно на час.','Emil has wound the tower clock ever since his father disappeared. Each night he checks it against his pocket watch. Last night, for the first time, they disagreed by exactly one hour.')],
-  [4,t('Хранительница сада','Keeper of the garden'),t('Роза выводит цветы, которые распускаются под бой курантов. В её журнале есть зарисовка с полуночной отметкой. На ней все бутоны ещё закрыты.','Rose grows flowers that open at the sound of the chimes. In her journal is a drawing marked midnight. Every bud is still closed.')]
-];
-const places = () => [
-  t('Под мостами Веспера вода течёт в обе стороны. Каждый час башенные часы меняют направление течения. Если часы пропустят удар, лодки у нижних шлюзов окажутся в ловушке.','Water flows both ways under the bridges of Vesper. Every hour, the tower clock reverses the current. A missed chime could trap the boats at the lower gates.'),
-  t('За стеклом старой оранжереи хранится первый циферблат Веспера. В его синих пластинах остаётся эхо каждого удара башенных часов. Ночью одна из пластин пропала.','The old conservatory holds the first clock face of Vesper. Each of its blue panes preserves an echo of the tower bells. One pane vanished overnight.')
-];
-const news = () => [
-  [2,t('Дело открыто','New case'),t('Тайна пропавшего часа','The missing hour'),t('Сегодня ночью в Веспере после одиннадцати пробило сразу час. Из оранжереи исчезло синее стекло, а в архив доставили три противоречивых свидетельства. Восстановите ход событий по уликам.','Last night, the clock in Vesper struck one right after eleven. A blue pane disappeared from the conservatory. Three conflicting accounts reached the archive. Reconstruct the night from the clues.'),'case'],
-  [0,t('Досье','Profiles'),t('Три свидетеля полуночи','Three witnesses to midnight'),t('Сыщица, часовщик и хранительница сада помнят разные версии одной ночи. Загляните в их досье и решите, чьим часам можно доверять.','A detective, a clockmaker and a gardener remember different versions of the same night. Read their profiles and decide whose clock to trust.'),'people'],
-  [1,t('Атлас','Atlas'),t('Веспер после заката','Vesper after sunset'),t('Путь от башни до Синего сада занимает ровно двенадцать минут. На старых планах между ними проведена ещё одна линия. Она идёт под водой.','The walk from the tower to the Blue Garden takes exactly twelve minutes. Old maps show a second route between them. It runs underwater.'),'world']
-];
+let en=false, scene=0, photo=0, topic=0;
+const t = (ru, english) => en ? english : ru;
+const names = () => t(['Лимса Ломинса','Уль’да','Гридания','Привал у Ишгарда','Дорога к побережью'],['Limsa Lominsa','Ul’dah','Gridania','By the gates of Ishgard','The coastal road']);
+const regions = () => t(['Ла Носка','Таналан','Чёрный лес','Куртас','Ла Носка'],['La Noscea','Thanalan','Black Shroud','Coerthas','La Noscea']);
+const startingClasses = ['Marauder, Arcanist','Gladiator, Pugilist, Thaumaturge','Archer, Lancer, Conjurer'];
+const external = 'target="_blank" rel="noopener noreferrer"';
+const discordIcon = `<svg viewBox="0 0 32 26" width="25" height="22" aria-hidden="true" fill="currentColor">
+  <path d="M7 3Q10 1 13 1L14 3H18L19 1Q22 1 25 3Q30 10 30 20Q27 23 22 24L20 21L23 19Q16 22 9 19L12 21L10 24Q5 23 2 20Q2 10 7 3ZM12 10a2.6 3.1 0 1 0 0 6.2A2.6 3.1 0 1 0 12 10M20 10a2.6 3.1 0 1 0 0 6.2A2.6 3.1 0 1 0 20 10" fill-rule="evenodd"/></svg>`;
+const join = () => `<a class="gold join" href="${invite}" ${external}>${discordIcon}${t('Войти в Discord','Join Discord')}</a>`;
+const partyLink = () => `<a class="play" href="#party"><b><svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+<circle cx="11" cy="9" r="4"/><path d="M3 22a8 7 0 0 1 16 0M18 5a4 4 0 0 1 0 8M20 15a7 7 0 0 1 5 7"/></svg></b>${t('Собрать пати','Form a party')}</a>`;
 const filigree = `<svg viewBox="0 0 300 48" class="filigree" fill="none" stroke="currentColor" aria-hidden="true">
 <path d="M1 34H114L130 28 150 36 170 28 186 34H299M52 30H103L110 34M248 30H197L190 34M111 34Q150 -7 189 34M126 34Q150 1 174 34" stroke-width=".8"/>
 <path d="M150 0L154 22 169 27 154 30 150 47 146 30 131 27 146 22Z M95 30L100 34 95 38 90 34Z M205 30L210 34 205 38 200 34Z" fill="currentColor"/>
 <circle cx="150" cy="27" r="13"/><circle cx="119" cy="17" r="1.5"/><circle cx="181" cy="17" r="1.5"/></svg>`;
 const dust = '<div class="dust" aria-hidden="true">' + Array.from({length:42},(_,i)=>
   `<i style="left:${i*71%100}%;width:${i%3+1}px;height:${i%3+1}px;animation-duration:${9+i%13}s;animation-delay:-${i*2.7}s"></i>`).join('') + '</div>';
-const back = (i, portrait=false) => `<img class="backdrop ${art[i]} ${portrait?'portrait':''}" alt="" src="${src(i)}"><div class="shade"></div>${dust}`;
-const caseButton = () => `<button class="gold" data-do="case">${t('Открыть дело','Open case')}</button>`;
+
+const back = i => `<img class="backdrop ${art[i]}" alt="" src="${src(i)}"><div class="shade"></div>${dust}`;
 function home(){
-  const item = news()[0];
-  return `<section class="screen home ${scene?'alt':''}">
-    ${back(scene)}
+  return `<section class="screen home ${scene?'alt':''}">${back(scene)}
     <div class="hero">${filigree}
-      <h1><span>Vesper</span> <small>Archive</small></h1>
-      <p class="motto">${t('Город, укравший полночь','The city that stole midnight')}</p>
-      <div class="actions">${caseButton()}<button class="play" data-do="film"><b></b>${t('Смотреть тизер','Play teaser')}</button></div>
+      <h1 aria-label="FFXIV ✦ Unite"><span>FFXIV</span><small>Unite</small></h1>
+      <p class="motto">${t('Русскоязычное сообщество','Russian-speaking community')}<br>Final Fantasy XIV</p>
+      <div class="actions">${join()}${partyLink()}</div>
     </div>
     <div class="bar">
-      <button class="tease" data-do="article" data-i="0"><img src="${src(2)}" alt=""><span><small>${item[1]}</small>${item[2]}</span></button>
-      <div class="dots">${[0,1,2].map(i=>`<button aria-label="${names()[i]}" aria-pressed="${scene===i}" data-do="scene" data-i="${i}"></button>`).join('')}</div>
+      <a class="tease" href="#community"><img src="${src(3)}" alt="">
+        <span><small>FFXIV ✦ Unite</small>${t('Впервые у нас?','New to the community?')}</span>
+      </a>
+      <div class="scenes"><button id="region" data-do="photo" data-i="${scene}">${regions()[scene]} · ${names()[scene]}</button><div class="dots">${names().map((name,i)=>`<button aria-label="${regions()[i]} · ${name}" aria-pressed="${scene===i}" data-do="scene" data-i="${i}"></button>`).join('')}</div></div>
+    </div>
+  </section>`;
+}
+function community(){
+  const topics = [
+    [3,t('Знакомство','Introductions'),t('Встречаемся в Эорзее','Meet us in Eorzea'),
+     t('FFXIV ✦ Unite объединяет тех, кто играет в Final Fantasy XIV и общается по-русски. Заходи в Discord и расскажи, как зовут твоего персонажа, на каком мире ты играешь и чем хочешь заняться сегодня.','FFXIV ✦ Unite is a place to play Final Fantasy XIV together in Russian. Drop into Discord with your character name, home world and plans for the evening.')],
+    [0,t('Новичкам','First steps'),t('Первое подземелье','Your first dungeon'),
+     t('Идёшь в Састашу впервые? Скажи об этом в группе. Если хочешь посмотреть все кат-сцены или разобраться в механиках без подсказок, добавь это в объявление.','Heading to Sastasha for the first time? Tell your party. Add a note if you want to watch every cutscene or figure out mechanics without hints.')],
+    [4,t('Совместная игра','Playing together'),t('Куда идём сегодня?','Where to today?'),
+     t('Позови друзей на рулетки, собери группу на карты сокровищ или предложи маршрут для съёмки в /gpose. Для рейда укажи сложность, знакомые механики и нужные роли.','Invite friends to run roulettes, hunt for treasure or explore new /gpose spots. For raids, mention difficulty, progression point and open roles.')]
+  ];
+  const [i,,title,description]=topics[topic];
+  return `<section class="screen inner">${back(i)}
+    <div class="copy">
+      <span class="label">FFXIV ✦ Unite</span>
+      <h2>${title}</h2><p>${description}</p>
+      <div class="tabs">${topics.map((entry,k)=>`<button data-do="topic" data-i="${k}" aria-pressed="${topic===k}">${entry[1]}</button>`).join('')}</div>
+      <div class="actions">${join()}${partyLink()}</div>
     </div>
   </section>`;
 }
 
-function inner(isPeople) {
-  const who = people()[person], active = isPeople ? person : place;
-  const list = isPeople ? people().map(x=>x[0]) : [1,2], i = list[active];
-  return `<section class="screen inner ${isPeople?'people':''}">${back(i,i>2)}
-    <div class="copy">
-      <span class="label">${isPeople?who[1]:t('Мир Веспера','World of Vesper')}</span>
-      <h2>${names()[i]}</h2><p>${isPeople?who[2]:places()[place]}</p>
-      <div class="tabs">${list.map((id,k)=>`<button data-do="${isPeople?'person':'place'}" data-i="${k}" aria-pressed="${active===k}">${isPeople?`<img class="${art[id]}" src="${src(id)}" alt="${names()[id]}">`:names()[id]}</button>`).join('')}</div>
-    </div>
-  </section>`;
+const links = [
+  "https://eu.finalfantasyxiv.com/lodestone/community_finder/",
+  "https://eu.finalfantasyxiv.com/lodestone/playguide/",
+  "https://eu.finalfantasyxiv.com/jobguide/battle/",
+  "https://eu.finalfantasyxiv.com/lodestone/worldstatus/",
+  "https://eu.finalfantasyxiv.com/lodestone/news/",
+  "https://eu.finalfantasyxiv.com/lodestone/character/"
+];
+function guide(){
+  const titles=t(['Поиск сообщества','Первые шаги','Боевые профессии','Статус миров','Новости FFXIV','Поиск персонажей'],
+    ['Community Finder','Getting started','Combat jobs','Server status','FFXIV news','Character search']);
+  const hints=t(['Подбери Free Company или Linkshell на своём мире.','Разберись с интерфейсом и основами игры.','Посмотри умения, комбинации и шкалы профессий.','Проверь, доступен ли мир перед входом.','Посмотри объявления и расписание техработ.','Найди профиль по имени и миру.'],
+    ['Find a Free Company or a Linkshell on your world.','Learn the controls and the basics of play.','Browse actions, combos and job gauges.','Check world availability before you log in.','Read announcements and maintenance updates.','Look up a profile by name and world.']);
+  return `<section class="screen collection"><div>
+    <div class="label">The Lodestone · EN</div><h2>${t('Игрокам','Player resources')}</h2>
+    <div class="links">${[1,2,0,5,3,4].map(i=>`<a href="${links[i]}" ${external}>
+      <strong>${titles[i]}</strong><span>${hints[i]}</span></a>`).join('')}</div>
+    <p class="credit">${t('FFXIV ✦ Unite — фанатское сообщество. Официальные материалы игры принадлежат Square Enix.','FFXIV ✦ Unite is a fan community. Official game materials belong to Square Enix.')}</p>
+  </div></section>`;
 }
-function collection(isNews){
-  const grid = art.map((id,i)=>`<button data-do="photo" data-i="${i}"><img alt="" src="${src(i)}"><span>${names()[i]}</span></button>`).join('');
-  const stories = news().map(([i,type,title],k)=>`<button class="row" data-do="article" data-i="${k}"><img alt="" src="${src(i)}"><span><small class="label">${type}</small>${title}</span></button>`).join('');
-  return `<section class="screen collection"><div><h2>${isNews?t('Новости','News'):t('Галерея','Gallery')}</h2><div class="${isNews?'list':'grid'}">${isNews?stories:grid}</div></div></section>`;
+function gallery(){
+  return `<section class="screen collection"><div><div class="label">${t('Иллюстрации Unite','Unite artwork')}</div>
+    <h2>${t('Галерея Эорзеи','Eorzea gallery')}</h2>
+    <div class="grid">${names().map((name,i)=>`<button data-do="photo" data-i="${i}"><img alt="" src="${src(i)}"><span><small class="label">${regions()[i]}</small>${name}</span></button>`).join('')}</div>
+  </div></section>`;
+}
+const activity = () => t(['Рулетки','Подземелье','Испытание','Рейд','Карты сокровищ','Фотопрогулка','Другое'],
+  ['Roulettes','Dungeon','Trial','Raid','Treasure maps','Photo walk','Other']);
+const roles = () => t(['Танк','Хилер','DPS'],['Tank','Healer','DPS']);
+const draft={type:0, duty:'', world:'', time:'', note:'', roles:[]};
+function party(){
+  const fields = [
+    ['duty',t('Название','Duty or activity'),t('Например, Састаша','e.g. Sastasha')],
+    ['world',t('Мир или дата-центр','World or data center'),'Light, Chaos…'],
+    ['time',t('Когда по твоему времени','Your local time'),'']
+  ];
+  return `<section class="screen collection party"><div>
+    <div class="label">FFXIV ✦ Unite</div>
+    <h2>${t('Собрать пати','Form a party')}</h2>
+    <div class="columns">
+      <form id="recruit">
+        <label>${t('Активность','Activity')}<select name="type">${activity().map((a,i)=>`<option value="${i}">${a}</option>`).join('')}</select></label>
+        ${fields.map(([name,label,placeholder])=>`<label>${label}<input type="${name==='time'?'datetime-local':'text'}" name="${name}" placeholder="${placeholder}" maxlength="80"></label>`).join('')}
+        <fieldset><legend>${t('Кого ищем','Roles needed')}</legend>
+          ${roles().map((v,i)=>`<label><input type="checkbox" name="role" value="${i}">${v}</label>`).join('')}
+        </fieldset>
+        <label class="note">${t('Пожелания','Notes')}<textarea name="note" rows="2" maxlength="400" placeholder="${t('Иду впервые, смотрим кат-сцены','First run, watching cutscenes')}"></textarea></label>
+      </form>
+      <div class="message">
+        <h3>${t('Объявление','Recruitment post')}</h3>
+        <div id="preview" tabindex="0" aria-live="polite"></div>
+        <p>${t('Скопируй текст и вставь его в чат Discord. Время отобразится в часовом поясе каждого игрока.','Copy the post into Discord. Each player will see their own local time.')}</p>
+        <button class="gold" data-do="copy">${t('Скопировать','Copy post')}</button>
+        <a class="chat" href="${invite}" ${external}>${discordIcon} Discord</a>
+        <div role="status" id="feedback"></div>
+      </div>
+    </div>
+  </div></section>`;
+}
+function message(raw=false){
+  const txt = s=>s.trim().replaceAll('@','@\u200b');
+  const when=draft.time?new Date(draft.time):null;
+  const time=when && Number.isFinite(+when)?
+    (raw?'<t:'+Math.floor(+when/1000)+':f>':when.toLocaleString(en?'en-GB':'ru-RU',{dateStyle:'medium',timeStyle:'short'}))
+    :t('По договорённости','Flexible');
+  return [
+    t('Собираю пати','Looking for a party')+' • '+[activity()[draft.type],txt(draft.duty)].filter(Boolean).join(' — '),
+    draft.world.trim()?t('Мир / ДЦ','World / DC')+' · '+txt(draft.world):'',
+    t('Когда','When')+' · '+time,
+    t('Ищем','Needed')+' · '+(draft.roles.map(i=>roles()[i]).join(', ')||t('любые роли','any role')),
+    txt(draft.note)
+  ].filter(Boolean).join('\n');
+}
+
+function bindForm(){
+  const form=$('#recruit');
+  for(const name of ['type','world','time','duty','note'])form.elements[name].value=draft[name];
+  for(const item of form.querySelectorAll('[name="role"]'))item.checked=draft.roles.includes(item.value);
+  const update=()=>{
+    const data=new FormData(form);
+    for(const name of ['type','world','time','duty','note'])draft[name]=data.get(name);
+    draft.roles=data.getAll('role');
+    $('#preview').textContent=message();
+    $('#feedback').textContent='';
+  };
+  form.addEventListener('input',update);
+  form.onsubmit=e=>e.preventDefault();
+  update();
+}
+async function copyPost(){
+  const output=$('#feedback');
+  if(draft.time && new Date(draft.time)<=new Date()){
+    output.textContent=t('Время сбора уже прошло. Выбери новое время.','That time has passed. Pick a future time.');
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(message(true));
+    output.textContent=t('Скопировано. Теперь вставь в Discord.','Copied. Paste into Discord.');
+  }catch{
+    const preview=$('#preview');
+    if(!preview)return;
+    preview.textContent=message(true);
+    const range=document.createRange();range.selectNodeContents(preview);
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+    output.textContent=t('Скопируй выделенный текст вручную.','Copy the selected text manually.');
+  }
 }
 function menu(open){
   toggle.setAttribute('aria-expanded',open);
   nav.classList.toggle('open',open);
 }
 function render(){
-  const labels = t(['Главная','Герои','Мир','Новости','Галерея'],['Home','Characters','World','News','Gallery']);
+  const labels = t(['Главная','Сообщество','Сбор пати','Игрокам','Эорзея'],['Home','Community','Party','Resources','Eorzea']);
   const page = Math.max(0,routes.indexOf(location.hash.slice(1)));
   menu(false);
   document.documentElement.lang=en?'en':'ru';
-  document.title=labels[page]+' · Vesper Archive';
+  document.title=labels[page]+' · FFXIV ✦ Unite';
   nav.innerHTML=routes.map((r,i)=>`<a href="#${r}" ${i===page?'aria-current="page"':''}>${labels[i]}</a>`).join('');
   $('#lang span').textContent=en?'EN':'RU';
   lang.title=t('Switch to English','Переключить на русский');
@@ -82,7 +184,8 @@ function render(){
   sound.setAttribute('aria-label',sound.title);
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
-  stage.innerHTML=[home,()=>inner(true),()=>inner(false),()=>collection(true),()=>collection(false)][page]();
+  stage.innerHTML=[home,community,party,guide,gallery][page]();
+  if(page===2)bindForm();
 }
 function show(type,html){
   dialog.className=type;
@@ -90,47 +193,15 @@ function show(type,html){
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;
 }
-function article(i){
-  const [id,kind,title,text,target]=news()[i];
-  const action = target==='case'?caseButton():`<a class="gold" href="#${target}">${i===1?t('К героям','Meet the cast'):t('К городу','Explore the city')}</a>`;
-  show('story',`<img class="cover" src="${src(id)}" alt=""><div class="reading"><span class="label">${kind}</span><h2 id="modal-heading">${title}</h2><p>${text}</p>${action}</div>`);
-}
-function gallery(i){
+function viewer(i){
   photo=(i+art.length)%art.length;
   show('viewer',`<img class="full" src="${src(photo)}" alt="${names()[photo]}"><div class="pager">
     <button data-do="prev">${t('Назад','Previous')}</button>
-    <h2 id="modal-heading">${names()[photo]}</h2>
+    <div class="caption"><h2 id="modal-heading">${regions()[photo]} · ${names()[photo]}</h2>
+      ${photo<3?`<span>${t('Стартовые классы','Starting classes')} · ${startingClasses[photo]}</span>`:''}</div>
     <button data-do="next">${t('Далее','Next')}</button>
-    <a download="vesper-${art[photo]}.webp" href="${src(photo)}">${t('Скачать','Download')}</a></div>`);
+    <a download="unite-${art[photo]}.webp" href="${src(photo)}">${t('Скачать','Download')}</a></div>`);
 }
-function openCase(){
-  const clues = [
-    [t('Журнал башни','Tower log'),t('В 23:59 счётчик на башне показывал 472. В 01:00 — 473. Счётчик прибавляет единицу за каждую минуту, пока идёт механизм.','The tower counter read 472 at 23:59 and 473 at 01:00. It advances once every minute the mechanism runs.')],
-    [t('Карманные часы','Pocket watch'),t('Эмиль записал время последнего удара. На башне был час ночи, на его независимых часах — ровно полночь. Вечером показания совпадали.','Emil noted the final chime. The tower showed one, his independent watch showed midnight. They had agreed that evening.')],
-    [t('Пломба','The seal'),t('Пломба на механизме цела. Но на ручке перевода стрелок осталась синяя стеклянная крошка.','The seal on the clockwork is intact. Blue glass dust coats the knob used to set the hands.')]
-  ];
-  const options=t(['Часы остановились на час','Кто-то перевёл стрелки вперёд','Эмиль забыл завести часы'],['The clock stopped for an hour','Someone moved the hands forward','Emil forgot to wind his watch']);
-  show('case',`<div class="reading"><span class="label">${t('Дело городского архива','City archive case file')}</span>
-    <h2 id="modal-heading">${news()[0][2]}</h2><p>${t('После 23:59 башенные часы показали 01:00. Изучите улики и объясните, куда исчез час.','At 23:59 the tower clock jumped to 01:00. Inspect the clues and explain the missing hour.')}</p>
-    ${clues.map(([k,v])=>`<details><summary>${k}</summary><p>${v}</p></details>`).join('')}
-    <p class="label">${t('Ваша версия','Your verdict')}</p>
-    ${options.map((v,k)=>`<button class="answer" data-do="answer" data-i="${k}">${v}</button>`).join('')}
-    <p id="result" role="status"></p></div>`);
-}
-function answer(i){
-  const result=$('#result');
-  result.textContent=[
-    t('При остановке башня отстала бы. Сравните показания с карманными часами.','A stopped clock would fall behind. Compare it to the pocket watch.'),
-    t('Дело раскрыто. Прошла всего минута. Кто-то перевёл стрелки, чтобы скрыть время кражи. Синее стекло связывает башню с оранжереей.','Case solved. Only a minute passed. Someone advanced the hands to disguise the time of the theft. The blue glass links the tower to the garden.'),
-    t('Даже без часов Эмиля остаётся счётчик башни. Сколько минут он отсчитал?','Even without Emil’s watch, the tower has its own counter. How many minutes passed?')
-  ][i];
-  if(i===1){
-    document.querySelectorAll('.answer').forEach(button=>button.disabled=true);
-    result.insertAdjacentHTML('beforeend',`<br><button data-do="close" class="gold">${t('Закрыть дело','Close case')}</button>`);
-  }
-  result.scrollIntoView({block:'nearest'});
-}
-
 let ctx, loop, beat=0;
 function chime(){
   if(!ctx || ctx.state!=='running') return;
@@ -158,45 +229,16 @@ async function music(){
   }
   sound.setAttribute('aria-pressed',!!loop);
 }
-let tick, elapsed=0, paused=false;
-function film(){
-  const shots=[
-    [1,t('В Веспере часы управляют рекой.','In Vesper, the clock commands the river.')],
-    [2,t('Вчера река не повернула вспять.','Last night, the tide never turned.')],
-    [3,t('«Мои часы показывали полночь».','“My watch said midnight.”')],
-    [4,t('«А колокол пробил час».','“But the bell struck one.”')],
-    [0,t('Кто украл полночь?','Who stole midnight?')]
-  ];
-  elapsed=0;paused=false;
-  show('film',`<div class="sequence"><div id="shot"></div><div class="film-tools"><button data-do="pause" id="pause">${t('Пауза','Pause')}</button><progress value="0" max="200"></progress><button data-do="music" id="notes">${t('Музыка','Music')}</button></div></div>`);
-  function frame(){
-    const shot=shots[Math.floor(elapsed/40)];
-    $('#shot').innerHTML=shot?`<div class="frame"><img alt="" src="${src(shot[0])}"></div><h2 id="modal-heading">${shot[1]}</h2>`:
-      `<h2 id="modal-heading">Vesper Archive</h2>${caseButton()}`;
-  }
-  frame();
-  tick=setInterval(()=>{
-    if(paused)return;
-    elapsed++;
-    $('progress').value=elapsed;
-    if(elapsed%40===0)frame();
-    if(elapsed>=200){clearInterval(tick);$('#pause').textContent=t('Повторить','Replay');}
-  },100);
-}
-function pause(){
-  if(elapsed>=200)return film();
-  paused=!paused;
-  $('#pause').textContent=paused?t('Продолжить','Resume'):t('Пауза','Pause');
-}
 function pick(key,i){
   if(key==='scene')scene=i;
-  if(key==='person')person=i;
-  if(key==='place')place=i;
+  if(key==='topic')topic=i;
   if(key==='scene'){
     const img=$('.backdrop');
     img.src=src(i);
     img.className='backdrop '+art[i];
     $('.home').classList.toggle('alt',!!i);
+    $('#region').textContent=regions()[i]+' · '+names()[i];
+    $('#region').dataset.i=i;
     document.querySelectorAll('.dots button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
   }else{
     render();
@@ -205,15 +247,13 @@ function pick(key,i){
 }
 
 const actions={
-  case:()=>{clearInterval(tick);openCase()}, answer, film, pause, music,
-  close:()=>dialog.close(), article, photo:gallery,
-  next:()=>gallery(photo+1),prev:()=>gallery(photo-1)
+  copy:copyPost,photo:viewer,next:()=>viewer(photo+1),prev:()=>viewer(photo-1)
 };
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-do]');
   if(button){
     const key=button.dataset.do, i=Number(button.dataset.i);
-    if(['scene','person','place'].includes(key))pick(key,i);
+    if(['scene','topic'].includes(key))pick(key,i);
     else actions[key](i);
   }
   if(event.target.closest('a[href^="#"]')){
@@ -225,7 +265,7 @@ document.addEventListener('click',event=>{
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
   }
 });
-dialog.addEventListener('close',()=>{clearInterval(tick);content.innerHTML=''});
+dialog.addEventListener('close',()=>{content.innerHTML=''});
 $('#close').onclick=()=>dialog.close();
 sound.onclick=music;
 lang.onclick=()=>{en=!en;render()};
@@ -236,13 +276,12 @@ window.addEventListener('hashchange',()=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
-  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('form'))return;
   const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
   if(!dir)return;
   if(dialog.open){
-    if(dialog.classList.contains('viewer'))gallery(photo+dir);
-  }else if($('.home'))pick('scene',(scene+dir+3)%3);
-  else if($('.people'))pick('person',(person+dir+3)%3);
-  else if($('.inner'))pick('place',1-place);
+    if(dialog.classList.contains('viewer'))viewer(photo+dir);
+  }else if($('.home'))pick('scene',(scene+dir+art.length)%art.length);
+  else if($('.inner'))pick('topic',(topic+dir+3)%3);
 });
 render();
