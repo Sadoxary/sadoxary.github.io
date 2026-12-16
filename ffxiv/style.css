@@ -352,3 +352,13 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .questions .backdrop{opacity:.42}
 }
 @media(max-width:640px){.shots{grid-template-columns:1fr}.shots span,.questions summary{font-size:1.3rem}.album h2,.questions h2{font-size:2.5rem}}
+.viewer #close{position:absolute;right:0}
+.frame{position:relative}
+.frame .full{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(92dvh - 106px)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:clamp(44px,4vw,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#040d20cc;border:1px solid var(--edge);color:var(--gold);touch-action:manipulation}
+.arrow[data-do=prev]{left:1.6%}
+.arrow[data-do=next]{right:1.6%}
+.arrow svg{width:55%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arrow:hover,.arrow:focus-visible{background:var(--gold);color:var(--ink)}
+.viewer .caption{text-align:center}
+@media(max-width:600px),(max-height:440px){.viewer #close{top:3px;right:3px;margin:0;width:36px;height:36px}.viewer .pager{padding:9px;gap:12px}.viewer .pager h2{font-size:1.15rem}}

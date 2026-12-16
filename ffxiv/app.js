@@ -116,11 +116,12 @@ function show(type,html){
 }
 function viewer(i){
   photo=(i+pictures.length)%pictures.length;
-  show('viewer',`<img class="full" src="${src(photo)}" alt="${pictures[photo]}"><div class="pager">
-    <button data-do="prev">${t('Назад','Previous')}</button>
+  show('viewer',`<div class="frame"><img class="full" src="${src(photo)}" alt="${pictures[photo]}">
+    <button class="arrow" data-do="prev" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="arrow" data-do="next" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div><div class="pager">
     <div class="caption"><h2 id="modal-heading">${pictures[photo]}</h2>
 <span>${photo+1} / ${pictures.length}</span></div>
-    <button data-do="next">${t('Далее','Next')}</button>
     <a download="unite-${photo}.webp" href="${src(photo)}">${t('Скачать','Download')}</a></div>`);
 }
 function pick(key,i){
