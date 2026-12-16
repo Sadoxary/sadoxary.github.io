@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), dialog = $('#modal'), content = $('#content');
-const nav = $('#nav'), toggle = $('#toggle'), sound = $('#audio');
+const nav = $('#nav'), toggle = $('#toggle');
 const invite = 'https://discord.gg/QdpbY6YZv';
 const routes=['home','about','chronicles','gallery','faq'];
 const pictures='Под звёздами|В разгар боя|Крылатая компания|У ночного костра|На крыле дракона|Зал с часами|Закат над морем|Привал в подземелье|Полевой ужин|Встреча у фонтана|Дождь над площадью|Музыка у воды|На ступенях|Дорога к замку|Розовый склон|Над лугом|Погоня за птицей|Выше облаков'.split('|');
@@ -104,8 +104,8 @@ function render(){
   menu(false);
   document.title=labels[page]+' · FFXIV ✦ Unite';
   nav.innerHTML=routes.map((r,i)=>`<a href="#${r}" ${i===page?'aria-current="page"':''}>${labels[i]}</a>`).join('');
-  sound.title=t('Музыка','Music');
-  sound.setAttribute('aria-label',sound.title);
+
+
   toggle.setAttribute('aria-label',t('Меню','Menu'));
   $('#close').setAttribute('aria-label',t('Закрыть','Close'));
   stage.innerHTML=[home,about,()=>album(true),()=>album(false),faq][page]();
@@ -124,33 +124,6 @@ function viewer(i){
 <span>${photo+1} / ${pictures.length}</span></div>
     <button data-do="next">${t('Далее','Next')}</button>
     <a download="unite-${photo}.webp" href="${src(photo)}">${t('Скачать','Download')}</a></div>`);
-}
-let ctx, loop, beat=0;
-function chime(){
-  if(!ctx || ctx.state!=='running') return;
-  const melody=[74,81,77,76,74,null,69,null,70,77,81,84,81,null,77,null,69,76,81,79,76,74,72,null,67,74,77,76,73,null,69,null];
-  const notes=[melody[beat]];
-  if(beat%8===0)notes.push([50,46,45,43][beat/8],[57,53,52,50][beat/8]);
-  for(const note of notes){
-    if(!note)continue;
-    const osc=ctx.createOscillator(), gain=ctx.createGain(), now=ctx.currentTime;
-    osc.frequency.value=440*2**((note-69)/12);
-    gain.gain.setValueAtTime(0,now);
-    gain.gain.linearRampToValueAtTime(.052,now+.06);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+4);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(now);osc.stop(now+4);
-  }
-  beat=(beat+1)%melody.length;
-}
-async function music(){
-  if(!ctx)ctx=new AudioContext();
-  if(loop){
-    clearInterval(loop);loop=null;await ctx.suspend();
-  }else{
-    await ctx.resume();chime();loop=setInterval(chime,580);
-  }
-  sound.setAttribute('aria-pressed',!!loop);
 }
 function pick(key,i){
  chapter=i;
@@ -178,7 +151,7 @@ document.addEventListener('click',event=>{
 });
 dialog.addEventListener('close',()=>{content.innerHTML=''});
 $('#close').onclick=()=>dialog.close();
-sound.onclick=music;
+
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
 window.addEventListener('hashchange',()=>{
   if(dialog.open)dialog.close();
