@@ -92,6 +92,20 @@ function credit(row){
    (row.description?'<p class="description">'+escapeText(row.description)+'</p>':'');
 }
 let request=0;
+const validPhoto=row=>row?.title && /^\/ffxiv\/media\/[^?#]+\.(png|jpe?g|avif|webp)$/i.test(row.image)&&!row.image.includes('..');
+function eventPath(title){
+ return '#chronicles/'+encodeURIComponent(title);
+}
+function folders(box,events){
+ box.classList.add('folders');
+ box.innerHTML=events.map(event=>{
+   const count=event.works?.filter(validPhoto).length||0;
+   return `<a class="folder" href="${escapeText(eventPath(event.title))}">
+     <img loading="lazy" src="${escapeText(event.image)}" alt="">
+     <div><small class="label">${count?'Работ · '+count:'Альбом готовится'}</small>
+     <h3>${escapeText(event.title)}</h3>${credit(event)}</div></a>`;
+ }).join('')||'<p>Событий пока нет.</p>';
+}
 function album(history){
  const key=history?'chronicles':'gallery';
  const token=++request;
@@ -102,7 +116,17 @@ function album(history){
  }).then(rows=>{
    const box=$('.shots');
    if(token!==request||!box)return;
-   pictures=rows.filter(row=>row?.title && /^\/ffxiv\/media\/[^?#]+\.(png|jpe?g|avif|webp)$/i.test(row.image)&&!row.image.includes('..'));
+   if(history){
+     const events=rows.filter(validPhoto);
+     if(!location.hash.startsWith('#chronicles/'))return folders(box,events);
+     const event=events.find(e=>eventPath(e.title)===location.hash);
+     const heading=box.previousElementSibling;
+     heading.previousElementSibling.innerHTML='<a href="#chronicles">← Все события</a>';
+     heading.textContent=event?.title||'Альбом не найден';
+     if(event)heading.insertAdjacentHTML('afterend','<div class="summary">'+credit(event)+'</div>');
+     rows=event?.works||[];
+   }
+   pictures=rows.filter(validPhoto);
    box.innerHTML=pictures.map((row,i)=>{
      const thumb=row.image.replace(/^\/ffxiv\/media\/unite-(\d+)\.webp$/, 'assets/thumb-$1.webp');
      return '<article><button data-do="photo" data-i="'+i+'"><img loading="lazy" src="'+escapeText(thumb)+'" alt=""><span>'+escapeText(row.title)+'</span></button>'+credit(row)+'</article>';
@@ -117,7 +141,7 @@ function menu(open){
 function render(){
   const labels=['Главная','Об игре','Хроники UNITE','Галерея','Частые вопросы'];
   const hash=(location.hash==='#guide'?'faq':location.hash.slice(1));
-  const page = Math.max(0,routes.indexOf(hash));
+  const page = Math.max(0,routes.indexOf(hash.split('/')[0]));
   $('.brand small').textContent=t('СНГ сообщество','CIS community');
   menu(false);
   document.title=labels[page]+' · FFXIV ✦ Unite';

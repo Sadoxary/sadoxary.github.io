@@ -31,16 +31,32 @@ content:
     list: true
     fields:
       - name: title
-        label: Название
+        label: Название события
         type: string
         required: true
       - name: image
-        label: Изображение
+        label: Обложка альбома
         type: image
         required: true
-      - name: author
-        label: Автор или соавторы через запятую
-        type: string
       - name: description
-        label: Описание
+        label: Дата и описание события
         type: text
+      - name: works
+        label: Работы участников
+        type: object
+        list: true
+        fields:
+            - name: title
+              label: Название
+              type: string
+              required: true
+            - name: image
+              label: Изображение
+              type: image
+              required: true
+            - name: author
+              label: Автор или соавторы через запятую
+              type: string
+            - name: description
+              label: Описание
+              type: text

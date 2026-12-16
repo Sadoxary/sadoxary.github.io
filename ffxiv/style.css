@@ -367,3 +367,16 @@ body:has(.album) header,body:has(.questions) header{background:#071226f5}
 .description{white-space:pre-line;overflow-wrap:anywhere}
 .caption .description{max-width:60ch;margin:6px auto}
 .pager a{flex-shrink:0}
+.shots.folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.folder{position:relative;display:flex;align-items:end;isolation:isolate;overflow:hidden;border:1px solid var(--edge);min-height:clamp(230px,22vw,340px);padding:clamp(18px,2vw,36px);overflow-wrap:anywhere}
+.folder img,.folder:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.folder:before{content:"";z-index:-1;background:linear-gradient(transparent,#030e22d9 70%,#030e22)}
+.folder h3{margin:8px 0;font-size:clamp(1.7rem,2.4vw,2.8rem)}
+.folder p{margin:0}
+.folder:hover,.folder:focus-visible{border-color:var(--gold);color:var(--gold)}
+.summary{margin-bottom:24px}
+.album h2{overflow-wrap:anywhere}
+@media(max-width:740px){.shots.folders{grid-template-columns:1fr;gap:16px}}
+@media(min-width:741px){.summary+.shots{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}}
+@media(max-width:740px){.summary+.shots{grid-template-columns:1fr}}
+.summary+.shots img{object-fit:contain;background:#030915}
