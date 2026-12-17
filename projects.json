@@ -1,0 +1,1114 @@
+[
+  {
+    "id": "pcg",
+    "short": "MMORPG · UE5",
+    "engine": "UE5",
+    "color": "#8dbd9e",
+    "cover": "/img/pcg-ew-village-bridge.jpg",
+    "ru": {
+      "title": "Ландшафт и PCG для MMORPG",
+      "subtitle": "Работа над окружением MMORPG в Unreal Engine 5",
+      "category": "Игровой проект · MMORPG",
+      "tag": "Ландшафт · процедурные поселения · растительность",
+      "text": "Я собирала рельеф в Gaea по концептам, а в Unreal Engine 5 скульптила и наполняла ландшафт. Я прокладывала дороги и реки, собирала горы из скальных мешей, формировала пещеры и каньоны. Также настраивала PCG для деревень, полей и размещения уникальной растительности.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Ландшафт и PCG"
+        },
+        {
+          "name": "Инструменты",
+          "value": "Gaea · Unreal Engine 5 · PCG · Watabou"
+        }
+      ]
+    },
+    "en": {
+      "title": "Landscape and PCG for an MMORPG",
+      "subtitle": "MMORPG environment work in Unreal Engine 5",
+      "category": "Game project · MMORPG",
+      "tag": "Landscape · procedural settlements · vegetation",
+      "text": "I developed the terrain in Gaea from concept art and sculpted and dressed the landscape in Unreal Engine 5. I shaped roads and rivers, built mountains from rock meshes, and formed caves and canyons. I also set up PCG for villages, fields and distinct vegetation placements.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Landscape and PCG"
+        },
+        {
+          "name": "Tools",
+          "value": "Gaea · Unreal Engine 5 · PCG · Watabou"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/pcg-ew-village-bridge.jpg",
+        "ru": {
+          "alt": "Деревня на берегу реки рядом с арочным мостом"
+        },
+        "en": {
+          "alt": "Village on a riverbank next to an arched bridge"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Мир и ландшафт"
+        },
+        "en": {
+          "heading": "World and landscape"
+        }
+      },
+      {
+        "image": "/img/pcg-ew-world-map.jpg",
+        "ru": {
+          "alt": "Карта мира сверху с дорогами и зонами ландшафта"
+        },
+        "en": {
+          "alt": "Top-down overview of the game world, with roads and terrain zones"
+        }
+      },
+      {
+        "image": "/img/pcg-ew-waterfalls.jpg",
+        "second": "/img/pcg-ew-hillside-sunset.jpg",
+        "ru": {
+          "alt": "Каскад водопадов",
+          "alt2": "Тропа на холме и силуэты гор на закате"
+        },
+        "en": {
+          "alt": "Waterfall terraces",
+          "alt2": "Hillside path and mountain silhouettes at sunset"
+        }
+      },
+      {
+        "image": "/img/pcg-ew-canyon.jpg",
+        "ru": {
+          "alt": "Каменная арка и водопады в ущелье"
+        },
+        "en": {
+          "alt": "Rock arch and waterfalls in a canyon"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Работа над рельефом в Gaea",
+          "body": "Формы рельефа я собирала по концептам. Эти карты высот показывают рабочие итерации береговой линии и горного рельефа."
+        },
+        "en": {
+          "heading": "Terrain development in Gaea",
+          "body": "I used the concepts to establish the terrain shapes. These heightmap exports show iterations on the coastline and mountain terrain."
+        }
+      },
+      {
+        "image": "/img/gaea-island.jpg",
+        "second": "/img/gaea-mountains.jpg",
+        "ru": {
+          "alt": "Карта высот береговой линии из Gaea",
+          "alt2": "Карта высот горного рельефа из Gaea"
+        },
+        "en": {
+          "alt": "Coastline heightmap exported from Gaea",
+          "alt2": "Mountain terrain heightmap exported from Gaea"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Поселения и растительность"
+        },
+        "en": {
+          "heading": "Settlements and vegetation"
+        }
+      },
+      {
+        "image": "/img/pcg-ew-aerial.jpg",
+        "ru": {
+          "alt": "Деревни, лес и река с высоты"
+        },
+        "en": {
+          "alt": "Aerial view of villages, woodland and river"
+        }
+      },
+      {
+        "image": "/img/pcg-ew-layout.jpg",
+        "ru": {
+          "alt": "Планировка поселения и поля"
+        },
+        "en": {
+          "alt": "Settlement layout and fields"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Демосцена PCG в блокинге",
+          "body": "Для демонстрации настроек PCG в редакторе я собрала отдельную тестовую сцену с деревней, полями и опушкой."
+        },
+        "en": {
+          "heading": "PCG blockout demo",
+          "body": "I assembled a separate test scene with a village, fields and a forest edge to demonstrate how the PCG controls work in the editor."
+        }
+      },
+      {
+        "image": "/img/pcg-village.jpg",
+        "ru": {
+          "alt": "Блокинг деревни, полей и опушки в UE5"
+        },
+        "en": {
+          "alt": "UE5 blockout with a village, fields and forest edge"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Наборы ассетов и параметры PCG",
+          "body": "Я разделила наборы мешей и правила генерации. Набор можно заменить через Data Asset без правки графа. У каждой системы PCG свои параметры в редакторе: у деревни — масштаб полей и переключатели элементов, у растительности — масштаб, расстояние между экземплярами и группировка."
+        },
+        "en": {
+          "heading": "Asset sets and per-system controls",
+          "body": "I separated mesh sets from the generation rules. I can swap a set through a Data Asset without editing the graph. Each PCG system has its own controls in the editor: the village has field scale and visibility switches, while foliage has controls for scale, spacing and clumping."
+        }
+      },
+      {
+        "image": "/img/pcg-data-assets-controls.jpg",
+        "ru": {
+          "caption": "Data Assets и настройки отдельных групп растительности в редакторе.",
+          "alt": "Панель Details в Unreal Engine: Data Assets растительности и параметры расстановки"
+        },
+        "en": {
+          "caption": "Data Assets and editor parameters for separate foliage groups.",
+          "alt": "Unreal Engine Details panel showing foliage Data Assets and placement parameters"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Генерация поселения",
+          "body": "Граф PCG_Village принимает карту Watabou на входе. В редакторе можно задать диапазон масштаба полей."
+        },
+        "en": {
+          "heading": "Settlement generation",
+          "body": "The village PCG graph takes a Watabou map as input and exposes a field scale range in the editor."
+        }
+      },
+      {
+        "gif": "/img/pcg-village-generation.gif",
+        "ru": {
+          "alt": "Запись UE5: между домами деревни появляются поля",
+          "label": "Генерация полей в PCG Village"
+        },
+        "en": {
+          "alt": "UE5 capture showing fields appear among village houses",
+          "label": "Field generation in PCG Village"
+        }
+      },
+      {
+        "gif": "/img/pcg-village-layout.gif",
+        "ru": {
+          "alt": "Расположение домов меняется в небольшом поселении",
+          "label": "Варианты планировки"
+        },
+        "en": {
+          "alt": "House placement changes in a small settlement",
+          "label": "Layout variants"
+        }
+      },
+      {
+        "gif": "/img/pcg-village-regenerate.gif",
+        "ru": {
+          "alt": "Сгенерированные дома исчезают и появляются снова",
+          "label": "Очистка и повторная генерация"
+        },
+        "en": {
+          "alt": "Generated houses are cleared and then appear again",
+          "label": "Cleanup and regeneration"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Настройка отдельных элементов",
+          "body": "На записи я выключаю и снова включаю Field. Поля исчезают и возвращаются, а дома остаются на своих местах."
+        },
+        "en": {
+          "heading": "Control individual elements",
+          "body": "The clip shows the Field control being switched off and back on. The fields disappear and return while the houses stay in place."
+        }
+      },
+      {
+        "image": "/img/pcg-village-hide-controls.jpg",
+        "ru": {
+          "caption": "Группы сгенерированных элементов можно скрывать по отдельности в панели Hide.",
+          "alt": "Панель Hide с отдельными переключателями зданий, деревьев, полей, дорог и площадей"
+        },
+        "en": {
+          "caption": "The Hide panel controls groups of generated elements independently.",
+          "alt": "Hide panel with separate switches for buildings, trees, fields, roads and squares"
+        }
+      },
+      {
+        "gif": "/img/pcg-village-field-toggle.gif",
+        "ru": {
+          "alt": "Переключение Field убирает и возвращает поля деревни",
+          "label": "Переключение Field"
+        },
+        "en": {
+          "alt": "Toggling Field hides and restores the village fields",
+          "label": "Field toggle"
+        }
+      },
+      {
+        "image": "/img/pcg-village-controls.jpg",
+        "ru": {
+          "alt": "Параметры PCG: карта Watabou, Data Asset с мешами и масштаб полей"
+        },
+        "en": {
+          "alt": "Village PCG settings: Watabou input, mesh Data Asset and field scale"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Глобальная генерация растительности",
+          "body": "Я настроила глобальный проход PCG так, чтобы при расстановке растительности он учитывал высоту ландшафта и результаты других PCG-графов. На тестовой сцене это показано вокруг низины."
+        },
+        "en": {
+          "heading": "Global foliage generation",
+          "body": "I set up the global PCG pass to use terrain elevation and take the output of other PCG graphs into account when placing vegetation. The test scene shows the result around a low-lying basin."
+        }
+      },
+      {
+        "image": "/img/pcg-global-foliage.jpg",
+        "ru": {
+          "alt": "Блокинг ландшафта с растительностью вокруг низины"
+        },
+        "en": {
+          "alt": "Blockout landscape with vegetation around a low-lying basin"
+        }
+      },
+      {
+        "gif": "/img/pcg-global-foliage.gif",
+        "height": "382",
+        "ru": {
+          "alt": "Запись из UE5: растительность перегенерируется вокруг низины",
+          "label": "Глобальная генерация вокруг низины"
+        },
+        "en": {
+          "alt": "UE5 capture showing foliage regenerate around the basin",
+          "label": "Global foliage generation around the basin"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Расстановка растительности по сплайну",
+          "body": "Сплайном я задаю границы лесного участка. В панели Details можно настроить диапазон масштаба экземпляров, интенсивность, группировку, расстояние между объектами и случайное смещение, а также назначить каждой из трёх зон свой Data Asset с растительностью. Из генерации можно исключить деревни, ограничить её травяным слоем и постепенно уменьшать плотность и размер растительности в заданном диапазоне высот."
+        },
+        "en": {
+          "heading": "Spline-based foliage placement",
+          "body": "I use a spline to define a forest area. In the Details panel, I can adjust the instance scale range, intensity, clumping, spacing and jitter, and assign a foliage Data Asset to each of three zones. The placement rules can exclude villages, restrict generation to grass and gradually reduce vegetation density and scale over a specified elevation range."
+        }
+      },
+      {
+        "image": "/img/pcg-foliage.jpg",
+        "second": "/img/pcg-foliage-controls.jpg",
+        "ru": {
+          "alt": "Выделенная зона расстановки растительности в редакторе",
+          "alt2": "Настройки расстановки растительности в Unreal Engine"
+        },
+        "en": {
+          "alt": "Selected vegetation placement area in the editor",
+          "alt2": "Vegetation placement settings in Unreal Engine"
+        }
+      },
+      {
+        "gif": "/img/pcg-spline-scale.gif",
+        "height": "349",
+        "ru": {
+          "alt": "Изменение Scale Max меняет размер деревьев в блокинге",
+          "label": "Масштаб растительности"
+        },
+        "en": {
+          "alt": "Adjusting Scale Max changes the size of the blockout trees",
+          "label": "Instance scale"
+        }
+      },
+      {
+        "gif": "/img/pcg-spline-spacing.gif",
+        "height": "349",
+        "ru": {
+          "alt": "Изменение Spacing и Jitter меняет расстановку деревьев внутри сплайна",
+          "label": "Расстояние и случайное смещение"
+        },
+        "en": {
+          "alt": "Adjusting Spacing and Jitter changes the tree distribution in the spline area",
+          "label": "Spacing and jitter"
+        }
+      },
+      {
+        "gif": "/img/pcg-spline-altitude.gif",
+        "height": "349",
+        "ru": {
+          "alt": "Настройка начальной и конечной высоты спада растительности",
+          "label": "Высотный спад"
+        },
+        "en": {
+          "alt": "Adjusting the start and end elevations for foliage falloff",
+          "label": "Altitude falloff"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Генерация на поверхности мешей",
+          "body": "PCG рассчитывает точки расстановки на поверхности статического меша. На примере камня в блокинге видно, как распределяются выделенные точки."
+        },
+        "en": {
+          "heading": "Placement on mesh surfaces",
+          "body": "PCG samples the surface of a static mesh to place instances. The highlighted points show the distribution on a rock mesh in the blockout."
+        }
+      },
+      {
+        "image": "/img/pcg-rock-surfaces.jpg",
+        "ru": {
+          "caption": "Распределение точек PCG на меше в блокинге",
+          "alt": "Выделенные инстансы PCG на поверхности камней в UE5"
+        },
+        "en": {
+          "caption": "PCG point distribution on a mesh in the blockout",
+          "alt": "Selected PCG instances scattered across rock surfaces in UE5"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Растительность на камнях в игре",
+          "body": "PCG я использовала для расстановки уникальной растительности. Обработка точек на поверхностях мешей сильно нагружала компьютер, и на большом количестве камней приходилось долго ждать результата. Для травяного покрытия я перешла на Grass Scatter: с ним было проще и быстрее работать, а трава размещалась как HISM-инстансы."
+        },
+        "en": {
+          "heading": "Foliage on rock meshes in the game",
+          "body": "I used PCG for distinct vegetation placements. Processing points on mesh surfaces was resource-intensive and slow to iterate on across many rocks. For grass coverage, I switched to Grass Scatter. It was easier and faster to use and placed the grass as hierarchical instanced static meshes (HISM)."
+        }
+      },
+      {
+        "image": "/img/pcg-ew-rock-foliage.jpg",
+        "ru": {
+          "caption": "Покрытие травой на каменных уступах в игровом окружении.",
+          "alt": "Трава на каменных уступах над водой"
+        },
+        "en": {
+          "caption": "Grass Scatter coverage on rock ledges in the game environment.",
+          "alt": "Grass coverage on rock ledges above the water"
+        }
+      }
+    ]
+  },
+  {
+    "id": "encapsulation",
+    "short": "Encapsulation",
+    "engine": "UE5",
+    "color": "#c8342b",
+    "cover": "/img/enc_14.jpg",
+    "ru": {
+      "title": "",
+      "subtitle": "Инкапсуляция",
+      "category": "Психологический хоррор · геймджем и доработка",
+      "tag": "Уровни · свет · наполнение",
+      "text": "Психологический хоррор, сделанный командой Team Kimberlite на геймджеме и доработанный после.\n\nГлавная идея — один мир в другом. Игрок оказывается в мире, который кажется понятным и логичным, но по мере прохождения понимает, что границы реальности гораздо шире, чем казалось. Что, если наша реальность — часть другой?\n\nТема джема — «Замкнутое пространство». Каждый уровень — закрытый мир, из которого игрок вырывается в следующий: из корабля в бутылке в бункер, из капсулы бункера в госпиталь, из госпиталя в Лимбо и в конце — из киберпространства.\n\nЯ была левел-дизайнером и левел-артистом и сделала все уровни: каюты и палубу корабля, бункер за гермодверью, больницу и финальный уровень Лимбо. Лейаут, наполнение, свет и атмосфера.\n\nАссеты из паков маркетплейса; многие я отредактировала и пересобрала их материалы, чтобы всё было в одном стиле и настроении игры.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайнер и левел-артист: все уровни, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Команда",
+          "value": "Team Kimberlite"
+        }
+      ],
+      "route": "Корабль в бутылке\nБункер\nГоспиталь\nЛимбо\nВыход из киберпространства"
+    },
+    "en": {
+      "title": "",
+      "subtitle": "Инкапсуляция",
+      "category": "Psychological horror · game jam, then post-jam",
+      "tag": "Level art · lighting · set dressing",
+      "text": "A psychological horror game made for a game jam by Team Kimberlite and later developed further.\n\nThe core idea is one world inside another. The player starts in a world that seems clear and logical, then gradually realises its borders are far wider than they looked. What if our reality is part of another one?\n\nThe jam theme was “Enclosed space”. Each level is a closed world the player breaks out of into the next: from a ship in a bottle into a bunker, from the bunker's capsule into a hospital, from the hospital into Limbo, and finally out of cyberspace.\n\nI was the level designer and level artist and built every level: the ship cabins and deck, the bunker behind the sealed bulkhead, the hospital and the final Limbo level. Layout, set dressing, lighting and atmosphere.\n\nAssets come from marketplace packs; I edited many of them and rebuilt their materials so everything shares one look and the game's mood.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level designer & level artist: all levels, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Team",
+          "value": "Team Kimberlite"
+        }
+      ],
+      "route": "Ship in a bottle\nBunker\nHospital\nLimbo\nEscape from cyberspace"
+    },
+    "links": [
+      {
+        "url": "https://sadoxary.itch.io/encapsulation",
+        "en": "Play the jam build on itch.io ↗",
+        "ru": "Джем-версия на itch.io ↗"
+      },
+      {
+        "url": "https://t.me/teamkimberlite",
+        "en": "Team Kimberlite on Telegram ↗",
+        "ru": "Team Kimberlite в Telegram ↗"
+      }
+    ],
+    "blocks": [
+      {
+        "number": "I",
+        "ru": {
+          "heading": "Корабль в бутылке",
+          "body": "Первое замкнутое пространство — корабль внутри бутылки. Старые деревянные каюты и ночная палуба в свете луны и свечей, каждый предмет подсказывает историю."
+        },
+        "en": {
+          "heading": "Ship in a bottle",
+          "body": "The first enclosure: a ship sealed inside a bottle. Old wooden cabins and a night deck lit by moonlight and candles, every prop placed to hint at the story."
+        }
+      },
+      {
+        "image": "/img/enc_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_03.jpg",
+        "second": "/img/enc_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_05.jpg",
+        "second": "/img/enc_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "number": "II",
+        "ru": {
+          "heading": "Бункер",
+          "body": "Из бутылки — в бункер. Клёпаная сталь, предупреждающие полосы и прожекторы; красный аварийный свет против холодного синего держит игрока в напряжении. Выход — через капсулу."
+        },
+        "en": {
+          "heading": "Bunker",
+          "body": "Out of the bottle and into a bunker. Riveted steel, hazard stripes and work lights; red alarm light against cold blue fill keeps the player on edge. The way out is a capsule."
+        }
+      },
+      {
+        "image": "/img/bunk_table.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/bunk_door.jpg",
+        "second": "/img/enc_10.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/bunk_corridor.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "number": "III",
+        "ru": {
+          "heading": "Госпиталь",
+          "body": "Из капсулы бункера — в госпиталь: холодные лампы дневного света, больничная зелень и пустые коридоры как контраст тёплому кораблю со свечами."
+        },
+        "en": {
+          "heading": "Hospital",
+          "body": "From the bunker's capsule into a hospital: cold fluorescent light, clinical green trim and empty corridors, a deliberate contrast to the warm candle-lit ship."
+        }
+      },
+      {
+        "image": "/img/hosp_hall.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/hosp_chair.jpg",
+        "second": "/img/hosp_door.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_plan.jpg",
+        "ru": {
+          "caption": "План госпиталя, вид сверху без потолков"
+        },
+        "en": {
+          "caption": "Hospital layout, top view without ceilings"
+        }
+      },
+      {
+        "number": "IV",
+        "ru": {
+          "heading": "Лимбо",
+          "body": "Последнее замкнутое пространство: сновидческая пустота, густой туман, один источник света и парящие обломки. Отсюда игрок вырывается из киберпространства."
+        },
+        "en": {
+          "heading": "Limbo",
+          "body": "The last enclosure: a dream-like void of dense fog, one light source and floating debris. From here the player breaks out of cyberspace."
+        }
+      },
+      {
+        "image": "/img/enc_14.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Финальная кат-сцена",
+          "body": "Выход из Лимбо — это выход из мрачного киберпространства. Камера переходит от компьютера к старому телевизору, и сквозь VHS-помехи на его экране открывается то, что за пределами: свободный сказочный мир с замками и парящими островами. VHS-эффект отмечает границу между двумя реальностями."
+        },
+        "en": {
+          "heading": "Final cutscene",
+          "body": "Leaving Limbo means leaving the gloomy cyberspace itself. The camera moves from the computer to an old TV, and through VHS noise on its screen the player sees what lies beyond: a free, fairy-tale world of castles and floating islands. The VHS effect marks the border between the two realities."
+        }
+      },
+      {
+        "mp4": "video/enc_limbo.mp4",
+        "poster": "/img/enc_limbo_poster.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "open-pit-mine",
+    "short": "Open-Pit Mine",
+    "engine": "UE5",
+    "color": "#f2c21b",
+    "cover": "/img/mine_01.jpg",
+    "ru": {
+      "title": "Карьер",
+      "subtitle": "Окружение в UE5",
+      "category": "Реалистичное окружение",
+      "tag": "Ландшафт · декали · пасмурный свет",
+      "text": "Реалистичный открытый карьер в Unreal Engine 5, небольшая команда. Задача — большой индустриальный пейзаж с правдоподобной эрозией и пасмурным светом.\n\nНа мне скульпт ландшафта, декали, растительность, свет и композиция. Реалистичные ассеты, включая самосвал, с маркетплейса; работа в том, чтобы собрать из них цельную сцену.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Ландшафт, декали, растительность, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5, Lumen"
+        },
+        {
+          "name": "Срок",
+          "value": "~5 недель"
+        }
+      ]
+    },
+    "en": {
+      "title": "Open-Pit Mine",
+      "subtitle": "UE5 environment",
+      "category": "Realistic environment",
+      "tag": "Landscape · decals · overcast lighting",
+      "text": "A realistic open-pit mine built in Unreal Engine 5 with a small team. The goal was a large industrial landscape with believable terrain erosion and overcast light.\n\nI did the landscape sculpting, decals, foliage, lighting and composition. Realistic assets, including the haul truck, came from the marketplace; the work is turning them into one coherent scene.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Landscape, decals, foliage, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5, Lumen"
+        },
+        {
+          "name": "Time",
+          "value": "~5 weeks"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/mine_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/mine_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/mine_03.jpg",
+        "second": "/img/mine_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/mine_05.jpg",
+        "second": "/img/mine_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Видео"
+        },
+        "en": {
+          "heading": "Video"
+        }
+      },
+      {
+        "video": "NZNwz3-hgWL",
+        "page": "https://www.behance.net/gallery/242017175/BLZ",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "fragroom-desert",
+    "short": "Fragroom · Desert",
+    "engine": "UE5",
+    "color": "#e08a3c",
+    "cover": "/img/desert_01.jpg",
+    "ru": {
+      "title": "",
+      "subtitle": "Пустынная PvP-арена",
+      "category": "VR PvP-шутер",
+      "tag": "Левел-дизайн · левел-арт · свет",
+      "text": "Стилизованная пустынная PvP-карта для VR-шутера Fragroom. Командный проект.\n\nЛевел-дизайн (лейаут, укрытия, линии обзора, баланс спавнов), концепты ассетов, левел-арт и свет. Основные пропсы и сложные текстуры моделил 3D-художник команды; на мне сборка, наполнение и финальный вид карты.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайн, левел-арт, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Статус",
+          "value": "VR, Steam. Версия с моими картами больше не доступна."
+        }
+      ]
+    },
+    "en": {
+      "title": "",
+      "subtitle": "Desert PvP arena",
+      "category": "VR PvP shooter",
+      "tag": "Level design · level art · lighting",
+      "text": "A stylized desert PvP map for Fragroom, a VR arena shooter. Team project.\n\nLevel design (layout, cover placement, sightlines, spawn balance), asset concepts, level art and lighting. Hero props and complex textures were modeled by the team's 3D artist; I handled assembly, set dressing and the final look of the map.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level design, level art, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Status",
+          "value": "VR, Steam. The build with my maps is no longer live."
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/desert_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/desert_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/desert_03.jpg",
+        "second": "/img/desert_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Концепты ассетов",
+          "body": "Мои рисунки пропсов, модульных элементов и текстур для карты."
+        },
+        "en": {
+          "heading": "Asset concepts",
+          "body": "My drawings of props, modular pieces and textures for the map."
+        }
+      },
+      {
+        "image": "/img/desert_05.jpg",
+        "second": "/img/desert_06.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "fragroom-scifi",
+    "short": "Fragroom · Sci-fi",
+    "engine": "UE4",
+    "color": "#38e0ff",
+    "cover": "/img/scifi_01.jpg",
+    "ru": {
+      "title": "",
+      "subtitle": "Sci-fi PvP-арена",
+      "category": "VR PvP-шутер",
+      "tag": "Лейаут · модульный кит · неон",
+      "text": "Sci-fi PvP-арена для Fragroom. Командный проект.\n\nЛевел-дизайн и левел-арт: лейаут, концепты ассетов, сборка модульного кита, свет и пост-процесс. 3D-модели и сложные текстуры по моим концептам делал 3D-художник команды.\n\nПространство определяли ограничения VR: комфортные дистанции перемещения, высота укрытий для стоящего игрока, читаемые силуэты вблизи.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайн, левел-арт, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 4"
+        },
+        {
+          "name": "Статус",
+          "value": "VR, Steam. Версия с моими картами больше не доступна."
+        }
+      ]
+    },
+    "en": {
+      "title": "",
+      "subtitle": "Sci-fi PvP arena",
+      "category": "VR PvP shooter",
+      "tag": "Layout · modular kit · neon lighting",
+      "text": "A sci-fi PvP arena for Fragroom. Team project.\n\nLevel design and level art: layout, asset concepts, modular kit assembly, lighting and post-process. 3D models and complex textures were modeled by the team's 3D artist from my concepts.\n\nVR constraints shaped the space: comfortable movement distances, cover height for standing players, readable silhouettes at close range.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level design, level art, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 4"
+        },
+        {
+          "name": "Status",
+          "value": "VR, Steam. The build with my maps is no longer live."
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/scifi_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_04.jpg",
+        "second": "/img/scifi_05.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Мои концепты",
+          "body": "Ранние эскизы и блокинг арены, колор-кеи, разбор ограждения и лист ассетов: стены, скамьи, фонари, секции пола и отделка."
+        },
+        "en": {
+          "heading": "My concepts",
+          "body": "Early sketches and blocking of the arena, color keys, a barrier breakdown and an asset sheet: walls, benches, lamps, floor sections and trim."
+        }
+      },
+      {
+        "image": "/img/scifi_02.jpg",
+        "second": "/img/scifi_03.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_07.jpg",
+        "second": "/img/scifi_08.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_09.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_10.jpg",
+        "second": "/img/scifi_11.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "fragroom-art-deco",
+    "short": "Fragroom · Art Deco",
+    "engine": "UE4",
+    "color": "#d4af5a",
+    "cover": "/img/deco_01.jpg",
+    "ru": {
+      "title": "",
+      "subtitle": "PvP-арена в стиле ар-деко",
+      "category": "VR PvP-шутер",
+      "tag": "Лейаут · наполнение · свет",
+      "text": "PvP-арена в стиле ар-деко для Fragroom. Командный проект.\n\nЛевел-дизайн и левел-арт: лейаут, концепты ассетов и статуй, сборка модульного кита, свет и пост-процесс. 3D-модели и сложные текстуры по моим концептам делала Ирина Лейхтер (artstation.com/ori1da).",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайн, левел-арт, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 4"
+        },
+        {
+          "name": "3D-модели",
+          "value": "Ирина Лейхтер"
+        }
+      ]
+    },
+    "en": {
+      "title": "",
+      "subtitle": "Art Deco PvP arena",
+      "category": "VR PvP shooter",
+      "tag": "Layout · set dressing · lighting",
+      "text": "An Art Deco PvP arena for Fragroom. Team project.\n\nLevel design and level art: layout, asset and statue concepts, modular kit assembly, lighting and post-process. 3D models and complex textures were made from my concepts by Irina Leykhter (artstation.com/ori1da).",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level design, level art, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 4"
+        },
+        {
+          "name": "3D models",
+          "value": "Irina Leykhter"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/deco_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_03.jpg",
+        "second": "/img/deco_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Мои концепты",
+          "body": "Листы стиля и пропсов для кита ар-деко, разбор стеновых панелей и поиск статуй: от скетчей поз до финальных фигур."
+        },
+        "en": {
+          "heading": "My concepts",
+          "body": "Style and prop sheets for the Art Deco kit, a wall panel breakdown and the search for the statues: from pose sketches to the final figures."
+        }
+      },
+      {
+        "image": "/img/deco_05.jpg",
+        "second": "/img/deco_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_07.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_08.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_09.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "sky-pirates",
+    "short": "Sky Pirates",
+    "engine": "UE5",
+    "color": "#ff8f7a",
+    "cover": "/img/sky_01.jpg",
+    "ru": {
+      "title": "",
+      "subtitle": "VR-арена",
+      "category": "VR-арена",
+      "tag": "Лобби · три острова",
+      "text": "VR-арена с лобби, выбором персонажа и тремя уровнями-островами. Командный проект.\n\nЛевел-дизайн и левел-арт всех уровней и сцены выбора персонажа, свет. Персонажи и сложные ассеты делал 3D-художник команды.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайн, левел-арт, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Уровни",
+          "value": "Лобби + 3 острова"
+        }
+      ]
+    },
+    "en": {
+      "title": "",
+      "subtitle": "VR arena game",
+      "category": "VR arena game",
+      "tag": "Lobby · three island levels",
+      "text": "A VR arena game with a lobby, character selection and three island levels. Team project.\n\nLevel design and level art for all levels and the character selection scene, plus lighting. Characters and complex assets by the team's 3D artist.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level design, level art, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Levels",
+          "value": "Lobby + 3 islands"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "ru": {
+          "heading": "Лобби"
+        },
+        "en": {
+          "heading": "Lobby"
+        }
+      },
+      {
+        "image": "/img/sky_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Острова",
+          "body": "Открытый мир, остров с пещерой и остров сокровищ."
+        },
+        "en": {
+          "heading": "Islands",
+          "body": "Open world, cave and treasure islands."
+        }
+      },
+      {
+        "image": "/img/sky_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sky_03.jpg",
+        "second": "/img/sky_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sky_05.jpg",
+        "second": "/img/sky_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Геймплей"
+        },
+        "en": {
+          "heading": "Gameplay video"
+        }
+      },
+      {
+        "video": "No9Rb_HE32R",
+        "page": "https://www.behance.net/gallery/236322115/Sky-Pirates",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "sketches",
+    "short": "Sketches",
+    "engine": "Photoshop",
+    "color": "#b8322a",
+    "cover": "/img/sketch_01.jpg",
+    "ru": {
+      "title": "Скетчи и концепты",
+      "subtitle": "Персонажи · существа · VFX",
+      "category": "Концепт-арт",
+      "tag": "Персонажи · существа · VFX",
+      "text": "Концепты персонажей, существ и VFX в восточном настроении: иллюстрации, этюды котов и раскадровка взрыва-молнии.",
+      "stats": [
+        {
+          "name": "Инструменты",
+          "value": "Adobe Photoshop"
+        }
+      ]
+    },
+    "en": {
+      "title": "Sketches & Concepts",
+      "subtitle": "Characters · creatures · VFX",
+      "category": "Concept art",
+      "tag": "Characters · creatures · VFX",
+      "text": "Character, creature and VFX concepts in an East Asian mood: illustrations, cat studies and a lightning explosion breakdown.",
+      "stats": [
+        {
+          "name": "Tools",
+          "value": "Adobe Photoshop"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/sketch_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sketch_02.jpg",
+        "second": "/img/sketch_03.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sketch_04.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  }
+]

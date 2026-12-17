@@ -1,136 +1,438 @@
-media:
-  input: ffxiv/media
-  output: /ffxiv/media
-  extensions: [jpg, jpeg, webp, png, avif]
-  rename: safe
-content:
-  - name: gallery
-    label: Галерея
-    type: file
-    path: ffxiv/gallery.json
-    list: true
-    fields:
-      - name: title
-        label: Название
-        type: string
-        required: true
-      - name: image
-        label: Изображение
-        type: image
-        required: true
-      - name: author
-        label: Автор или соавторы через запятую
-        type: string
-      - name: description
-        label: Описание
-        type: text
-  - name: chronicles
-    label: Хроники UNITE
-    type: file
-    path: ffxiv/chronicles.json
-    list: true
-    fields:
-      - name: title
-        label: Название события
-        type: string
-        required: true
-      - name: image
-        label: Обложка альбома
-        type: image
-        required: true
-      - name: description
-        label: Дата и описание события
-        type: text
-      - name: works
-        label: Работы участников
-        type: object
-        list: true
-        fields:
-            - name: title
-              label: Название
-              type: string
-              required: true
-            - name: image
-              label: Изображение
-              type: image
-              required: true
-            - name: author
-              label: Автор или соавторы через запятую
-              type: string
-            - name: description
-              label: Описание
-              type: text
-  - name: home
-    label: Главная
-    type: file
-    path: ffxiv/home.json
-    fields:
-      - name: image
-        label: Фон главной
-        type: image
-        required: true
-      - name: subtitle
-        label: Подпись
-        type: string
-        required: true
-      - name: game
-        label: Вторая строка
-        type: string
-        required: true
-  - name: about
-    label: Об игре
-    type: file
-    path: ffxiv/about.json
-    list: true
-    fields:
-      - name: tab
-        label: Название вкладки
-        type: string
-        required: true
-      - name: title
-        label: Заголовок
-        type: string
-        required: true
-      - name: image
-        label: Фон
-        type: image
-        required: true
-      - name: first
-        label: Первый абзац
-        type: text
-        required: true
-      - name: second
-        label: Второй абзац
-        type: text
-      - name: primary
-        label: Адрес основной кнопки
-        type: string
-      - name: action
-        label: Текст основной кнопки
-        type: string
-      - name: href
-        label: Адрес дополнительной ссылки
-        type: string
-      - name: label
-        label: Текст дополнительной ссылки
-        type: string
-  - name: faq
-    label: Частые вопросы
-    type: file
-    path: ffxiv/faq.json
-    list: true
-    fields:
-      - name: question
-        label: Вопрос
-        type: string
-        required: true
-      - name: answer
-        label: Ответ
-        type: text
-        required: true
-      - name: link
-        label: Ссылка (https)
-        type: string
-      - name: label
-        label: Текст ссылки в ответе
-        type: string
+{
+  "media": {
+    "input": "img",
+    "output": "/img",
+    "extensions": [
+      "jpg",
+      "jpeg",
+      "png",
+      "gif",
+      "webp",
+      "avif"
+    ],
+    "rename": "safe"
+  },
+  "content": [
+    {
+      "name": "profile",
+      "label": "Профиль и контакты",
+      "type": "file",
+      "path": "profile.json",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Имя",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "label": "Фон главной",
+          "type": "image"
+        },
+        {
+          "name": "caption",
+          "label": "Подпись к фону",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "name": "telegram",
+          "label": "Telegram с @",
+          "type": "string"
+        },
+        {
+          "name": "behance",
+          "label": "Ссылка на Behance",
+          "type": "string"
+        },
+        {
+          "name": "itch",
+          "label": "Ссылка на itch.io",
+          "type": "string"
+        },
+        {
+          "name": "ru",
+          "label": "Русский",
+          "type": "object",
+          "fields": [
+            {
+              "name": "role",
+              "label": "Специализация",
+              "type": "text"
+            },
+            {
+              "name": "open",
+              "label": "Статус",
+              "type": "string"
+            },
+            {
+              "name": "about",
+              "label": "Обо мне",
+              "type": "text"
+            },
+            {
+              "name": "stats",
+              "label": "Характеристики",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Название",
+                  "type": "string"
+                },
+                {
+                  "name": "value",
+                  "label": "Значение",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "en",
+          "label": "English",
+          "type": "object",
+          "fields": [
+            {
+              "name": "role",
+              "label": "Специализация",
+              "type": "text"
+            },
+            {
+              "name": "open",
+              "label": "Статус",
+              "type": "string"
+            },
+            {
+              "name": "about",
+              "label": "Обо мне",
+              "type": "text"
+            },
+            {
+              "name": "stats",
+              "label": "Характеристики",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Название",
+                  "type": "string"
+                },
+                {
+                  "name": "value",
+                  "label": "Значение",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "label": "Проекты",
+      "type": "file",
+      "path": "projects.json",
+      "list": true,
+      "fields": [
+        {
+          "name": "id",
+          "label": "Адрес проекта",
+          "type": "string",
+          "required": true,
+          "description": "Уникальное имя латиницей без пробелов, например forest-ue5. Не меняйте у существующих работ."
+        },
+        {
+          "name": "short",
+          "label": "Краткое название",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "engine",
+          "label": "Движок",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "label": "Акцент в формате #8dbd9e",
+          "type": "string"
+        },
+        {
+          "name": "cover",
+          "label": "Обложка",
+          "type": "image",
+          "required": true
+        },
+        {
+          "name": "ru",
+          "label": "Русский",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Название",
+              "type": "string"
+            },
+            {
+              "name": "subtitle",
+              "label": "Подзаголовок",
+              "type": "string"
+            },
+            {
+              "name": "category",
+              "label": "Категория",
+              "type": "string"
+            },
+            {
+              "name": "tag",
+              "label": "Подпись на карточке",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "label": "Описание",
+              "type": "text"
+            },
+            {
+              "name": "stats",
+              "label": "Характеристики",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Название",
+                  "type": "string"
+                },
+                {
+                  "name": "value",
+                  "label": "Значение",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "route",
+              "label": "Этапы по одному на строку",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "en",
+          "label": "English",
+          "type": "object",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Название",
+              "type": "string"
+            },
+            {
+              "name": "subtitle",
+              "label": "Подзаголовок",
+              "type": "string"
+            },
+            {
+              "name": "category",
+              "label": "Категория",
+              "type": "string"
+            },
+            {
+              "name": "tag",
+              "label": "Подпись на карточке",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "label": "Описание",
+              "type": "text"
+            },
+            {
+              "name": "stats",
+              "label": "Характеристики",
+              "type": "object",
+              "list": true,
+              "fields": [
+                {
+                  "name": "name",
+                  "label": "Название",
+                  "type": "string"
+                },
+                {
+                  "name": "value",
+                  "label": "Значение",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "route",
+              "label": "Этапы по одному на строку",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "links",
+          "label": "Ссылки",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "url",
+              "label": "Адрес HTTPS",
+              "type": "string"
+            },
+            {
+              "name": "ru",
+              "label": "Текст по-русски",
+              "type": "string"
+            },
+            {
+              "name": "en",
+              "label": "English",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "blocks",
+          "label": "Содержимое проекта",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "Изображение",
+              "type": "image"
+            },
+            {
+              "name": "second",
+              "label": "Второй кадр для пары",
+              "type": "image"
+            },
+            {
+              "name": "number",
+              "label": "Номер главы",
+              "type": "string"
+            },
+            {
+              "name": "ru",
+              "label": "Русский",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Заголовок отдельного раздела",
+                  "type": "string"
+                },
+                {
+                  "name": "body",
+                  "label": "Текст раздела",
+                  "type": "text"
+                },
+                {
+                  "name": "caption",
+                  "label": "Подпись к кадру",
+                  "type": "text"
+                },
+                {
+                  "name": "alt",
+                  "label": "Описание изображения",
+                  "type": "string"
+                },
+                {
+                  "name": "alt2",
+                  "label": "Описание второго изображения",
+                  "type": "string"
+                },
+                {
+                  "name": "label",
+                  "label": "Название анимации",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "en",
+              "label": "English",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Заголовок отдельного раздела",
+                  "type": "string"
+                },
+                {
+                  "name": "body",
+                  "label": "Текст раздела",
+                  "type": "text"
+                },
+                {
+                  "name": "caption",
+                  "label": "Подпись к кадру",
+                  "type": "text"
+                },
+                {
+                  "name": "alt",
+                  "label": "Описание изображения",
+                  "type": "string"
+                },
+                {
+                  "name": "alt2",
+                  "label": "Описание второго изображения",
+                  "type": "string"
+                },
+                {
+                  "name": "label",
+                  "label": "Название анимации",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "gif",
+              "label": "Анимация GIF",
+              "type": "image"
+            },
+            {
+              "name": "height",
+              "label": "Высота GIF",
+              "type": "string"
+            },
+            {
+              "name": "mp4",
+              "label": "Путь к файлу MP4",
+              "type": "string"
+            },
+            {
+              "name": "poster",
+              "label": "Постер",
+              "type": "image"
+            },
+            {
+              "name": "video",
+              "label": "Идентификатор видео Adobe",
+              "type": "string"
+            },
+            {
+              "name": "page",
+              "label": "Ссылка на Behance",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

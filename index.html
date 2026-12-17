@@ -309,129 +309,43 @@ const ISSUES = {
 
 const L = (o)=> (o && typeof o==="object" && !Array.isArray(o) && ("en" in o)) ? o[lang] : o;
 
-const P = [
-  {id:"pcg",short:"MMORPG · UE5",title:{en:"Landscape and PCG for an MMORPG",ru:"Ландшафт и PCG для MMORPG"},
-   sub:{en:"MMORPG environment work in Unreal Engine 5",ru:"Работа над окружением MMORPG в Unreal Engine 5"},
-   kind:{en:"Game project · MMORPG",ru:"Игровой проект · MMORPG"},engine:"UE5",
-   cover:"img/pcg-ew-village-bridge.jpg",tag:{en:"Landscape · procedural settlements · vegetation",ru:"Ландшафт · процедурные поселения · растительность"},
-   cf:"Unbounded,sans-serif",cw:700,cs:"0",c:"#8dbd9e",
-   text:{en:["I developed the terrain in Gaea from concept art and sculpted and dressed the landscape in Unreal Engine 5. I shaped roads and rivers, built mountains from rock meshes, and formed caves and canyons. I also set up PCG for villages, fields and distinct vegetation placements."],
-         ru:["Я собирала рельеф в Gaea по концептам, а в Unreal Engine 5 скульптила и наполняла ландшафт. Я прокладывала дороги и реки, собирала горы из скальных мешей, формировала пещеры и каньоны. Также настраивала PCG для деревень, полей и размещения уникальной растительности."]},
-   facts:{en:[["Role","Landscape and PCG"],["Tools","Gaea · Unreal Engine 5 · PCG · Watabou"]],ru:[["Роль","Ландшафт и PCG"],["Инструменты","Gaea · Unreal Engine 5 · PCG · Watabou"]]},
-   blocks:[
-     {img:"pcg-ew-village-bridge",alt:{en:"Village on a riverbank next to an arched bridge",ru:"Деревня на берегу реки рядом с арочным мостом"}},
-     {h:{en:"World and landscape",ru:"Мир и ландшафт"}},
-     {img:"pcg-ew-world-map",alt:{en:"Top-down overview of the game world, with roads and terrain zones",ru:"Карта мира сверху с дорогами и зонами ландшафта"}},
-     {pair:["pcg-ew-waterfalls","pcg-ew-hillside-sunset"],alts:{en:["Waterfall terraces","Hillside path and mountain silhouettes at sunset"],ru:["Каскад водопадов","Тропа на холме и силуэты гор на закате"]}},
-     {img:"pcg-ew-canyon",alt:{en:"Rock arch and waterfalls in a canyon",ru:"Каменная арка и водопады в ущелье"}},
-     {h:{en:"Terrain development in Gaea",ru:"Работа над рельефом в Gaea"},p:{en:"I used the concepts to establish the terrain shapes. These heightmap exports show iterations on the coastline and mountain terrain.",ru:"Формы рельефа я собирала по концептам. Эти карты высот показывают рабочие итерации береговой линии и горного рельефа."}},
-     {pair:["gaea-island","gaea-mountains"],alts:{en:["Coastline heightmap exported from Gaea","Mountain terrain heightmap exported from Gaea"],ru:["Карта высот береговой линии из Gaea","Карта высот горного рельефа из Gaea"]}},
-     {h:{en:"Settlements and vegetation",ru:"Поселения и растительность"}},
-     {img:"pcg-ew-aerial",alt:{en:"Aerial view of villages, woodland and river",ru:"Деревни, лес и река с высоты"}},
-     {img:"pcg-ew-layout",alt:{en:"Settlement layout and fields",ru:"Планировка поселения и поля"}},
-     {h:{en:"PCG blockout demo",ru:"Демосцена PCG в блокинге"},p:{en:"I assembled a separate test scene with a village, fields and a forest edge to demonstrate how the PCG controls work in the editor.",ru:"Для демонстрации настроек PCG в редакторе я собрала отдельную тестовую сцену с деревней, полями и опушкой."}},
-     {img:"pcg-village",alt:{en:"UE5 blockout with a village, fields and forest edge",ru:"Блокинг деревни, полей и опушки в UE5"}},
-     {h:{en:"Asset sets and per-system controls",ru:"Наборы ассетов и параметры PCG"},p:{en:"I separated mesh sets from the generation rules. I can swap a set through a Data Asset without editing the graph. Each PCG system has its own controls in the editor: the village has field scale and visibility switches, while foliage has controls for scale, spacing and clumping.",ru:"Я разделила наборы мешей и правила генерации. Набор можно заменить через Data Asset без правки графа. У каждой системы PCG свои параметры в редакторе: у деревни — масштаб полей и переключатели элементов, у растительности — масштаб, расстояние между экземплярами и группировка."}},
-     {img:"pcg-data-assets-controls",alt:{en:"Unreal Engine Details panel showing foliage Data Assets and placement parameters",ru:"Панель Details в Unreal Engine: Data Assets растительности и параметры расстановки"},cap:{en:"Data Assets and editor parameters for separate foliage groups.",ru:"Data Assets и настройки отдельных групп растительности в редакторе."}},
-     {"h":{"en":"Settlement generation","ru":"Генерация поселения"},"p":{"en":"The village PCG graph takes a Watabou map as input and exposes a field scale range in the editor.","ru":"Граф PCG_Village принимает карту Watabou на входе. В редакторе можно задать диапазон масштаба полей."}},
-     {gif:"pcg-village-generation.gif",label:{en:"Field generation in PCG Village",ru:"Генерация полей в PCG Village"},alt:{en:"UE5 capture showing fields appear among village houses",ru:"Запись UE5: между домами деревни появляются поля"}},
-     {gif:"pcg-village-layout.gif",label:{en:"Layout variants",ru:"Варианты планировки"},alt:{en:"House placement changes in a small settlement",ru:"Расположение домов меняется в небольшом поселении"}},
-     {gif:"pcg-village-regenerate.gif",label:{en:"Cleanup and regeneration",ru:"Очистка и повторная генерация"},alt:{en:"Generated houses are cleared and then appear again",ru:"Сгенерированные дома исчезают и появляются снова"}},
-     {h:{en:"Control individual elements",ru:"Настройка отдельных элементов"},p:{en:"The clip shows the Field control being switched off and back on. The fields disappear and return while the houses stay in place.",ru:"На записи я выключаю и снова включаю Field. Поля исчезают и возвращаются, а дома остаются на своих местах."}},
-     {img:"pcg-village-hide-controls",alt:{en:"Hide panel with separate switches for buildings, trees, fields, roads and squares",ru:"Панель Hide с отдельными переключателями зданий, деревьев, полей, дорог и площадей"},cap:{en:"The Hide panel controls groups of generated elements independently.",ru:"Группы сгенерированных элементов можно скрывать по отдельности в панели Hide."}},
-     {gif:"pcg-village-field-toggle.gif",label:{en:"Field toggle",ru:"Переключение Field"},alt:{en:"Toggling Field hides and restores the village fields",ru:"Переключение Field убирает и возвращает поля деревни"}},
-     {"img":"pcg-village-controls","alt":{"en":"Village PCG settings: Watabou input, mesh Data Asset and field scale","ru":"Параметры PCG: карта Watabou, Data Asset с мешами и масштаб полей"}},
-     {h:{en:"Global foliage generation",ru:"Глобальная генерация растительности"},p:{en:"I set up the global PCG pass to use terrain elevation and take the output of other PCG graphs into account when placing vegetation. The test scene shows the result around a low-lying basin.",ru:"Я настроила глобальный проход PCG так, чтобы при расстановке растительности он учитывал высоту ландшафта и результаты других PCG-графов. На тестовой сцене это показано вокруг низины."}},
-     {img:"pcg-global-foliage",alt:{en:"Blockout landscape with vegetation around a low-lying basin",ru:"Блокинг ландшафта с растительностью вокруг низины"}},
-     {gif:"pcg-global-foliage.gif",height:382,label:{en:"Global foliage generation around the basin",ru:"Глобальная генерация вокруг низины"},alt:{en:"UE5 capture showing foliage regenerate around the basin",ru:"Запись из UE5: растительность перегенерируется вокруг низины"}},
-     {h:{en:"Spline-based foliage placement",ru:"Расстановка растительности по сплайну"},p:{en:"I use a spline to define a forest area. In the Details panel, I can adjust the instance scale range, intensity, clumping, spacing and jitter, and assign a foliage Data Asset to each of three zones. The placement rules can exclude villages, restrict generation to grass and gradually reduce vegetation density and scale over a specified elevation range.",ru:"Сплайном я задаю границы лесного участка. В панели Details можно настроить диапазон масштаба экземпляров, интенсивность, группировку, расстояние между объектами и случайное смещение, а также назначить каждой из трёх зон свой Data Asset с растительностью. Из генерации можно исключить деревни, ограничить её травяным слоем и постепенно уменьшать плотность и размер растительности в заданном диапазоне высот."}},
-     {"pair":["pcg-foliage","pcg-foliage-controls"],"alts":{"en":["Selected vegetation placement area in the editor","Vegetation placement settings in Unreal Engine"],"ru":["Выделенная зона расстановки растительности в редакторе","Настройки расстановки растительности в Unreal Engine"]}},
-     {gif:"pcg-spline-scale.gif",height:349,label:{en:"Instance scale",ru:"Масштаб растительности"},alt:{en:"Adjusting Scale Max changes the size of the blockout trees",ru:"Изменение Scale Max меняет размер деревьев в блокинге"}},
-     {gif:"pcg-spline-spacing.gif",height:349,label:{en:"Spacing and jitter",ru:"Расстояние и случайное смещение"},alt:{en:"Adjusting Spacing and Jitter changes the tree distribution in the spline area",ru:"Изменение Spacing и Jitter меняет расстановку деревьев внутри сплайна"}},
-     {gif:"pcg-spline-altitude.gif",height:349,label:{en:"Altitude falloff",ru:"Высотный спад"},alt:{en:"Adjusting the start and end elevations for foliage falloff",ru:"Настройка начальной и конечной высоты спада растительности"}},
-     {h:{en:"Placement on mesh surfaces",ru:"Генерация на поверхности мешей"},p:{en:"PCG samples the surface of a static mesh to place instances. The highlighted points show the distribution on a rock mesh in the blockout.",ru:"PCG рассчитывает точки расстановки на поверхности статического меша. На примере камня в блокинге видно, как распределяются выделенные точки."}},
-     {img:"pcg-rock-surfaces",alt:{en:"Selected PCG instances scattered across rock surfaces in UE5",ru:"Выделенные инстансы PCG на поверхности камней в UE5"},cap:{en:"PCG point distribution on a mesh in the blockout",ru:"Распределение точек PCG на меше в блокинге"}},
-     {h:{en:"Foliage on rock meshes in the game",ru:"Растительность на камнях в игре"},p:{en:"I used PCG for distinct vegetation placements. Processing points on mesh surfaces was resource-intensive and slow to iterate on across many rocks. For grass coverage, I switched to Grass Scatter. It was easier and faster to use and placed the grass as hierarchical instanced static meshes (HISM).",ru:"PCG я использовала для расстановки уникальной растительности. Обработка точек на поверхностях мешей сильно нагружала компьютер, и на большом количестве камней приходилось долго ждать результата. Для травяного покрытия я перешла на Grass Scatter: с ним было проще и быстрее работать, а трава размещалась как HISM-инстансы."}},
-     {img:"pcg-ew-rock-foliage",alt:{en:"Grass coverage on rock ledges above the water",ru:"Трава на каменных уступах над водой"},cap:{en:"Grass Scatter coverage on rock ledges in the game environment.",ru:"Покрытие травой на каменных уступах в игровом окружении."}}
-   ]},
-  {id:"encapsulation",short:"Encapsulation",title:"Encapsulation",sub:{en:"Инкапсуляция",ru:"Инкапсуляция"},
-   kind:{en:"Psychological horror · game jam, then post-jam",ru:"Психологический хоррор · геймджем и доработка"},engine:"UE5",
-   cover:"img/enc_14.jpg",tag:{en:"Level art · lighting · set dressing",ru:"Уровни · свет · наполнение"},
-   cf:"'Old Standard TT',serif",cw:400,cs:".12em",c:"#c8342b",
-   route:{en:["Ship in a bottle","Bunker","Hospital","Limbo","Escape from cyberspace"],ru:["Корабль в бутылке","Бункер","Госпиталь","Лимбо","Выход из киберпространства"]},
-   text:{en:["A psychological horror game made for a game jam by Team Kimberlite and later developed further.","The core idea is one world inside another. The player starts in a world that seems clear and logical, then gradually realises its borders are far wider than they looked. What if our reality is part of another one?","The jam theme was “Enclosed space”. Each level is a closed world the player breaks out of into the next: from a ship in a bottle into a bunker, from the bunker's capsule into a hospital, from the hospital into Limbo, and finally out of cyberspace.","I was the level designer and level artist and built every level: the ship cabins and deck, the bunker behind the sealed bulkhead, the hospital and the final Limbo level. Layout, set dressing, lighting and atmosphere.","Assets come from marketplace packs; I edited many of them and rebuilt their materials so everything shares one look and the game's mood."],
-         ru:["Психологический хоррор, сделанный командой Team Kimberlite на геймджеме и доработанный после.","Главная идея — один мир в другом. Игрок оказывается в мире, который кажется понятным и логичным, но по мере прохождения понимает, что границы реальности гораздо шире, чем казалось. Что, если наша реальность — часть другой?","Тема джема — «Замкнутое пространство». Каждый уровень — закрытый мир, из которого игрок вырывается в следующий: из корабля в бутылке в бункер, из капсулы бункера в госпиталь, из госпиталя в Лимбо и в конце — из киберпространства.","Я была левел-дизайнером и левел-артистом и сделала все уровни: каюты и палубу корабля, бункер за гермодверью, больницу и финальный уровень Лимбо. Лейаут, наполнение, свет и атмосфера.","Ассеты из паков маркетплейса; многие я отредактировала и пересобрала их материалы, чтобы всё было в одном стиле и настроении игры."]},
-   facts:{en:[["Role","Level designer & level artist: all levels, lighting"],["Engine","Unreal Engine 5"],["Team","Team Kimberlite"]],ru:[["Роль","Левел-дизайнер и левел-артист: все уровни, свет"],["Движок","Unreal Engine 5"],["Команда","Team Kimberlite"]]},
-   link:{href:"https://sadoxary.itch.io/encapsulation",label:{en:"Play the jam build on itch.io ↗",ru:"Джем-версия на itch.io ↗"}},
-   link2:{href:"https://t.me/teamkimberlite",label:{en:"Team Kimberlite on Telegram ↗",ru:"Team Kimberlite в Telegram ↗"}},
-   blocks:[
-     {n:"I",h:{en:"Ship in a bottle",ru:"Корабль в бутылке"},p:{en:"The first enclosure: a ship sealed inside a bottle. Old wooden cabins and a night deck lit by moonlight and candles, every prop placed to hint at the story.",ru:"Первое замкнутое пространство — корабль внутри бутылки. Старые деревянные каюты и ночная палуба в свете луны и свечей, каждый предмет подсказывает историю."}},
-     {img:"enc_01"},{img:"enc_02"},{pair:["enc_03","enc_04"]},{pair:["enc_05","enc_06"]},
-     {n:"II",h:{en:"Bunker",ru:"Бункер"},p:{en:"Out of the bottle and into a bunker. Riveted steel, hazard stripes and work lights; red alarm light against cold blue fill keeps the player on edge. The way out is a capsule.",ru:"Из бутылки — в бункер. Клёпаная сталь, предупреждающие полосы и прожекторы; красный аварийный свет против холодного синего держит игрока в напряжении. Выход — через капсулу."}},
-     {img:"bunk_table"},{pair:["bunk_door","enc_10"]},{img:"bunk_corridor"},
-     {n:"III",h:{en:"Hospital",ru:"Госпиталь"},p:{en:"From the bunker's capsule into a hospital: cold fluorescent light, clinical green trim and empty corridors, a deliberate contrast to the warm candle-lit ship.",ru:"Из капсулы бункера — в госпиталь: холодные лампы дневного света, больничная зелень и пустые коридоры как контраст тёплому кораблю со свечами."}},
-     {img:"hosp_hall"},{pair:["hosp_chair","hosp_door"]},{img:"enc_plan",cap:{en:"Hospital layout, top view without ceilings",ru:"План госпиталя, вид сверху без потолков"}},
-     {n:"IV",h:{en:"Limbo",ru:"Лимбо"},p:{en:"The last enclosure: a dream-like void of dense fog, one light source and floating debris. From here the player breaks out of cyberspace.",ru:"Последнее замкнутое пространство: сновидческая пустота, густой туман, один источник света и парящие обломки. Отсюда игрок вырывается из киберпространства."}},
-     {img:"enc_14"},
-     {h:{en:"Final cutscene",ru:"Финальная кат-сцена"},p:{en:"Leaving Limbo means leaving the gloomy cyberspace itself. The camera moves from the computer to an old TV, and through VHS noise on its screen the player sees what lies beyond: a free, fairy-tale world of castles and floating islands. The VHS effect marks the border between the two realities.",ru:"Выход из Лимбо — это выход из мрачного киберпространства. Камера переходит от компьютера к старому телевизору, и сквозь VHS-помехи на его экране открывается то, что за пределами: свободный сказочный мир с замками и парящими островами. VHS-эффект отмечает границу между двумя реальностями."}},
-     {mp4:"video/enc_limbo.mp4",poster:"img/enc_limbo_poster.jpg"}]},
-  {id:"open-pit-mine",short:"Open-Pit Mine",title:{en:"Open-Pit Mine",ru:"Карьер"},sub:{en:"UE5 environment",ru:"Окружение в UE5"},
-   kind:{en:"Realistic environment",ru:"Реалистичное окружение"},engine:"UE5",
-   cover:"img/mine_01.jpg",tag:{en:"Landscape · decals · overcast lighting",ru:"Ландшафт · декали · пасмурный свет"},
-   cf:"Oswald,sans-serif",cw:700,cs:".02em",c:"#f2c21b",
-   text:{en:["A realistic open-pit mine built in Unreal Engine 5 with a small team. The goal was a large industrial landscape with believable terrain erosion and overcast light.","I did the landscape sculpting, decals, foliage, lighting and composition. Realistic assets, including the haul truck, came from the marketplace; the work is turning them into one coherent scene."],
-         ru:["Реалистичный открытый карьер в Unreal Engine 5, небольшая команда. Задача — большой индустриальный пейзаж с правдоподобной эрозией и пасмурным светом.","На мне скульпт ландшафта, декали, растительность, свет и композиция. Реалистичные ассеты, включая самосвал, с маркетплейса; работа в том, чтобы собрать из них цельную сцену."]},
-   facts:{en:[["Role","Landscape, decals, foliage, lighting"],["Engine","Unreal Engine 5, Lumen"],["Time","~5 weeks"]],ru:[["Роль","Ландшафт, декали, растительность, свет"],["Движок","Unreal Engine 5, Lumen"],["Срок","~5 недель"]]},
-   blocks:[{img:"mine_01"},{img:"mine_02"},{pair:["mine_03","mine_04"]},{pair:["mine_05","mine_06"]},
-     {h:{en:"Video",ru:"Видео"},p:""},{video:"NZNwz3-hgWL",page:"https://www.behance.net/gallery/242017175/BLZ"}]},
-  {id:"fragroom-desert",short:"Fragroom · Desert",title:"Fragroom VR",sub:{en:"Desert PvP arena",ru:"Пустынная PvP-арена"},
-   kind:{en:"VR PvP shooter",ru:"VR PvP-шутер"},engine:"UE5",
-   cover:"img/desert_01.jpg",tag:{en:"Level design · level art · lighting",ru:"Левел-дизайн · левел-арт · свет"},
-   cf:"'Russo One',sans-serif",cw:400,cs:".03em",c:"#e08a3c",
-   text:{en:["A stylized desert PvP map for Fragroom, a VR arena shooter. Team project.","Level design (layout, cover placement, sightlines, spawn balance), asset concepts, level art and lighting. Hero props and complex textures were modeled by the team's 3D artist; I handled assembly, set dressing and the final look of the map."],
-         ru:["Стилизованная пустынная PvP-карта для VR-шутера Fragroom. Командный проект.","Левел-дизайн (лейаут, укрытия, линии обзора, баланс спавнов), концепты ассетов, левел-арт и свет. Основные пропсы и сложные текстуры моделил 3D-художник команды; на мне сборка, наполнение и финальный вид карты."]},
-   facts:{en:[["Role","Level design, level art, lighting"],["Engine","Unreal Engine 5"],["Status","VR, Steam. The build with my maps is no longer live."]],ru:[["Роль","Левел-дизайн, левел-арт, свет"],["Движок","Unreal Engine 5"],["Статус","VR, Steam. Версия с моими картами больше не доступна."]]},
-   blocks:[{img:"desert_01"},{img:"desert_02"},{pair:["desert_03","desert_04"]},
-     {h:{en:"Asset concepts",ru:"Концепты ассетов"},p:{en:"My drawings of props, modular pieces and textures for the map.",ru:"Мои рисунки пропсов, модульных элементов и текстур для карты."}},
-     {pair:["desert_05","desert_06"]}]},
-  {id:"fragroom-scifi",short:"Fragroom · Sci-fi",title:"Fragroom VR",sub:{en:"Sci-fi PvP arena",ru:"Sci-fi PvP-арена"},
-   kind:{en:"VR PvP shooter",ru:"VR PvP-шутер"},engine:"UE4",
-   cover:"img/scifi_01.jpg",tag:{en:"Layout · modular kit · neon lighting",ru:"Лейаут · модульный кит · неон"},
-   cf:"Jura,sans-serif",cw:700,cs:".1em",c:"#38e0ff",
-   text:{en:["A sci-fi PvP arena for Fragroom. Team project.","Level design and level art: layout, asset concepts, modular kit assembly, lighting and post-process. 3D models and complex textures were modeled by the team's 3D artist from my concepts.","VR constraints shaped the space: comfortable movement distances, cover height for standing players, readable silhouettes at close range."],
-         ru:["Sci-fi PvP-арена для Fragroom. Командный проект.","Левел-дизайн и левел-арт: лейаут, концепты ассетов, сборка модульного кита, свет и пост-процесс. 3D-модели и сложные текстуры по моим концептам делал 3D-художник команды.","Пространство определяли ограничения VR: комфортные дистанции перемещения, высота укрытий для стоящего игрока, читаемые силуэты вблизи."]},
-   facts:{en:[["Role","Level design, level art, lighting"],["Engine","Unreal Engine 4"],["Status","VR, Steam. The build with my maps is no longer live."]],ru:[["Роль","Левел-дизайн, левел-арт, свет"],["Движок","Unreal Engine 4"],["Статус","VR, Steam. Версия с моими картами больше не доступна."]]},
-   blocks:[{img:"scifi_01"},{pair:["scifi_04","scifi_05"]},{img:"scifi_06"},
-     {h:{en:"My concepts",ru:"Мои концепты"},p:{en:"Early sketches and blocking of the arena, color keys, a barrier breakdown and an asset sheet: walls, benches, lamps, floor sections and trim.",ru:"Ранние эскизы и блокинг арены, колор-кеи, разбор ограждения и лист ассетов: стены, скамьи, фонари, секции пола и отделка."}},
-     {pair:["scifi_02","scifi_03"]},{pair:["scifi_07","scifi_08"]},{img:"scifi_09"},{pair:["scifi_10","scifi_11"]}]},
-  {id:"fragroom-art-deco",short:"Fragroom · Art Deco",title:"Fragroom VR",sub:{en:"Art Deco PvP arena",ru:"PvP-арена в стиле ар-деко"},
-   kind:{en:"VR PvP shooter",ru:"VR PvP-шутер"},engine:"UE4",
-   cover:"img/deco_01.jpg",tag:{en:"Layout · set dressing · lighting",ru:"Лейаут · наполнение · свет"},
-   cf:"'Poiret One',serif",cw:400,cs:".14em",c:"#d4af5a",
-   text:{en:["An Art Deco PvP arena for Fragroom. Team project.","Level design and level art: layout, asset and statue concepts, modular kit assembly, lighting and post-process. 3D models and complex textures were made from my concepts by Irina Leykhter (artstation.com/ori1da)."],
-         ru:["PvP-арена в стиле ар-деко для Fragroom. Командный проект.","Левел-дизайн и левел-арт: лейаут, концепты ассетов и статуй, сборка модульного кита, свет и пост-процесс. 3D-модели и сложные текстуры по моим концептам делала Ирина Лейхтер (artstation.com/ori1da)."]},
-   facts:{en:[["Role","Level design, level art, lighting"],["Engine","Unreal Engine 4"],["3D models","Irina Leykhter"]],ru:[["Роль","Левел-дизайн, левел-арт, свет"],["Движок","Unreal Engine 4"],["3D-модели","Ирина Лейхтер"]]},
-   blocks:[{img:"deco_01"},{img:"deco_02"},{pair:["deco_03","deco_04"]},
-     {h:{en:"My concepts",ru:"Мои концепты"},p:{en:"Style and prop sheets for the Art Deco kit, a wall panel breakdown and the search for the statues: from pose sketches to the final figures.",ru:"Листы стиля и пропсов для кита ар-деко, разбор стеновых панелей и поиск статуй: от скетчей поз до финальных фигур."}},
-     {pair:["deco_05","deco_06"]},{img:"deco_07"},{img:"deco_08"},{img:"deco_09"}]},
-  {id:"sky-pirates",short:"Sky Pirates",title:"Sky Pirates",sub:{en:"VR arena game",ru:"VR-арена"},
-   kind:{en:"VR arena game",ru:"VR-арена"},engine:"UE5",
-   cover:"img/sky_01.jpg",tag:{en:"Lobby · three island levels",ru:"Лобби · три острова"},
-   cf:"'Kelly Slab',serif",cw:400,cs:"0",c:"#ff8f7a",
-   text:{en:["A VR arena game with a lobby, character selection and three island levels. Team project.","Level design and level art for all levels and the character selection scene, plus lighting. Characters and complex assets by the team's 3D artist."],
-         ru:["VR-арена с лобби, выбором персонажа и тремя уровнями-островами. Командный проект.","Левел-дизайн и левел-арт всех уровней и сцены выбора персонажа, свет. Персонажи и сложные ассеты делал 3D-художник команды."]},
-   facts:{en:[["Role","Level design, level art, lighting"],["Engine","Unreal Engine 5"],["Levels","Lobby + 3 islands"]],ru:[["Роль","Левел-дизайн, левел-арт, свет"],["Движок","Unreal Engine 5"],["Уровни","Лобби + 3 острова"]]},
-   blocks:[{h:{en:"Lobby",ru:"Лобби"},p:""},{img:"sky_01"},{h:{en:"Islands",ru:"Острова"},p:{en:"Open world, cave and treasure islands.",ru:"Открытый мир, остров с пещерой и остров сокровищ."}},{img:"sky_02"},{pair:["sky_03","sky_04"]},{pair:["sky_05","sky_06"]},
-     {h:{en:"Gameplay video",ru:"Геймплей"},p:""},{video:"No9Rb_HE32R",page:"https://www.behance.net/gallery/236322115/Sky-Pirates"}]},
-  {id:"sketches",short:"Sketches",title:{en:"Sketches & Concepts",ru:"Скетчи и концепты"},sub:{en:"Characters · creatures · VFX",ru:"Персонажи · существа · VFX"},
-   kind:{en:"Concept art",ru:"Концепт-арт"},engine:"Photoshop",
-   cover:"img/sketch_01.jpg",tag:{en:"Characters · creatures · VFX",ru:"Персонажи · существа · VFX"},
-   cf:"Cormorant,serif",cw:700,cs:"0",c:"#b8322a",seal:"猫",
-   text:{en:["Character, creature and VFX concepts in an East Asian mood: illustrations, cat studies and a lightning explosion breakdown."],ru:["Концепты персонажей, существ и VFX в восточном настроении: иллюстрации, этюды котов и раскадровка взрыва-молнии."]},
-   facts:{en:[["Tools","Adobe Photoshop"]],ru:[["Инструменты","Adobe Photoshop"]]},
-   blocks:[{img:"sketch_01"},{pair:["sketch_02","sketch_03"]},{img:"sketch_04"}]}
-];
-
+const themes={"pcg":{"cf":"Unbounded,sans-serif","cw":700,"cs":"0"},"encapsulation":{"cf":"'Old Standard TT',serif","cw":400,"cs":".12em"},"open-pit-mine":{"cf":"Oswald,sans-serif","cw":700,"cs":".02em"},"fragroom-desert":{"cf":"'Russo One',sans-serif","cw":400,"cs":".03em"},"fragroom-scifi":{"cf":"Jura,sans-serif","cw":700,"cs":".1em"},"fragroom-art-deco":{"cf":"'Poiret One',serif","cw":400,"cs":".14em"},"sky-pirates":{"cf":"'Kelly Slab',serif","cw":400,"cs":"0"},"sketches":{"cf":"Cormorant,serif","cw":700,"cs":"0"}};
+let P=[],profile={};
+const paragraphs=value=>String(value||'').split(/\n\s*\n/).filter(Boolean);
+const pairs=rows=>(rows||[]).map(x=>[x.name,x.value]);
+const translated=(row,key)=>({en:row.en?.[key]||row.ru?.[key]||'',ru:row.ru?.[key]||row.en?.[key]||''});
+const both=fn=>({en:fn('en'),ru:fn('ru')});
+const asset=x=>typeof x==='string' && /^\/?(img|video)\/[^?#]+$/i.test(x)&&!x.includes('..')?x.replace(/^\//,''):'';
+const https=x=>/^https:\/\//.test(x)?esc(x):'';
+function block(row){
+ const img=asset(row.image),second=asset(row.second),alt=translated(row,'alt');
+ if(img&&second)return {pair:[img,second],alts:both(l=>[alt[l],translated(row,'alt2')[l]])};
+ if(img)return {img,alt,cap:row.en?.caption||row.ru?.caption?translated(row,'caption'):null};
+ if(asset(row.gif))return {gif:asset(row.gif).slice(4),height:Number(row.height)||undefined,label:translated(row,'label'),alt};
+ if(asset(row.mp4))return {mp4:esc(asset(row.mp4)),poster:esc(asset(row.poster))};
+ if(row.video&&/^[\w-]+$/.test(row.video))return {video:row.video,page:https(row.page)};
+ return {n:esc(row.number),h:translated(row,'heading'),p:row.en?.body||row.ru?.body?translated(row,'body'):null};
+}
+function fromProject(row){
+ const {id,short,engine}=row;
+ const route=both(l=>translated(row,'route')[l].split('\n').filter(Boolean));
+ return {id,short,engine,cover:esc(asset(row.cover)),c:/^#[0-9a-f]{6}$/i.test(row.color)?row.color:'#8dbd9e',
+ ...(themes[id]||themes.pcg),title:translated(row,'title'),sub:translated(row,'subtitle'),kind:translated(row,'category'),tag:translated(row,'tag'),
+ text:both(l=>paragraphs(translated(row,'text')[l])),facts:both(l=>pairs(row[l]?.stats)),
+ route:route.en.length||route.ru.length?route:null,blocks:(row.blocks||[]).map(block),
+ links:(row.links||[]).filter(x=>https(x.url)).map(x=>({href:https(x.url),label:{ru:x.ru||x.en,en:x.en||x.ru}}))};
+}
+async function loadPortfolio(){
+ const read=async file=>{const r=await fetch(file+'.json',{cache:'no-cache'});if(!r.ok)throw Error(file);return r.json()};
+ const [data,rows]=await Promise.all([read('profile'),read('projects')]);
+ profile=data;
+ P=rows.filter(row=>/^[a-z0-9_-]+$/i.test(row.id)).map(fromProject);
+ for(const l of ['ru','en']){
+  const ui=UI[l],v=profile[l]||{};
+  ui.role=esc(v.role);ui.open=esc(v.open);ui.aboutP=paragraphs(v.about).map(esc);ui.kv=pairs(v.stats).map(pair=>pair.map(esc));
+ }
+ render(false);
+}
 let lang="en";
 try{ const s=localStorage.getItem("lang"); if(s==="ru"||s==="en") lang=s; else if((navigator.language||"").startsWith("ru")) lang="ru"; }catch(_){ if((navigator.language||"").startsWith("ru")) lang="ru"; }
 
@@ -449,13 +363,13 @@ function home(){
   const card=(p,i,cls)=>`<a class="card ${cls}${p.nda?" nda":""}" href="#${p.id}" style="--c:${p.c};--cf:${p.cf};--cw:${p.cw};--cs:${p.cs}"><span class="idx">${String(i+1).padStart(2,"0")} · ${esc(p.engine)}</span>${p.nda?`<div class="nda-cover"><span>NDA</span><em>${t("ndaShort")}</em></div>`:`<img src="${p.cover}" alt="${esc(L(p.title))}" ${i?'loading="lazy"':''}>`}<div class="meta"><span class="label">${esc(L(p.kind))}</span><h3>${esc(L(p.title))}${p.id.startsWith("fragroom")?` · ${esc(L(p.sub))}`:""}</h3><p>${esc(L(p.tag))}</p></div></a>`;
   return `
   <div class="hero">
-    <img class="hero-img" src="img/enc_02.jpg" alt="Encapsulation">
+    <img class="hero-img" src="${esc(asset(profile.image))}" alt="${esc(profile.caption)}">
     <div class="hero-shade"></div>
-    <span class="frame-tag">Encapsulation · UE5 · Lumen</span>
+    <span class="frame-tag">${esc(profile.caption)}</span>
     <div class="hero-copy"><div class="wrap">
-      <h1>Liza Lomakina</h1>
+      <h1>${esc(profile.name)}</h1>
       <p class="role">${t("role")}</p>
-      <a class="pcg-link" href="#pcg">${lang==="ru"?"Ландшафт и PCG для MMORPG →":"View the MMORPG landscape and PCG case study →"}</a>
+    ${P.some(p=>p.id==="pcg")?`  <a class="pcg-link" href="#pcg">${lang==="ru"?"Ландшафт и PCG для MMORPG →":"View the MMORPG landscape and PCG case study →"}</a>`:""}
       <div class="chips"><span class="chip on">${t("open")}</span></div>
     </div></div>
   </div>
@@ -473,18 +387,18 @@ function home(){
   <section id="contact" style="border-top:1px solid var(--line)"><div class="wrap">
     <div class="sec-head"><h2>${t("contact")}</h2></div>
     <div style="display:grid;gap:14px">
-      <div class="contact-row"><span class="label">${t("email")}</span><span class="sel" id="em">sadoxary@mail.ru</span><button class="copy" data-copy="em">${t("copy")}</button></div>
-      <div class="contact-row"><span class="label">${t("tg")}</span><span class="sel" id="tgv">@Sadoxary</span><button class="copy" data-copy="tgv">${t("copy")}</button></div>
+      <div class="contact-row"><span class="label">${t("email")}</span><span class="sel" id="em">${esc(profile.email)}</span><button class="copy" data-copy="em">${t("copy")}</button></div>
+      <div class="contact-row"><span class="label">${t("tg")}</span><span class="sel" id="tgv">${esc(profile.telegram)}</span><button class="copy" data-copy="tgv">${t("copy")}</button></div>
     </div>
     <div class="links">
-      <a href="https://www.behance.net/kl373" target="_blank" rel="noopener">Behance</a>
-      <a href="https://sadoxary.itch.io" target="_blank" rel="noopener">${t("jams")}</a>
-      <a href="https://t.me/Sadoxary" target="_blank" rel="noopener">Telegram</a>
+      <a href="${https(profile.behance)}" target="_blank" rel="noopener">Behance</a>
+      <a href="${https(profile.itch)}" target="_blank" rel="noopener">${t("jams")}</a>
+      <a href="https://t.me/${encodeURIComponent(String(profile.telegram).replace(/^@/,""))}" target="_blank" rel="noopener">Telegram</a>
     </div>
   </div></section>`;
 }
 
-function shot(n,i,alt){ return `<button class="shot" data-shot="${i}" aria-label="${esc(alt)} ${i+1}"><img src="img/${n}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async"></button>`; }
+function shot(n,i,alt){ return `<button class="shot" data-shot="${i}" aria-label="${esc(alt)} ${i+1}"><img src="${esc(n)}" alt="${esc(alt)}" loading="lazy" decoding="async"></button>`; }
 
 function project(p){
   const i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
@@ -512,7 +426,7 @@ function project(p){
     ${p.seal?`<span class="seal" aria-hidden="true">${p.seal}</span>`:""}
     ${p.route?`<ol class="route">${L(p.route).map(r=>`<li>${esc(r)}</li>`).join("")}</ol>`:""}
     <div class="proj-info">
-      <div>${L(p.text).map(x=>`<p>${esc(x)}</p>`).join("")}${p.related?`<p><a class="ext" href="${p.related.href}">${esc(L(p.related.label))}</a></p>`:""}${[p.link,p.link2].filter(Boolean).map(l=>`<p><a class="ext" href="${l.href}" target="_blank" rel="noopener">${esc(L(l.label))}</a></p>`).join("")}</div>
+      <div>${L(p.text).map(x=>`<p>${esc(x)}</p>`).join("")}${p.related?`<p><a class="ext" href="${p.related.href}">${esc(L(p.related.label))}</a></p>`:""}${p.links.map(l=>`<p><a class="ext" href="${l.href}" target="_blank" rel="noopener">${esc(L(l.label))}</a></p>`).join("")}</div>
       <dl class="kv">${L(p.facts).map(([k,v])=>`<div><dt class="label">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </div>
   </div>
@@ -544,12 +458,12 @@ function render(keepScroll){
   document.body.dataset.p=p?p.id:"";
   nav();
   $("#app").innerHTML=p?project(p):home();
-  document.title=p?`${L(p.title)} · Liza Lomakina`:"Liza Lomakina Portfolio";
+  document.title=p?`${L(p.title)} · ${profile.name}`:profile.name+" Portfolio";
   fitPairs();
   if(p&&!keepScroll) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",()=>render(false));
-render(false);
+loadPortfolio().catch(()=>{$("#app").textContent=lang==="ru"?"Не удалось загрузить портфолио. Обновите страницу.":"Could not load portfolio. Please refresh."});
 
 document.addEventListener("click",e=>{
   const lb=e.target.closest("[data-lang]");
@@ -569,7 +483,7 @@ function selectText(el){ const r=document.createRange(); r.selectNodeContents(el
 
 let cur=0;
 function openLb(i){ cur=i; showLb(); $("#lb").hidden=false; $("#lbClose").focus(); }
-function showLb(){ const sh=window.__shots||[]; if(!sh.length) return; cur=(cur+sh.length)%sh.length; $("#lbImg").src=`img/${sh[cur]}.jpg`; $("#lbCount").textContent=`${cur+1} / ${sh.length}`; }
+function showLb(){ const sh=window.__shots||[]; if(!sh.length) return; cur=(cur+sh.length)%sh.length; $("#lbImg").src=sh[cur]; $("#lbCount").textContent=`${cur+1} / ${sh.length}`; }
 function closeLb(){ $("#lb").hidden=true; }
 $("#lbClose").onclick=closeLb; $("#lbPrev").onclick=()=>{cur--;showLb()}; $("#lbNext").onclick=()=>{cur++;showLb()};
 $("#lb").addEventListener("click",e=>{ if(e.target.id==="lb") closeLb(); });
