@@ -1,17 +1,309 @@
 [
   {
+    "id": "encapsulation",
+    "short": "Encapsulation",
+    "engine": "UE5",
+    "color": "#c8342b",
+    "cover": "/img/bunk_corridor.jpg",
+    "ru": {
+      "title": "Encapsulation",
+      "subtitle": "Инкапсуляция",
+      "category": "Психологический хоррор · геймджем и доработка",
+      "tag": "Уровни · свет · наполнение",
+      "text": "Психологический хоррор, сделанный командой Team Kimberlite на геймджеме и доработанный после.\n\nГлавная идея — один мир в другом. Игрок оказывается в мире, который кажется понятным и логичным, но по мере прохождения понимает, что границы реальности гораздо шире, чем казалось. Что, если наша реальность — часть другой?\n\nТема джема — «Замкнутое пространство». Каждый уровень — закрытый мир, из которого игрок вырывается в следующий: из корабля в бутылке в бункер, из капсулы бункера в госпиталь, из госпиталя в Лимбо и в конце — из киберпространства.\n\nЯ была левел-дизайнером и левел-артистом и сделала все уровни: каюты и палубу корабля, бункер за гермодверью, больницу и финальный уровень Лимбо. Лейаут, наполнение, свет и атмосфера.\n\nАссеты из паков маркетплейса; многие я отредактировала и пересобрала их материалы, чтобы всё было в одном стиле и настроении игры.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайнер и левел-артист: все уровни, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Команда",
+          "value": "Team Kimberlite"
+        }
+      ],
+      "route": "Корабль в бутылке\nБункер\nГоспиталь\nЛимбо\nВыход из киберпространства"
+    },
+    "en": {
+      "title": "Encapsulation",
+      "subtitle": "Инкапсуляция",
+      "category": "Psychological horror · game jam, then post-jam",
+      "tag": "Level art · lighting · set dressing",
+      "text": "A psychological horror game made for a game jam by Team Kimberlite and later developed further.\n\nThe core idea is one world inside another. The player starts in a world that seems clear and logical, then gradually realises its borders are far wider than they looked. What if our reality is part of another one?\n\nThe jam theme was “Enclosed space”. Each level is a closed world the player breaks out of into the next: from a ship in a bottle into a bunker, from the bunker's capsule into a hospital, from the hospital into Limbo, and finally out of cyberspace.\n\nI was the level designer and level artist and built every level: the ship cabins and deck, the bunker behind the sealed bulkhead, the hospital and the final Limbo level. Layout, set dressing, lighting and atmosphere.\n\nAssets come from marketplace packs; I edited many of them and rebuilt their materials so everything shares one look and the game's mood.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level designer & level artist: all levels, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Team",
+          "value": "Team Kimberlite"
+        }
+      ],
+      "route": "Ship in a bottle\nBunker\nHospital\nLimbo\nEscape from cyberspace"
+    },
+    "links": [
+      {
+        "url": "https://sadoxary.itch.io/encapsulation",
+        "en": "Play the jam build on itch.io ↗",
+        "ru": "Джем-версия на itch.io ↗"
+      },
+      {
+        "url": "https://t.me/teamkimberlite",
+        "en": "Team Kimberlite on Telegram ↗",
+        "ru": "Team Kimberlite в Telegram ↗"
+      }
+    ],
+    "blocks": [
+      {
+        "number": "I",
+        "ru": {
+          "heading": "Корабль в бутылке",
+          "body": "Первое замкнутое пространство — корабль внутри бутылки. Старые деревянные каюты и ночная палуба в свете луны и свечей, каждый предмет подсказывает историю."
+        },
+        "en": {
+          "heading": "Ship in a bottle",
+          "body": "The first enclosure: a ship sealed inside a bottle. Old wooden cabins and a night deck lit by moonlight and candles, every prop placed to hint at the story."
+        }
+      },
+      {
+        "image": "/img/enc_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_03.jpg",
+        "second": "/img/enc_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_05.jpg",
+        "second": "/img/enc_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "number": "II",
+        "ru": {
+          "heading": "Бункер",
+          "body": "Из бутылки — в бункер. Клёпаная сталь, предупреждающие полосы и прожекторы; красный аварийный свет против холодного синего держит игрока в напряжении. Выход — через капсулу."
+        },
+        "en": {
+          "heading": "Bunker",
+          "body": "Out of the bottle and into a bunker. Riveted steel, hazard stripes and work lights; red alarm light against cold blue fill keeps the player on edge. The way out is a capsule."
+        }
+      },
+      {
+        "image": "/img/bunk_table.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/bunk_door.jpg",
+        "second": "/img/enc_10.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/bunk_corridor.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "number": "III",
+        "ru": {
+          "heading": "Госпиталь",
+          "body": "Из капсулы бункера — в госпиталь: холодные лампы дневного света, больничная зелень и пустые коридоры как контраст тёплому кораблю со свечами."
+        },
+        "en": {
+          "heading": "Hospital",
+          "body": "From the bunker's capsule into a hospital: cold fluorescent light, clinical green trim and empty corridors, a deliberate contrast to the warm candle-lit ship."
+        }
+      },
+      {
+        "image": "/img/hosp_hall.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/hosp_chair.jpg",
+        "second": "/img/hosp_door.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/enc_plan.jpg",
+        "ru": {
+          "caption": "План госпиталя, вид сверху без потолков"
+        },
+        "en": {
+          "caption": "Hospital layout, top view without ceilings"
+        }
+      },
+      {
+        "number": "IV",
+        "ru": {
+          "heading": "Лимбо",
+          "body": "Последнее замкнутое пространство: сновидческая пустота, густой туман, один источник света и парящие обломки. Отсюда игрок вырывается из киберпространства."
+        },
+        "en": {
+          "heading": "Limbo",
+          "body": "The last enclosure: a dream-like void of dense fog, one light source and floating debris. From here the player breaks out of cyberspace."
+        }
+      },
+      {
+        "image": "/img/enc_14.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Финальная кат-сцена",
+          "body": "Выход из Лимбо — это выход из мрачного киберпространства. Камера переходит от компьютера к старому телевизору, и сквозь VHS-помехи на его экране открывается то, что за пределами: свободный сказочный мир с замками и парящими островами. VHS-эффект отмечает границу между двумя реальностями."
+        },
+        "en": {
+          "heading": "Final cutscene",
+          "body": "Leaving Limbo means leaving the gloomy cyberspace itself. The camera moves from the computer to an old TV, and through VHS noise on its screen the player sees what lies beyond: a free, fairy-tale world of castles and floating islands. The VHS effect marks the border between the two realities."
+        }
+      },
+      {
+        "mp4": "video/enc_limbo.mp4",
+        "poster": "/img/enc_limbo_poster.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "open-pit-mine",
+    "short": "Open-Pit Mine",
+    "engine": "UE5",
+    "color": "#f2c21b",
+    "cover": "/img/mine_01.jpg",
+    "ru": {
+      "title": "Карьер",
+      "subtitle": "Окружение в UE5",
+      "category": "Реалистичное окружение",
+      "tag": "Ландшафт · декали · погодные эффекты",
+      "text": "В небольшой команде мы создали открытый карьер в Unreal Engine 5. Я проработала рельеф и следы эрозии, разместила декали и растительность, выстроила композицию и настроила освещение. Часть ассетов, включая самосвал, мы взяли с маркетплейса.\n\nДля неба и погоды я использовала Ultra Dynamic Sky и Ultra Dynamic Weather. Настроила снег, дождь и эффект капель, стекающих по мокрым поверхностям.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Ландшафт, декали, растительность, свет и погодные эффекты"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5, Lumen"
+        },
+        {
+          "name": "Небо и погода",
+          "value": "Ultra Dynamic Sky + Ultra Dynamic Weather"
+        },
+        {
+          "name": "Срок",
+          "value": "~5 недель"
+        }
+      ]
+    },
+    "en": {
+      "title": "Open-Pit Mine",
+      "subtitle": "UE5 environment",
+      "category": "Realistic environment",
+      "tag": "Landscape · decals · weather effects",
+      "text": "I worked with a small team to build an open-pit mine in Unreal Engine 5. I sculpted the terrain and erosion patterns, placed decals and vegetation, and handled composition and lighting. Some assets, including the haul truck, came from the marketplace.\n\nI used Ultra Dynamic Sky and Ultra Dynamic Weather to set up the sky, snow and rain, including the effect of water droplets running down wet surfaces.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Landscape, decals, foliage, lighting and weather effects"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5, Lumen"
+        },
+        {
+          "name": "Sky and weather",
+          "value": "Ultra Dynamic Sky + Ultra Dynamic Weather"
+        },
+        {
+          "name": "Time",
+          "value": "~5 weeks"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/mine_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/mine_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/mine_03.jpg",
+        "second": "/img/mine_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/mine_05.jpg",
+        "second": "/img/mine_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Видео"
+        },
+        "en": {
+          "heading": "Video"
+        }
+      },
+      {
+        "video": "NZNwz3-hgWL",
+        "page": "https://www.behance.net/gallery/242017175/BLZ",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
     "id": "pcg",
     "short": "MMORPG · UE5",
     "engine": "UE5",
     "color": "#8dbd9e",
-    "cover": "/img/pcg-ew-village-bridge.jpg",
+    "cover": "/img/ew-8.jpg",
     "ru": {
       "title": "Ландшафт и PCG для MMORPG",
-      "subtitle": "Работа над окружением MMORPG в Unreal Engine 5",
-      "category": "Игровой проект · MMORPG",
+      "subtitle": "WIP · Мир в процессе разработки",
+      "category": "WIP  /  MMORPG",
       "tag": "Ландшафт · процедурные поселения · растительность",
-      "text": "Я собирала рельеф в Gaea по концептам, а в Unreal Engine 5 скульптила и наполняла ландшафт. Я прокладывала дороги и реки, собирала горы из скальных мешей, формировала пещеры и каньоны. Также настраивала PCG для деревень, полей и размещения уникальной растительности.",
+      "text": "Кадры показывают мир на момент завершения моей работы над проектом. Окружение ещё дорабатывалось.\n\nЯ собирала рельеф в Gaea по концептам, а в Unreal Engine 5 скульптила и наполняла ландшафт. Я прокладывала дороги и реки, собирала горы из скальных мешей, формировала пещеры и каньоны. Также настраивала PCG для деревень, полей и размещения уникальной растительности.",
       "stats": [
+        {
+          "name": "Компания",
+          "value": "New Journey (Shenzhen) Game Co., Ltd"
+        },
+        {
+          "name": "Срок работы",
+          "value": "11 месяцев"
+        },
         {
           "name": "Роль",
           "value": "Ландшафт и PCG"
@@ -24,11 +316,19 @@
     },
     "en": {
       "title": "Landscape and PCG for an MMORPG",
-      "subtitle": "MMORPG environment work in Unreal Engine 5",
-      "category": "Game project · MMORPG",
+      "subtitle": "WIP · World in development",
+      "category": "WIP  /  MMORPG",
       "tag": "Landscape · procedural settlements · vegetation",
-      "text": "I developed the terrain in Gaea from concept art and sculpted and dressed the landscape in Unreal Engine 5. I shaped roads and rivers, built mountains from rock meshes, and formed caves and canyons. I also set up PCG for villages, fields and distinct vegetation placements.",
+      "text": "These images show the world when my work on the project ended. The environment was still in development.\n\nI developed the terrain in Gaea from concept art and sculpted and dressed the landscape in Unreal Engine 5. I shaped roads and rivers, built mountains from rock meshes, and formed caves and canyons. I also set up PCG for villages, fields and distinct vegetation placements.",
       "stats": [
+        {
+          "name": "Company",
+          "value": "New Journey (Shenzhen) Game Co., Ltd"
+        },
+        {
+          "name": "Duration",
+          "value": "11 months"
+        },
         {
           "name": "Role",
           "value": "Landscape and PCG"
@@ -42,12 +342,14 @@
     "links": [],
     "blocks": [
       {
-        "image": "/img/pcg-ew-village-bridge.jpg",
+        "image": "/img/ew-8.jpg",
         "ru": {
-          "alt": "Деревня на берегу реки рядом с арочным мостом"
+          "alt": "Деревня у реки с полями и костром",
+          "caption": "Деревня у реки · WIP. По референсу я прорабатывала вид от моста в сторону полей и жилых домов."
         },
         "en": {
-          "alt": "Village on a riverbank next to an arched bridge"
+          "alt": "Riverside village with fields and a campfire",
+          "caption": "Riverside village · WIP. I used a reference to compose the view from the bridge toward the fields and houses."
         }
       },
       {
@@ -82,10 +384,63 @@
       {
         "image": "/img/pcg-ew-canyon.jpg",
         "ru": {
-          "alt": "Каменная арка и водопады в ущелье"
+          "alt": "Каменная арка и водопады в ущелье",
+          "caption": "Каньон · WIP. На этом этапе я начала прорабатывать композицию по референсу. Скалы обрамляют вид на водопады, а каменная арка отделяет передний план от дальней части ущелья."
         },
         "en": {
-          "alt": "Rock arch and waterfalls in a canyon"
+          "alt": "Rock arch and waterfalls in a canyon",
+          "caption": "Canyon · WIP. At this stage I began refining the composition using a reference. The cliffs frame the waterfalls, and the rock arch separates the foreground from the far end of the canyon."
+        }
+      },
+      {
+        "ru": {
+          "heading": "Блокинг архитектуры и ориентиров",
+          "body": "На этапе блокинга я собрала два разных по масштабу лагеря. В небольшой стоянке палатки окружают кострище. Укреплённый лагерь издалека узнаётся по частоколу и сторожевым башням."
+        },
+        "en": {
+          "heading": "Architecture and landmark blockouts",
+          "body": "I blocked out two camps at different scales. Tents surround a fire pit at the smaller campsite. A palisade and watchtowers distinguish the fortified camp from a distance."
+        }
+      },
+      {
+        "image": "/img/ew-12.jpg",
+        "ru": {
+          "alt": "Укреплённый лагерь"
+        },
+        "en": {
+          "alt": "Fortified camp"
+        }
+      },
+      {
+        "image": "/img/ew-11.jpg",
+        "ru": {
+          "alt": "Арочный мост к деревне",
+          "alt2": "Подвесной мост в сумерках"
+        },
+        "en": {
+          "alt": "Arched bridge to the village",
+          "alt2": "Suspension bridge at dusk"
+        },
+        "second": "/img/ew-22.jpg"
+      },
+      {
+        "image": "/img/ew-14.jpg",
+        "ru": {
+          "alt": "Меч у дороги",
+          "caption": "Меч у дороги служит ближним ориентиром. Дальше путь ведёт к просвету между двумя скалами."
+        },
+        "en": {
+          "alt": "Sword by the road",
+          "caption": "The sword marks the road in the foreground. Beyond it, the route leads toward the gap between the cliffs."
+        }
+      },
+      {
+        "image": "/img/ew-32.jpg",
+        "ru": {
+          "alt": "Лагерь на закате"
+        },
+        "en": {
+          "alt": "Camp at sunset"
         }
       },
       {
@@ -108,6 +463,37 @@
         "en": {
           "alt": "Coastline heightmap exported from Gaea",
           "alt2": "Mountain terrain heightmap exported from Gaea"
+        }
+      },
+      {
+        "ru": {
+          "heading": "Биомы и подбор мешей в PCG",
+          "body": "Вместе с техническим художником мы продумали, как разделить мир на биомы с учётом ограничений по производительности. Он настроил материал ландшафта так, чтобы для каждой зоны определялись нужные слои Landscape. Я собрала PCG-граф, который в зависимости от зоны выбирал набор мешей и размещал их на ландшафте."
+        },
+        "en": {
+          "heading": "Biome-based mesh selection in PCG",
+          "body": "The technical artist and I worked out how to divide the world into biomes while keeping performance in mind. He configured the landscape material to identify the relevant Landscape layers for each zone. I built a PCG graph that selected a mesh set based on the zone and placed the meshes across the terrain."
+        }
+      },
+      {
+        "image": "/img/ew-15.jpg",
+        "ru": {
+          "alt": "Стоянка среди лиственных деревьев",
+          "alt2": "Равнина с сухими деревьями"
+        },
+        "en": {
+          "alt": "Campsite among leafy trees",
+          "alt2": "Plain with bare trees"
+        },
+        "second": "/img/ew-16.jpg"
+      },
+      {
+        "image": "/img/ew-21.jpg",
+        "ru": {
+          "alt": "Ночная стоянка у подножия холмов"
+        },
+        "en": {
+          "alt": "Night camp at the foot of the hills"
         }
       },
       {
@@ -394,278 +780,491 @@
     ]
   },
   {
-    "id": "encapsulation",
-    "short": "Encapsulation",
-    "engine": "UE5",
-    "color": "#c8342b",
-    "cover": "/img/enc_14.jpg",
+    "id": "fragroom",
+    "short": "Fragroom VR",
+    "engine": "UE4 / UE5",
+    "color": "#38e0ff",
+    "cover": "/img/deco_01.jpg",
     "ru": {
-      "title": "",
-      "subtitle": "Инкапсуляция",
-      "category": "Психологический хоррор · геймджем и доработка",
-      "tag": "Уровни · свет · наполнение",
-      "text": "Психологический хоррор, сделанный командой Team Kimberlite на геймджеме и доработанный после.\n\nГлавная идея — один мир в другом. Игрок оказывается в мире, который кажется понятным и логичным, но по мере прохождения понимает, что границы реальности гораздо шире, чем казалось. Что, если наша реальность — часть другой?\n\nТема джема — «Замкнутое пространство». Каждый уровень — закрытый мир, из которого игрок вырывается в следующий: из корабля в бутылке в бункер, из капсулы бункера в госпиталь, из госпиталя в Лимбо и в конце — из киберпространства.\n\nЯ была левел-дизайнером и левел-артистом и сделала все уровни: каюты и палубу корабля, бункер за гермодверью, больницу и финальный уровень Лимбо. Лейаут, наполнение, свет и атмосфера.\n\nАссеты из паков маркетплейса; многие я отредактировала и пересобрала их материалы, чтобы всё было в одном стиле и настроении игры.",
+      "title": "Fragroom VR",
+      "subtitle": "Три PvP-арены",
+      "category": "VR-шутер",
+      "tag": "Планировка · укрытия · модульное окружение",
+      "text": "Я проектировала арены под перемещение игроков в VR. На пустынной карте работала с линиями обзора и балансом спавнов. На sci-fi арене учитывала высоту укрытий для стоящего игрока и читаемость силуэтов вблизи.\n\nДля каждой карты я подготовила концепты, собрала окружение и настроила свет. В разделах ниже показаны финальные сцены и работа с ассетами.",
       "stats": [
         {
-          "name": "Роль",
-          "value": "Левел-дизайнер и левел-артист: все уровни, свет"
+          "name": "Движки",
+          "value": "Unreal Engine 4 / 5"
         },
         {
-          "name": "Движок",
-          "value": "Unreal Engine 5"
+          "name": "Карты",
+          "value": "Art Deco · Sci-Fi · Desert"
         },
         {
-          "name": "Команда",
-          "value": "Team Kimberlite"
-        }
-      ],
-      "route": "Корабль в бутылке\nБункер\nГоспиталь\nЛимбо\nВыход из киберпространства"
-    },
-    "en": {
-      "title": "",
-      "subtitle": "Инкапсуляция",
-      "category": "Psychological horror · game jam, then post-jam",
-      "tag": "Level art · lighting · set dressing",
-      "text": "A psychological horror game made for a game jam by Team Kimberlite and later developed further.\n\nThe core idea is one world inside another. The player starts in a world that seems clear and logical, then gradually realises its borders are far wider than they looked. What if our reality is part of another one?\n\nThe jam theme was “Enclosed space”. Each level is a closed world the player breaks out of into the next: from a ship in a bottle into a bunker, from the bunker's capsule into a hospital, from the hospital into Limbo, and finally out of cyberspace.\n\nI was the level designer and level artist and built every level: the ship cabins and deck, the bunker behind the sealed bulkhead, the hospital and the final Limbo level. Layout, set dressing, lighting and atmosphere.\n\nAssets come from marketplace packs; I edited many of them and rebuilt their materials so everything shares one look and the game's mood.",
-      "stats": [
-        {
-          "name": "Role",
-          "value": "Level designer & level artist: all levels, lighting"
-        },
-        {
-          "name": "Engine",
-          "value": "Unreal Engine 5"
-        },
-        {
-          "name": "Team",
-          "value": "Team Kimberlite"
-        }
-      ],
-      "route": "Ship in a bottle\nBunker\nHospital\nLimbo\nEscape from cyberspace"
-    },
-    "links": [
-      {
-        "url": "https://sadoxary.itch.io/encapsulation",
-        "en": "Play the jam build on itch.io ↗",
-        "ru": "Джем-версия на itch.io ↗"
-      },
-      {
-        "url": "https://t.me/teamkimberlite",
-        "en": "Team Kimberlite on Telegram ↗",
-        "ru": "Team Kimberlite в Telegram ↗"
-      }
-    ],
-    "blocks": [
-      {
-        "number": "I",
-        "ru": {
-          "heading": "Корабль в бутылке",
-          "body": "Первое замкнутое пространство — корабль внутри бутылки. Старые деревянные каюты и ночная палуба в свете луны и свечей, каждый предмет подсказывает историю."
-        },
-        "en": {
-          "heading": "Ship in a bottle",
-          "body": "The first enclosure: a ship sealed inside a bottle. Old wooden cabins and a night deck lit by moonlight and candles, every prop placed to hint at the story."
-        }
-      },
-      {
-        "image": "/img/enc_01.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/enc_02.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/enc_03.jpg",
-        "second": "/img/enc_04.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/enc_05.jpg",
-        "second": "/img/enc_06.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "number": "II",
-        "ru": {
-          "heading": "Бункер",
-          "body": "Из бутылки — в бункер. Клёпаная сталь, предупреждающие полосы и прожекторы; красный аварийный свет против холодного синего держит игрока в напряжении. Выход — через капсулу."
-        },
-        "en": {
-          "heading": "Bunker",
-          "body": "Out of the bottle and into a bunker. Riveted steel, hazard stripes and work lights; red alarm light against cold blue fill keeps the player on edge. The way out is a capsule."
-        }
-      },
-      {
-        "image": "/img/bunk_table.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/bunk_door.jpg",
-        "second": "/img/enc_10.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/bunk_corridor.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "number": "III",
-        "ru": {
-          "heading": "Госпиталь",
-          "body": "Из капсулы бункера — в госпиталь: холодные лампы дневного света, больничная зелень и пустые коридоры как контраст тёплому кораблю со свечами."
-        },
-        "en": {
-          "heading": "Hospital",
-          "body": "From the bunker's capsule into a hospital: cold fluorescent light, clinical green trim and empty corridors, a deliberate contrast to the warm candle-lit ship."
-        }
-      },
-      {
-        "image": "/img/hosp_hall.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/hosp_chair.jpg",
-        "second": "/img/hosp_door.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/enc_plan.jpg",
-        "ru": {
-          "caption": "План госпиталя, вид сверху без потолков"
-        },
-        "en": {
-          "caption": "Hospital layout, top view without ceilings"
-        }
-      },
-      {
-        "number": "IV",
-        "ru": {
-          "heading": "Лимбо",
-          "body": "Последнее замкнутое пространство: сновидческая пустота, густой туман, один источник света и парящие обломки. Отсюда игрок вырывается из киберпространства."
-        },
-        "en": {
-          "heading": "Limbo",
-          "body": "The last enclosure: a dream-like void of dense fog, one light source and floating debris. From here the player breaks out of cyberspace."
-        }
-      },
-      {
-        "image": "/img/enc_14.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "ru": {
-          "heading": "Финальная кат-сцена",
-          "body": "Выход из Лимбо — это выход из мрачного киберпространства. Камера переходит от компьютера к старому телевизору, и сквозь VHS-помехи на его экране открывается то, что за пределами: свободный сказочный мир с замками и парящими островами. VHS-эффект отмечает границу между двумя реальностями."
-        },
-        "en": {
-          "heading": "Final cutscene",
-          "body": "Leaving Limbo means leaving the gloomy cyberspace itself. The camera moves from the computer to an old TV, and through VHS noise on its screen the player sees what lies beyond: a free, fairy-tale world of castles and floating islands. The VHS effect marks the border between the two realities."
-        }
-      },
-      {
-        "mp4": "video/enc_limbo.mp4",
-        "poster": "/img/enc_limbo_poster.jpg",
-        "ru": {},
-        "en": {}
-      }
-    ]
-  },
-  {
-    "id": "open-pit-mine",
-    "short": "Open-Pit Mine",
-    "engine": "UE5",
-    "color": "#f2c21b",
-    "cover": "/img/mine_01.jpg",
-    "ru": {
-      "title": "Карьер",
-      "subtitle": "Окружение в UE5",
-      "category": "Реалистичное окружение",
-      "tag": "Ландшафт · декали · пасмурный свет",
-      "text": "Реалистичный открытый карьер в Unreal Engine 5, небольшая команда. Задача — большой индустриальный пейзаж с правдоподобной эрозией и пасмурным светом.\n\nНа мне скульпт ландшафта, декали, растительность, свет и композиция. Реалистичные ассеты, включая самосвал, с маркетплейса; работа в том, чтобы собрать из них цельную сцену.",
-      "stats": [
-        {
-          "name": "Роль",
-          "value": "Ландшафт, декали, растительность, свет"
-        },
-        {
-          "name": "Движок",
-          "value": "Unreal Engine 5, Lumen"
-        },
-        {
-          "name": "Срок",
-          "value": "~5 недель"
+          "name": "Моя роль",
+          "value": "Level Design · Level Art"
         }
       ]
     },
     "en": {
-      "title": "Open-Pit Mine",
-      "subtitle": "UE5 environment",
-      "category": "Realistic environment",
-      "tag": "Landscape · decals · overcast lighting",
-      "text": "A realistic open-pit mine built in Unreal Engine 5 with a small team. The goal was a large industrial landscape with believable terrain erosion and overcast light.\n\nI did the landscape sculpting, decals, foliage, lighting and composition. Realistic assets, including the haul truck, came from the marketplace; the work is turning them into one coherent scene.",
+      "title": "Fragroom VR",
+      "subtitle": "Three PvP arenas",
+      "category": "VR shooter",
+      "tag": "Layout · cover · modular environments",
+      "text": "I designed the arenas around movement in VR. In Desert I worked on sightlines and spawn balance. In the sci-fi arena I considered cover height for standing players and how silhouettes read at close range.\n\nI drew concepts, assembled the environments and lit all three arenas.",
       "stats": [
         {
-          "name": "Role",
-          "value": "Landscape, decals, foliage, lighting"
+          "name": "Engines",
+          "value": "Unreal Engine 4 / 5"
         },
         {
-          "name": "Engine",
-          "value": "Unreal Engine 5, Lumen"
+          "name": "Maps",
+          "value": "Art Deco · Sci-Fi · Desert"
         },
         {
-          "name": "Time",
-          "value": "~5 weeks"
+          "name": "My role",
+          "value": "Level Design · Level Art"
         }
       ]
     },
     "links": [],
     "blocks": [
       {
-        "image": "/img/mine_01.jpg",
+        "number": "I",
+        "ru": {
+          "heading": "PvP-арена в стиле ар-деко",
+          "body": "Левел-дизайн и левел-арт: лейаут, концепты ассетов и статуй, сборка модульного кита, свет и пост-процесс. 3D-модели и сложные текстуры по моим концептам делала Ирина Лейхтер (artstation.com/ori1da)."
+        },
+        "en": {
+          "heading": "Art Deco PvP arena",
+          "body": "Level design and level art: layout, asset and statue concepts, modular kit assembly, lighting and post-process. 3D models and complex textures were made from my concepts by Irina Leykhter (artstation.com/ori1da)."
+        }
+      },
+      {
+        "image": "/img/deco_01.jpg",
         "ru": {},
         "en": {}
       },
       {
-        "image": "/img/mine_02.jpg",
+        "image": "/img/deco_02.jpg",
         "ru": {},
         "en": {}
       },
       {
-        "image": "/img/mine_03.jpg",
-        "second": "/img/mine_04.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/mine_05.jpg",
-        "second": "/img/mine_06.jpg",
+        "image": "/img/deco_03.jpg",
+        "second": "/img/deco_04.jpg",
         "ru": {},
         "en": {}
       },
       {
         "ru": {
-          "heading": "Видео"
+          "heading": "Мои концепты",
+          "body": "Листы стиля и пропсов для кита ар-деко, разбор стеновых панелей и поиск статуй: от скетчей поз до финальных фигур."
         },
         "en": {
-          "heading": "Video"
+          "heading": "My concepts",
+          "body": "Style and prop sheets for the Art Deco kit, a wall panel breakdown and the search for the statues: from pose sketches to the final figures."
         }
       },
       {
-        "video": "NZNwz3-hgWL",
-        "page": "https://www.behance.net/gallery/242017175/BLZ",
+        "image": "/img/deco_05.jpg",
+        "second": "/img/deco_06.jpg",
         "ru": {},
         "en": {}
+      },
+      {
+        "image": "/img/deco_07.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_08.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/deco_09.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "number": "II",
+        "ru": {
+          "heading": "Sci-fi PvP-арена",
+          "body": "Левел-дизайн и левел-арт: лейаут, концепты ассетов, сборка модульного кита, свет и пост-процесс. 3D-модели и сложные текстуры по моим концептам делал 3D-художник команды."
+        },
+        "en": {
+          "heading": "Sci-fi PvP arena",
+          "body": "Level design and level art: layout, asset concepts, modular kit assembly, lighting and post-process. 3D models and complex textures were modeled by the team's 3D artist from my concepts."
+        }
+      },
+      {
+        "image": "/img/scifi_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_04.jpg",
+        "second": "/img/scifi_05.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Мои концепты",
+          "body": "Ранние эскизы и блокинг арены, колор-кеи, разбор ограждения и лист ассетов: стены, скамьи, фонари, секции пола и отделка."
+        },
+        "en": {
+          "heading": "My concepts",
+          "body": "Early sketches and blocking of the arena, color keys, a barrier breakdown and an asset sheet: walls, benches, lamps, floor sections and trim."
+        }
+      },
+      {
+        "image": "/img/scifi_02.jpg",
+        "second": "/img/scifi_03.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_07.jpg",
+        "second": "/img/scifi_08.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_09.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/scifi_10.jpg",
+        "second": "/img/scifi_11.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "number": "III",
+        "ru": {
+          "heading": "Пустынная PvP-арена",
+          "body": "Левел-дизайн (лейаут, укрытия, линии обзора, баланс спавнов), концепты ассетов, левел-арт и свет. Основные пропсы и сложные текстуры моделил 3D-художник команды; на мне сборка, наполнение и финальный вид карты."
+        },
+        "en": {
+          "heading": "Desert PvP arena",
+          "body": "Level design (layout, cover placement, sightlines, spawn balance), asset concepts, level art and lighting. Hero props and complex textures were modeled by the team's 3D artist; I handled assembly, set dressing and the final look of the map."
+        }
+      },
+      {
+        "image": "/img/desert_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/desert_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/desert_03.jpg",
+        "second": "/img/desert_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Концепты ассетов",
+          "body": "Мои рисунки пропсов, модульных элементов и текстур для карты."
+        },
+        "en": {
+          "heading": "Asset concepts",
+          "body": "My drawings of props, modular pieces and textures for the map."
+        }
+      },
+      {
+        "image": "/img/desert_05.jpg",
+        "second": "/img/desert_06.jpg",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "sky-pirates",
+    "short": "Sky Pirates",
+    "engine": "UE5",
+    "color": "#ff8f7a",
+    "cover": "/img/sky_01.jpg",
+    "ru": {
+      "title": "Sky Pirates",
+      "subtitle": "VR-арена",
+      "category": "VR-арена",
+      "tag": "Лобби · три острова",
+      "text": "VR-арена с лобби, выбором персонажа и тремя уровнями-островами. Командный проект.\n\nЛевел-дизайн и левел-арт всех уровней и сцены выбора персонажа, свет. Персонажи и сложные ассеты делал 3D-художник команды.\n\nВ лобби игроки знакомятся с управлением кораблём. На островах задачи меняются от навигации и головоломки с кубами до поиска сокровищ. Для детской аудитории я использовала цветные маркеры, чтобы подсказать направление движения.",
+      "stats": [
+        {
+          "name": "Роль",
+          "value": "Левел-дизайн, левел-арт, свет"
+        },
+        {
+          "name": "Движок",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Уровни",
+          "value": "Лобби + 3 острова"
+        }
+      ]
+    },
+    "en": {
+      "title": "Sky Pirates",
+      "subtitle": "VR arena game",
+      "category": "VR arena game",
+      "tag": "Lobby · three island levels",
+      "text": "A VR arena game with a lobby, character selection and three island levels. Team project.\n\nLevel design and level art for all levels and the character selection scene, plus lighting. Characters and complex assets by the team's 3D artist.\n\nPlayers learn the ship controls in the lobby. Island objectives range from navigation and a cube puzzle to a treasure hunt. I used color-coded markers to guide younger players.",
+      "stats": [
+        {
+          "name": "Role",
+          "value": "Level design, level art, lighting"
+        },
+        {
+          "name": "Engine",
+          "value": "Unreal Engine 5"
+        },
+        {
+          "name": "Levels",
+          "value": "Lobby + 3 islands"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "ru": {
+          "heading": "Лобби"
+        },
+        "en": {
+          "heading": "Lobby"
+        }
+      },
+      {
+        "image": "/img/sky_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Острова",
+          "body": "Открытый мир, остров с пещерой и остров сокровищ."
+        },
+        "en": {
+          "heading": "Islands",
+          "body": "Open world, cave and treasure islands."
+        }
+      },
+      {
+        "image": "/img/sky_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sky_03.jpg",
+        "second": "/img/sky_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sky_05.jpg",
+        "second": "/img/sky_06.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "ru": {
+          "heading": "Геймплей"
+        },
+        "en": {
+          "heading": "Gameplay video"
+        }
+      },
+      {
+        "video": "No9Rb_HE32R",
+        "page": "https://www.behance.net/gallery/236322115/Sky-Pirates",
+        "ru": {},
+        "en": {}
+      }
+    ]
+  },
+  {
+    "id": "sketches",
+    "short": "Sketches",
+    "engine": "Photoshop",
+    "color": "#b8322a",
+    "cover": "/img/sketch_02.jpg",
+    "ru": {
+      "title": "Скетчи и концепты",
+      "subtitle": "Персонажи · существа · VFX",
+      "category": "Концепт-арт",
+      "tag": "Персонажи · существа · VFX",
+      "text": "Иллюстрации и книжные обложки, этюды фактур и игровые концепты. В пиратской серии — варианты костюмов, устройство летучего корабля и путь от эскиза пушки до модели в игре.",
+      "stats": [
+        {
+          "name": "Инструменты",
+          "value": "Adobe Photoshop"
+        }
+      ]
+    },
+    "en": {
+      "title": "Sketches & Concepts",
+      "subtitle": "Characters · creatures · VFX",
+      "category": "Concept art",
+      "tag": "Characters · creatures · VFX",
+      "text": "Illustrations, book covers, surface studies and game concepts. The pirate series explores costume variations, airship design and the deck cannon from sketch to in-game model.",
+      "stats": [
+        {
+          "name": "Tools",
+          "value": "Adobe Photoshop"
+        }
+      ]
+    },
+    "links": [],
+    "blocks": [
+      {
+        "image": "/img/sketch_02.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/sketch_03.jpg",
+        "ru": {
+          "alt": "Кот в ночном лесу",
+          "caption": "Кадр из учебной 2D-игры · НИУ ВШЭ"
+        },
+        "en": {
+          "alt": "Cat in a forest at night",
+          "caption": "Screenshot from a student 2D game · HSE University"
+        }
+      },
+      {
+        "image": "/img/artnew5.jpg",
+        "ru": {
+          "alt": "Встреча с драконом"
+        },
+        "en": {
+          "alt": "Facing the dragon"
+        }
+      },
+      {
+        "image": "/img/artnew4.jpg",
+        "ru": {
+          "alt": "Портрет в бирюзовом"
+        },
+        "en": {
+          "alt": "Portrait in teal"
+        }
+      },
+      {
+        "image": "/img/artnew0.jpg",
+        "ru": {
+          "alt": "Самурай в тени дерева"
+        },
+        "en": {
+          "alt": "Samurai in the shade"
+        }
+      },
+      {
+        "image": "/img/artnew1.jpg",
+        "ru": {
+          "alt": "Варианты образа странника"
+        },
+        "en": {
+          "alt": "Wanderer character studies"
+        }
+      },
+      {
+        "image": "/img/sketch_01.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/artnew2.jpg",
+        "ru": {
+          "alt": "Книжная обложка с котом"
+        },
+        "en": {
+          "alt": "Book cover with a cat"
+        }
+      },
+      {
+        "image": "/img/artnew3.jpg",
+        "ru": {
+          "alt": "Цветущая ветка"
+        },
+        "en": {
+          "alt": "Blossoming branch"
+        }
+      },
+      {
+        "image": "/img/sketch_04.jpg",
+        "ru": {},
+        "en": {}
+      },
+      {
+        "image": "/img/artnew6.jpg",
+        "ru": {
+          "alt": "Этюды фактур"
+        },
+        "en": {
+          "alt": "Surface studies"
+        }
+      },
+      {
+        "image": "/img/artnew7.jpg",
+        "ru": {
+          "alt": "Летучий корабль · эскиз и референсы"
+        },
+        "en": {
+          "alt": "Airship sketch and references"
+        }
+      },
+      {
+        "image": "/img/artnew8.jpg",
+        "ru": {
+          "alt": "Корабельная пушка · виды и детали"
+        },
+        "en": {
+          "alt": "Deck cannon views and details"
+        }
+      },
+      {
+        "image": "/img/artnew11.jpg",
+        "ru": {
+          "alt": "Пушка · референсы, концепт и вид в игре"
+        },
+        "en": {
+          "alt": "Cannon references, concept and in-game view"
+        }
+      },
+      {
+        "image": "/img/artnew9.jpg",
+        "ru": {
+          "alt": "Поиск силуэта юного пирата"
+        },
+        "en": {
+          "alt": "Young pirate silhouette studies"
+        }
+      },
+      {
+        "image": "/img/artnew10.jpg",
+        "ru": {
+          "alt": "Костюм и снаряжение пирата"
+        },
+        "en": {
+          "alt": "Pirate costume and equipment"
+        }
       }
     ]
   },
@@ -676,7 +1275,7 @@
     "color": "#e08a3c",
     "cover": "/img/desert_01.jpg",
     "ru": {
-      "title": "",
+      "title": "Fragroom VR",
       "subtitle": "Пустынная PvP-арена",
       "category": "VR PvP-шутер",
       "tag": "Левел-дизайн · левел-арт · свет",
@@ -697,7 +1296,7 @@
       ]
     },
     "en": {
-      "title": "",
+      "title": "Fragroom VR",
       "subtitle": "Desert PvP arena",
       "category": "VR PvP shooter",
       "tag": "Level design · level art · lighting",
@@ -760,7 +1359,7 @@
     "color": "#38e0ff",
     "cover": "/img/scifi_01.jpg",
     "ru": {
-      "title": "",
+      "title": "Fragroom VR",
       "subtitle": "Sci-fi PvP-арена",
       "category": "VR PvP-шутер",
       "tag": "Лейаут · модульный кит · неон",
@@ -781,7 +1380,7 @@
       ]
     },
     "en": {
-      "title": "",
+      "title": "Fragroom VR",
       "subtitle": "Sci-fi PvP arena",
       "category": "VR PvP shooter",
       "tag": "Layout · modular kit · neon lighting",
@@ -861,7 +1460,7 @@
     "color": "#d4af5a",
     "cover": "/img/deco_01.jpg",
     "ru": {
-      "title": "",
+      "title": "Fragroom VR",
       "subtitle": "PvP-арена в стиле ар-деко",
       "category": "VR PvP-шутер",
       "tag": "Лейаут · наполнение · свет",
@@ -882,7 +1481,7 @@
       ]
     },
     "en": {
-      "title": "",
+      "title": "Fragroom VR",
       "subtitle": "Art Deco PvP arena",
       "category": "VR PvP shooter",
       "tag": "Layout · set dressing · lighting",
@@ -948,164 +1547,6 @@
       },
       {
         "image": "/img/deco_09.jpg",
-        "ru": {},
-        "en": {}
-      }
-    ]
-  },
-  {
-    "id": "sky-pirates",
-    "short": "Sky Pirates",
-    "engine": "UE5",
-    "color": "#ff8f7a",
-    "cover": "/img/sky_01.jpg",
-    "ru": {
-      "title": "",
-      "subtitle": "VR-арена",
-      "category": "VR-арена",
-      "tag": "Лобби · три острова",
-      "text": "VR-арена с лобби, выбором персонажа и тремя уровнями-островами. Командный проект.\n\nЛевел-дизайн и левел-арт всех уровней и сцены выбора персонажа, свет. Персонажи и сложные ассеты делал 3D-художник команды.",
-      "stats": [
-        {
-          "name": "Роль",
-          "value": "Левел-дизайн, левел-арт, свет"
-        },
-        {
-          "name": "Движок",
-          "value": "Unreal Engine 5"
-        },
-        {
-          "name": "Уровни",
-          "value": "Лобби + 3 острова"
-        }
-      ]
-    },
-    "en": {
-      "title": "",
-      "subtitle": "VR arena game",
-      "category": "VR arena game",
-      "tag": "Lobby · three island levels",
-      "text": "A VR arena game with a lobby, character selection and three island levels. Team project.\n\nLevel design and level art for all levels and the character selection scene, plus lighting. Characters and complex assets by the team's 3D artist.",
-      "stats": [
-        {
-          "name": "Role",
-          "value": "Level design, level art, lighting"
-        },
-        {
-          "name": "Engine",
-          "value": "Unreal Engine 5"
-        },
-        {
-          "name": "Levels",
-          "value": "Lobby + 3 islands"
-        }
-      ]
-    },
-    "links": [],
-    "blocks": [
-      {
-        "ru": {
-          "heading": "Лобби"
-        },
-        "en": {
-          "heading": "Lobby"
-        }
-      },
-      {
-        "image": "/img/sky_01.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "ru": {
-          "heading": "Острова",
-          "body": "Открытый мир, остров с пещерой и остров сокровищ."
-        },
-        "en": {
-          "heading": "Islands",
-          "body": "Open world, cave and treasure islands."
-        }
-      },
-      {
-        "image": "/img/sky_02.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/sky_03.jpg",
-        "second": "/img/sky_04.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/sky_05.jpg",
-        "second": "/img/sky_06.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "ru": {
-          "heading": "Геймплей"
-        },
-        "en": {
-          "heading": "Gameplay video"
-        }
-      },
-      {
-        "video": "No9Rb_HE32R",
-        "page": "https://www.behance.net/gallery/236322115/Sky-Pirates",
-        "ru": {},
-        "en": {}
-      }
-    ]
-  },
-  {
-    "id": "sketches",
-    "short": "Sketches",
-    "engine": "Photoshop",
-    "color": "#b8322a",
-    "cover": "/img/sketch_01.jpg",
-    "ru": {
-      "title": "Скетчи и концепты",
-      "subtitle": "Персонажи · существа · VFX",
-      "category": "Концепт-арт",
-      "tag": "Персонажи · существа · VFX",
-      "text": "Концепты персонажей, существ и VFX в восточном настроении: иллюстрации, этюды котов и раскадровка взрыва-молнии.",
-      "stats": [
-        {
-          "name": "Инструменты",
-          "value": "Adobe Photoshop"
-        }
-      ]
-    },
-    "en": {
-      "title": "Sketches & Concepts",
-      "subtitle": "Characters · creatures · VFX",
-      "category": "Concept art",
-      "tag": "Characters · creatures · VFX",
-      "text": "Character, creature and VFX concepts in an East Asian mood: illustrations, cat studies and a lightning explosion breakdown.",
-      "stats": [
-        {
-          "name": "Tools",
-          "value": "Adobe Photoshop"
-        }
-      ]
-    },
-    "links": [],
-    "blocks": [
-      {
-        "image": "/img/sketch_01.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/sketch_02.jpg",
-        "second": "/img/sketch_03.jpg",
-        "ru": {},
-        "en": {}
-      },
-      {
-        "image": "/img/sketch_04.jpg",
         "ru": {},
         "en": {}
       }

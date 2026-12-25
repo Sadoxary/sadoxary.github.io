@@ -1,27 +1,39 @@
 {
   "name": "Elizaveta Lomakina",
-  "image": "/img/enc_02.jpg",
-  "caption": "Encapsulation · UE5 · Lumen",
+  "image": "/img/pcg-ew-hillside-sunset.jpg",
+  "caption": "MMORPG · WIP · UE5",
   "email": "sadoxary@mail.ru",
   "telegram": "@Sadoxary",
   "behance": "https://www.behance.net/kl373",
   "itch": "https://sadoxary.itch.io",
   "ru": {
-    "role": "Environment и level artist в Unreal Engine 5. Собираю играбельные пространства от блокаута до финального света.",
+    "role": "Создаю игровые уровни в Unreal Engine 5. Проектирую маршруты, собираю окружение и ставлю свет.",
     "open": "Открыта к предложениям",
-    "about": "Собираю играбельные пространства: от блокаута и лейаута до света, наполнения и финальной полировки. Мне важно, чтобы окружение читалось в геймплее и хорошо выглядело на скриншотах: понятная композиция, читаемые маршруты, настроение через свет.\n\nПоследний проект, над которым я работала, — большая MMORPG с открытым миром, игра ещё не вышла.\n\nДо этого проектировала и наполняла PvP-арены для VR-шутера Fragroom и собрала все уровни хоррора Encapsulation.\n\nЕщё раньше в District Zero (ООО «Метроком») собирала уровни для промышленных VR-тренажёров. Арта там было мало: я отвечала за всё, что происходит на уровне, — что где стоит и насколько это соответствует реальному объекту. Одну морскую нефтяную платформу мы собирали почти с нуля, другой крупный объект пришёл из AutoCAD с огромным количеством объектов, которое убивало FPS, и я помогала с оптимизацией и тулзами. Эти проекты под NDA, и почти ничего не сохранилось.",
+    "about": "В MMORPG с открытым миром я создавала рельеф в Gaea и UE5, прокладывала реки и дороги, настраивала процедурную генерацию поселений и растительности.\n\nДля VR-шутера Fragroom я проектировала арены и собирала их из модулей. В хорроре Encapsulation отвечала за все уровни, от планировки кают до освещения Лимбо.\n\nВ District Zero работала над промышленными VR-тренажёрами. Собирала морскую нефтяную платформу и помогала оптимизировать сцену на основе данных AutoCAD. Проекты под NDA.",
     "stats": [
       {
         "name": "Движок",
         "value": "Unreal Engine 5 / 4"
       },
       {
-        "name": "Инструменты",
-        "value": "PCG, Blueprints, Blender, Photoshop"
-      },
-      {
         "name": "Фокус",
         "value": "Level art, лейаут, свет, наполнение"
+      },
+      {
+        "name": "Ландшафт",
+        "value": "Gaea, Landscape, World Partition"
+      },
+      {
+        "name": "Генерация",
+        "value": "PCG, Blueprints, Data Assets"
+      },
+      {
+        "name": "Свет и погода",
+        "value": "Lumen, Ultra Dynamic Sky, Ultra Dynamic Weather"
+      },
+      {
+        "name": "Графика",
+        "value": "Blender, Photoshop"
       },
       {
         "name": "Формат",
@@ -30,21 +42,33 @@
     ]
   },
   "en": {
-    "role": "Environment and level artist in Unreal Engine 5. I build playable spaces from blockout to final light.",
+    "role": "I build playable spaces in Unreal Engine 5, from routes and blockouts to set dressing and lighting.",
     "open": "Open to opportunities",
-    "about": "I build playable game spaces, from blockout and layout to lighting, set dressing and final polish. I care about environments that read well in gameplay and look good in screenshots: clear composition, readable paths, mood through light.\n\nMost recently I worked on a large open-world MMORPG that has not been released yet.\n\nBefore that I designed and dressed PvP arenas for the VR shooter Fragroom and assembled every level of the horror game Encapsulation.\n\nEarlier, at District Zero (Metrocom LLC), I built levels for industrial VR training simulators. There was little art: I was responsible for everything on the level, where each object sits and how closely it matches the real site. One offshore oil platform we rebuilt almost from scratch; another large facility was imported from AutoCAD with a huge number of objects that killed the frame rate, and I helped with optimization and tools. That work is under NDA and almost none of it survived.",
+    "about": "For an open-world MMORPG I shaped terrain in Gaea and UE5, laid out rivers and roads, and built PCG tools for settlements and vegetation.\n\nI designed and assembled modular arenas for Fragroom VR and built every level of Encapsulation, from the ship cabins to the lighting in Limbo.\n\nAt District Zero I worked on industrial VR simulators, assembling an offshore platform and helping optimize a scene based on AutoCAD data. These projects are under NDA.",
     "stats": [
       {
         "name": "Engine",
         "value": "Unreal Engine 5 / 4"
       },
       {
-        "name": "Tools",
-        "value": "PCG, Blueprints, Blender, Photoshop"
-      },
-      {
         "name": "Focus",
         "value": "Level art, layout, lighting, set dressing"
+      },
+      {
+        "name": "Terrain",
+        "value": "Gaea, Landscape, World Partition"
+      },
+      {
+        "name": "Generation",
+        "value": "PCG, Blueprints, Data Assets"
+      },
+      {
+        "name": "Lighting",
+        "value": "Lumen, Ultra Dynamic Sky, Ultra Dynamic Weather"
+      },
+      {
+        "name": "Art tools",
+        "value": "Blender, Photoshop"
       },
       {
         "name": "Format",
